@@ -125,6 +125,16 @@ export function formatProductImageUrl(rawUrl?: string): string {
   return `https://api.sheep.market/img/${clean}`;
 }
 
+/**
+ * رابط أيقونة التصنيف القادمة من الباك اند (يرجع '' إذا لا يوجد أيقونة)
+ */
+export function formatCategoryIconUrl(rawUrl?: string): string {
+  if (!rawUrl || typeof rawUrl !== 'string' || !rawUrl.trim()) return '';
+  const trimmed = rawUrl.trim();
+  if (/^(data:|blob:)/i.test(trimmed)) return trimmed;
+  return formatProductImageUrl(trimmed);
+}
+
 export const listingsService = {
   // ==========================================
   // 1. مسارات الـ Backend الرسمية لمنتجات سوق الغنم (Products)
@@ -318,6 +328,7 @@ export const listingsService = {
       list = raw.map((c: any) => ({
         id: c.id ?? c.category_Id ?? c.categoryId,
         name: c.name || c.category_Name || c.categoryName || `تصنيف #${c.id}`,
+        icon: c.icon || c.icon_Url || c.iconUrl || c.category_Icon || c.categoryIcon || c.image || c.image_Url || c.imageUrl || c.path,
       }));
     }
     return {
@@ -365,7 +376,7 @@ export const listingsService = {
           name: c.name || c.category_Name || c.categoryName || `تصنيف #${c.id}`,
           hasActivePackage: Boolean(c.hasActivePackage !== undefined ? c.hasActivePackage : hasActivePackage),
           category_Name: c.category_Name || c.categoryName || c.name,
-          icon: c.icon || c.image || c.path,
+          icon: c.icon || c.icon_Url || c.iconUrl || c.category_Icon || c.categoryIcon || c.image || c.image_Url || c.imageUrl || c.path,
           remainingProducts:
             c.remainingProducts !== undefined ||
             c.remaining_Products !== undefined ||

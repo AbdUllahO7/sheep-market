@@ -18,6 +18,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { listingsService } from '../services/listingsService';
+import { CategoryPicker } from './CategoryPicker';
 import type {
   CategoryOpeningClosingItem,
   UserProductPackageItem,
@@ -223,10 +224,19 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
             catMap.set(cId, {
               id: cId,
               name: c.name,
+              icon: c.icon,
               hasActivePackage: Boolean(pkg && pkg.isActive && pkg.remainingProducts > 0),
               remainingProducts: pkg?.remainingProducts ?? 0,
             });
           }
+        });
+      }
+
+      // تعبئة أيقونات التصنيفات من GetAll في حال لم تأتِ مع المفتوحة/المغلقة
+      if (Array.isArray(allCatsRes.data)) {
+        allCatsRes.data.forEach((c) => {
+          const existing = catMap.get(Number(c.id));
+          if (existing && !existing.icon && c.icon) existing.icon = c.icon;
         });
       }
 
@@ -735,40 +745,19 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                 <span>{isRtl ? 'جاري تحميل الأقسام وحالة الباقات...' : 'Loading categories...'}</span>
               </div>
             ) : (
-              <div className="relative">
-                <select
-                  value={categoryId}
-                  onChange={(e) => {
-                    setErrorMessage(null);
-                    userChoseSingleAdRef.current = false;
-                    setCategoryId(Number(e.target.value));
-                  }}
-                  className={`w-full appearance-none ${
-                    isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'
-                  } py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-[#34D399] text-white text-sm outline-none transition-all cursor-pointer`}
-                  required
-                >
-                  <option value="" disabled>
-                    {isRtl ? 'اختر القسم' : 'Select Category'}
-                  </option>
-                  {allCategories.map((c) => {
-                    const pkg = activePackagesMap[Number(c.id)];
-                    const hasPkg = Boolean(pkg && pkg.isActive && pkg.remainingProducts > 0);
-                    return (
-                      <option key={c.id} value={c.id}>
-                        {hasPkg
-                          ? `✓ ${c.name} — (${isRtl ? `باقة فعالة: متبقي ${pkg.remainingProducts}` : `Active: ${pkg.remainingProducts} left`})`
-                          : `${c.name}${!isCustomerOnly ? (isRtl ? ' — (بدون باقة فعالة)' : ' — (No active package)') : ''}`}
-                      </option>
-                    );
-                  })}
-                </select>
-                <ChevronDown
-                  className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${
-                    isRtl ? 'left-3.5' : 'right-3.5'
-                  } w-4 h-4 text-zinc-400`}
-                />
-              </div>
+              <CategoryPicker
+                categories={allCategories}
+                value={categoryId}
+                onChange={(id) => {
+                  setErrorMessage(null);
+                  userChoseSingleAdRef.current = false;
+                  setCategoryId(id);
+                }}
+                activePackagesMap={activePackagesMap}
+                showPackageStatus={!isCustomerOnly}
+                isRtl={isRtl}
+                accentColor="#34D399"
+              />
             )}
           </div>
 

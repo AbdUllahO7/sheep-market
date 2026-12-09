@@ -79,6 +79,7 @@ export interface ProductFilterParams extends QueryParams {
 export interface ProductCategory {
   id: number;
   name: string;
+  icon?: string;
   category_Name?: string;
   categoryName?: string;
 }
