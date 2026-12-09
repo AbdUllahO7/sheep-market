@@ -1,0 +1,393 @@
+import React, { useState, useEffect, useRef } from "react";
+import { useRouter } from "@/compat/navigation";
+import { Search, Plus, Gavel, RefreshCw, X, Sparkles } from "lucide-react";
+import { TopBar } from "@/features/home/components/TopBar";
+import { Navbar } from "@/features/home/components/Navbar";
+import { Footer } from "@/features/home/components/Footer";
+import { SectionDivider } from "@/features/home/components/SectionDivider";
+import { AuctionCard } from "@/features/auctions/components/AuctionCard";
+import { AuctionCardSkeleton } from "@/features/auctions/components/AuctionCardSkeleton";
+import { BidModal } from "@/features/auctions/components/BidModal";
+import { CreateAuctionModal } from "@/features/auctions/components/CreateAuctionModal";
+import { RandomAdBanner } from "@/features/ads";
+import { BackToTop } from "@/core/components/BackToTop";
+import { auctionsService } from "@/features/auctions/services/auctionsService";
+import { useAuth } from "@/features/auth/context/AuthContext";
+import { useToast } from "@/core/context/ToastContext";
+import { useLanguage } from "@/i18n";
+import type { AuctionItem } from "@/features/auctions/types";
+
+/**
+ * 3.4 تصفّح المزادات
+ * - فلترة المشتري: Search مع تأخير 500ms, Status (null=الكل, 2=نشط, 3=منتهي)
+ * - زر إنشاء مزاد يظهر لأصحاب المتاجر والإسطبلات فقط (StoreOwner / StableOwner)
+ */
+export default function AuctionsPage() {
+  const { user, isAuthenticated, hasActiveSubscription, openSubscriptionModal } = useAuth();
+  const { t, isRtl, locale } = useLanguage();
+  const { toast } = useToast();
+  const router = useRouter();
+  const [auctions, setAuctions] = useState<AuctionItem[]>([]);
+  const [allAuctions, setAllAuctions] = useState<AuctionItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<number | null>(null); // null=الكل, 2=نشط, 3=منتهي
+  const [activeBidAuction, setActiveBidAuction] = useState<AuctionItem | null>(null);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const searchTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const isSellerRole = user?.role === "StoreOwner" || user?.role === "StableOwner";
+
+  const handleCreateAuctionClick = () => {
+    if (!isAuthenticated) {
+      toast.error(
+        locale === 'ar' ? 'يرجى تسجيل الدخول أولاً لإضافة مزاد' : 'Please log in to create an auction',
+        locale === 'ar' ? 'تسجيل الدخول مطلوب' : 'Login Required'
+      );
+      router.push('/auth/login');
+      return;
+    }
+    if (!hasActiveSubscription) {
+      toast.error(
+        locale === 'ar'
+          ? 'يجب أن يكون لديك اشتراك باقة فعال لتتمكن من إنشاء مزاد'
+          : 'You must have an active subscription plan to create an auction',
+        locale === 'ar' ? 'اشتراك باقة مطلوب' : 'Subscription Required'
+      );
+      openSubscriptionModal();
+      return;
+    }
+    setIsCreateModalOpen(true);
+  };
+
+  // Debounce البحث لمدة 500ms حسب التوثيق
+  useEffect(() => {
+    if (searchTimeoutRef.current) {
+      clearTimeout(searchTimeoutRef.current);
+    }
+    searchTimeoutRef.current = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 500);
+
+    return () => {
+      if (searchTimeoutRef.current) clearTimeout(searchTimeoutRef.current);
+    };
+  }, [searchQuery]);
+
+  const handleStatusChange = (newStatus: number | null) => {
+    setStatusFilter(newStatus);
+    // تصفية فورية من الذاكرة لتجنب الوميض وظهور "لا توجد نتائج" مؤقتاً
+    if (allAuctions.length > 0 && !debouncedSearch.trim()) {
+      if (newStatus === null) {
+        setAuctions(allAuctions);
+      } else if (newStatus === 2) {
+        setAuctions(allAuctions.filter((a) => Number(a.status) === 2));
+      } else if (newStatus === 3 || newStatus === 4) {
+        setAuctions(allAuctions.filter((a) => Number(a.status) === 3 || Number(a.status) === 4));
+      }
+    }
+  };
+
+  const fetchAuctions = () => {
+    setIsLoading(true);
+    auctionsService.getAuctions({
+      PageNumber: 1,
+      PageSize: 40,
+      Search: debouncedSearch.trim() || undefined,
+      Status: statusFilter,
+    })
+      .then((res) => {
+        if (res.success && res.data) {
+          setAuctions(res.data);
+          if (statusFilter === null && !debouncedSearch.trim()) {
+            setAllAuctions(res.data);
+          }
+        }
+      })
+      .catch((err) => console.warn("Error fetching auctions:", err))
+      .finally(() => setIsLoading(false));
+  };
+
+  useEffect(() => {
+    fetchAuctions();
+  }, [debouncedSearch, statusFilter]);
+
+  const handleBidSuccess = (newBid: number) => {
+    if (!activeBidAuction) return;
+    setAuctions((prev) =>
+      prev.map((auc) =>
+        auc.id === activeBidAuction.id
+          ? {
+              ...auc,
+              currentPrice: newBid,
+              currentBid: newBid,
+              bidsCount: auc.bidsCount + 1,
+            }
+          : auc
+      )
+    );
+  };
+
+  const handleClearFilters = () => {
+    setSearchQuery("");
+    setDebouncedSearch("");
+    setStatusFilter(null);
+    if (allAuctions.length > 0) {
+      setAuctions(allAuctions);
+    }
+  };
+
+  const hasActiveFilters = debouncedSearch.trim().length > 0 || statusFilter !== null;
+
+  // إحصائيات التبويبات الديناميكية
+  const totalAllCount = allAuctions.length;
+  const totalActiveCount = allAuctions.filter((a) => Number(a.status) === 2).length;
+  const totalEndedCount = allAuctions.filter((a) => Number(a.status) === 3 || Number(a.status) === 4).length;
+
+  return (
+    <div className="min-h-screen bg-[#070D09] text-white flex flex-col overflow-x-hidden selection:bg-[#496050] selection:text-white" dir={isRtl ? "rtl" : "ltr"}>
+      {/* 1. الشريط العلوي وشريط التنقل الزجاجي المثبت */}
+      <TopBar />
+      <div className="sticky top-0 z-40 w-full backdrop-blur-xl bg-black/85 border-b border-[#1E2E24] transition-colors duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+        <div className="max-w-[1620px] mx-auto px-4 sm:px-8 py-3">
+          <Navbar />
+        </div>
+      </div>
+
+      {/* 2. رأس صفحة المزادات بتأثيرات الإضاءة الفخمة */}
+      <div className="relative py-16 lg:py-24 px-4 sm:px-8 bg-gradient-to-b from-[#111C15] via-[#080808] to-[#070D09] border-b border-[#1E2E24] overflow-hidden">
+        {/* توهج إشعاعي خلفي ناعم */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-emerald-500/5 blur-[120px] pointer-events-none rounded-full" />
+
+        <div className="relative max-w-[1620px] mx-auto flex flex-col items-center text-center gap-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-white/10 text-[#D3E2D8] border border-white/10 shadow-lg backdrop-blur-md">
+            <Gavel className="w-4 h-4 text-emerald-300" />
+            <span>{t.auctionsPage.officialBadge}</span>
+            <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+            {t.auctionsPage.title}
+          </h1>
+
+          <SectionDivider />
+
+          <p className="text-sm sm:text-base text-[#7D9B86] max-w-2xl mt-1 leading-relaxed">
+            {t.auctionsPage.subtitle}
+          </p>
+
+          {/* شريط البحث وزر إضافة مزاد */}
+          <div className="w-full max-w-2xl mt-6 flex flex-col sm:flex-row items-center gap-3">
+            <div className="relative flex-1 w-full">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={t.auctionsPage.searchPlaceholder}
+                className="w-full px-10 py-3.5 rounded-2xl bg-[#142219] border border-[#2B3F31] text-white text-sm placeholder:text-[#666] focus:outline-none focus:border-emerald-400/80 focus:shadow-[0_0_20px_rgba(52,211,153,0.15)] transition-all"
+              />
+              <Search className={`w-4 h-4 text-[#7D9B86] absolute ${isRtl ? "right-3.5" : "left-3.5"} top-1/2 -translate-y-1/2 pointer-events-none`} />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className={`absolute ${isRtl ? "left-3.5" : "right-3.5"} top-1/2 -translate-y-1/2 p-1 text-[#7D9B86] hover:text-white transition-colors cursor-pointer`}
+                  title={t.auctionsPage.clearSearch}
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+
+            {/* زر إنشاء مزاد يظهر للبائعين فقط */}
+            {isSellerRole && (
+              <button
+                type="button"
+                onClick={handleCreateAuctionClick}
+                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl text-sm font-bold text-black bg-gradient-to-r from-[#FFFFFF] via-[#F4F8F5] to-[#D3E2D8] hover:scale-105 active:scale-95 transition-all shadow-[0_4px_20px_rgba(255,255,255,0.2)] flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              >
+                <Plus className="w-4 h-4" />
+                <span>{t.auctionsPage.createAuction}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* 3. تصنيفات التبويب وشبكة المزادات */}
+      <main className="max-w-[1620px] mx-auto w-full px-4 sm:px-8 py-12 flex-1">
+        {/* بانر الإعلان الترويجي العشوائي (GET /api/Ads/GetRandomAd) */}
+        <div className="mb-8">
+          <RandomAdBanner />
+        </div>
+
+        {/* أزرار التصفية والتبويبات الأفقية القابلة للسحب */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 border-b border-[#1E2E24] pb-4">
+          <div className="w-full sm:w-auto overflow-x-auto no-scrollbar py-1">
+            <div className="flex items-center gap-2 min-w-max">
+              {/* تبويب: كافة المزادات مع عداد */}
+              <button
+                type="button"
+                onClick={() => handleStatusChange(null)}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
+                  statusFilter === null
+                    ? "bg-white text-black shadow-md scale-102"
+                    : "bg-[#111C15] text-[#D3E2D8] hover:bg-[#19291E]"
+                }`}
+              >
+                <span>{t.auctionsPage.allAuctionsTab}</span>
+                {totalAllCount > 0 && (
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold transition-colors ${
+                      statusFilter === null ? "bg-black/15 text-black" : "bg-white/10 text-[#D3E2D8]"
+                    }`}
+                  >
+                    {totalAllCount}
+                  </span>
+                )}
+              </button>
+
+              {/* تبويب: المباشرة الآن مع عداد */}
+              <button
+                type="button"
+                onClick={() => handleStatusChange(2)}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
+                  statusFilter === 2
+                    ? "bg-emerald-500 text-black shadow-md scale-102"
+                    : "bg-[#111C15] text-[#D3E2D8] hover:bg-[#19291E]"
+                }`}
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
+                <span>{t.auctionsPage.activeAuctionsTab}</span>
+                {totalActiveCount > 0 && (
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold transition-colors ${
+                      statusFilter === 2 ? "bg-black/20 text-black" : "bg-emerald-500/20 text-emerald-400"
+                    }`}
+                  >
+                    {totalActiveCount}
+                  </span>
+                )}
+              </button>
+
+              {/* تبويب: المزادات المنتهية مع عداد */}
+              <button
+                type="button"
+                onClick={() => handleStatusChange(3)}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
+                  statusFilter === 3
+                    ? "bg-white text-black shadow-md scale-102"
+                    : "bg-[#111C15] text-[#D3E2D8] hover:bg-[#19291E]"
+                }`}
+              >
+                <span>{t.auctionsPage.endedAuctionsTab}</span>
+                {totalEndedCount > 0 && (
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold transition-colors ${
+                      statusFilter === 3 ? "bg-black/15 text-black" : "bg-white/10 text-[#D3E2D8]"
+                    }`}
+                  >
+                    {totalEndedCount}
+                  </span>
+                )}
+              </button>
+
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={handleClearFilters}
+                  className="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-emerald-300 hover:text-white bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+                  title={t.auctionsPage.clearFiltersTitle}
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>{t.auctionsPage.clearFilters}</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 text-xs sm:text-sm text-[#7D9B86] rtl:mr-auto ltr:ml-auto sm:mr-0 sm:ml-0">
+            {!isLoading && (
+              <span className="bg-[#111C15] px-3 py-1.5 rounded-lg border border-[#1E2C22] text-[#D3E2D8] font-mono">
+                {auctions.length > 0 ? `${t.auctionsPage.resultsPrefix} ${auctions.length} ${t.auctionsPage.auctionUnit}` : t.auctionsPage.noResults}
+              </span>
+            )}
+
+            <button
+              type="button"
+              onClick={fetchAuctions}
+              className="p-2.5 rounded-xl bg-[#111C15] hover:bg-[#19291E] border border-[#1E2C22] text-[#D3E2D8] hover:text-white transition-colors cursor-pointer"
+              title={t.auctionsPage.refreshList}
+            >
+              <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin text-emerald-300" : ""}`} />
+            </button>
+          </div>
+        </div>
+
+        {/* شبكة كروت المزادات أو الهيكل العظمي (Skeleton Loading) */}
+        {isLoading && auctions.length === 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {[1, 2, 3, 4, 5, 6].map((key) => (
+              <AuctionCardSkeleton key={key} />
+            ))}
+          </div>
+        ) : auctions.length === 0 ? (
+          <div className="py-24 flex flex-col items-center justify-center gap-4 text-center">
+            <div className="w-16 h-16 rounded-full bg-white/5 border border-[#333] flex items-center justify-center shadow-lg">
+              <Gavel className="w-8 h-8 text-[#7D9B86]" />
+            </div>
+            <h3 className="text-lg font-bold text-white">{t.auctionsPage.noMatchingTitle}</h3>
+            <p className="text-xs text-[#7D9B86] max-w-sm">
+              {hasActiveFilters
+                ? t.auctionsPage.noMatchingFilteredDesc
+                : t.auctionsPage.noMatchingEmptyDesc}
+            </p>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={handleClearFilters}
+                className="mt-2 px-4 py-2 rounded-xl text-xs font-bold text-black bg-white hover:bg-[#D3E2D8] transition-all cursor-pointer"
+              >
+                {t.auctionsPage.resetFiltersBtn}
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {auctions.map((auction) => (
+              <AuctionCard
+                key={auction.id}
+                auction={auction}
+                searchHighlight={debouncedSearch}
+                onBidClick={(auc) => setActiveBidAuction(auc)}
+                onViewDetails={(auc) => setActiveBidAuction(auc)}
+              />
+            ))}
+          </div>
+        )}
+      </main>
+
+      {/* 4. نوافذ المزايدة وإنشاء المزاد */}
+      <BidModal
+        isOpen={!!activeBidAuction}
+        onClose={() => setActiveBidAuction(null)}
+        auction={activeBidAuction}
+        onBidSuccess={handleBidSuccess}
+        onAuctionAccepted={fetchAuctions}
+      />
+
+      <CreateAuctionModal
+        isOpen={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
+        onSuccess={fetchAuctions}
+      />
+
+      {/* 5. زر الصعود لأعلى الصفحة */}
+      <BackToTop />
+
+      {/* 6. الفوتر */}
+      <Footer />
+    </div>
+  );
+}

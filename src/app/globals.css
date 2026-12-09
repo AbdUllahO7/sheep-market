@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  /* ألوان الهوية البصرية المعتمدة لسوق الغنم */
+  --brand-primary: #1E2C22;       /* أخضر غابات داكن */
+  --brand-secondary: #496050;     /* أخضر زيتوني متوسط */
+  --brand-medium: #7D9B86;        /* أخضر عشبي ناعم */
+  --brand-light: #D3E2D8;         /* أخضر فاتح ناعم */
+  --brand-surface: #F4F8F5;       /* أبيض عشبي نقي */
+  --brand-bg: #FFFFFF;
+  --brand-text-primary: #1E2C22;
+  --brand-text-secondary: #496050;
+  --brand-border: #E1EBE4;
+
+  --background: #070D09;
+  --foreground: #F4F8F5;
+}
+
+/* تمرير سلس مع إزاحة لهيدر التثبيت العلوي */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 140px;
+}
+
+/* إخفاء أشرطة التمرير عبر جميع المتصفحات مع الحفاظ على وظيفة السحب */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@theme inline {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-medium: var(--brand-medium);
+  --color-brand-light: var(--brand-light);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-border: var(--brand-border);
+  --font-cairo: var(--font-cairo);
+}
+
+body {
+  background-color: #070D09;
+  color: #F4F8F5;
+  font-family: var(--font-cairo), sans-serif;
+  min-height: 100vh;
+}
+
+/* حل مشكلة تباين نصوص الإدخال والإكمال التلقائي في الوضع الليلي */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #FFFFFF !important;
+  -webkit-box-shadow: 0 0 0px 1000px #142219 inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+  color: #FFFFFF !important;
+}
+
+input, select, textarea {
+  color: #FFFFFF;
+}
+
+::placeholder {
+  color: #94A3B8 !important;
+  opacity: 1;
+}

@@ -1,0 +1,74 @@
+:root {
+  /* ألوان الهوية الافتراضية (سوق الغنم) */
+  --brand-primary: #1e2c22; /* أخضر غابات داكن */
+  --brand-secondary: #496050; /* أخضر زيتوني متوسط */
+  --brand-medium: #7d9b86; /* أخضر عشبي ناعم */
+  --brand-light: #d3e2d8; /* أخضر فاتح ناعم */
+  --brand-surface: #f4f8f5; /* أبيض عشبي نقي */
+  --brand-bg: #ffffff;
+  --brand-text-primary: #1e2c22;
+  --brand-text-secondary: #496050;
+  --brand-border: #e1ebe4;
+
+  /* إعدادات الخطوط */
+  --font-main: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* الظلال وحواف البطاقات */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 12px 30px rgba(43, 43, 43, 0.12);
+
+  --transition-fast: 0.15s ease-in-out;
+  --transition-base: 0.25s ease-in-out;
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* سمة سوق الغنم */
+[data-theme="horses"] {
+  --brand-primary: #2b2b2b;
+  --brand-secondary: #616161;
+  --brand-medium: #8e8e8e;
+  --brand-light: #d1d1d1;
+  --brand-surface: #f7f7f7;
+  --brand-bg: #ffffff;
+  --brand-text-primary: #2b2b2b;
+  --brand-text-secondary: #616161;
+  --brand-border: #e5e5e5;
+}
+
+/* سمة سوق الإبل */
+[data-theme="camels"] {
+  --brand-primary: #322514;
+  --brand-secondary: #6b5433;
+  --brand-medium: #a88b5d;
+  --brand-light: #e2d5be;
+  --brand-surface: #fbf8f3;
+  --brand-bg: #ffffff;
+  --brand-text-primary: #322514;
+  --brand-text-secondary: #6b5433;
+  --brand-border: #ebe2d3;
+}
+
+/* سمة سوق الغنم */
+[data-theme="sheep"] {
+  --brand-primary: #1e2c22;
+  --brand-secondary: #496050;
+  --brand-medium: #7d9b86;
+  --brand-light: #d3e2d8;
+  --brand-surface: #f4f8f5;
+  --brand-bg: #ffffff;
+  --brand-text-primary: #1e2c22;
+  --brand-text-secondary: #496050;
+  --brand-border: #e1ebe4;
+}
