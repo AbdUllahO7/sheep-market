@@ -14,7 +14,7 @@ export const AuthLanguageSwitch: React.FC = () => {
         className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-[#D3E2D8]/30 hover:border-white text-xs font-semibold text-white transition-all cursor-pointer shadow-sm"
         title="تغيير اللغة / Change Language"
       >
-        <span className="text-sm">{locale === 'ar' ? '🇸🇦' : '🇬🇧'}</span>
+        <Globe className="w-3.5 h-3.5 text-[#D3E2D8]" />
         <span>{locale === 'ar' ? 'العربية' : 'English'}</span>
         <ChevronDown className={`w-3.5 h-3.5 text-[#D3E2D8] transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
@@ -35,10 +35,7 @@ export const AuthLanguageSwitch: React.FC = () => {
               locale === 'ar' ? 'bg-white/15 text-white' : 'text-[#D3E2D8] hover:bg-white/5'
             }`}
           >
-            <span className="flex items-center gap-1.5">
-              <span>🇸🇦</span>
-              <span>العربية</span>
-            </span>
+            <span>العربية</span>
             {locale === 'ar' && <span className="text-emerald-400">✓</span>}
           </button>
 
@@ -52,10 +49,7 @@ export const AuthLanguageSwitch: React.FC = () => {
               locale === 'en' ? 'bg-white/15 text-white' : 'text-[#D3E2D8] hover:bg-white/5'
             }`}
           >
-            <span className="flex items-center gap-1.5">
-              <span>🇬🇧</span>
-              <span>English</span>
-            </span>
+            <span>English</span>
             {locale === 'en' && <span className="text-emerald-400">✓</span>}
           </button>
         </div>

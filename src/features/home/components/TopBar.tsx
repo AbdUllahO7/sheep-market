@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, Moon, ChevronDown } from 'lucide-react';
+import { Mail, Phone, Moon, ChevronDown, Globe } from 'lucide-react';
 import { useLanguage } from '@/i18n';
 import { FacebookIcon, SnapchatIcon, InstagramIcon } from '@/assets/icons/FigmaIcons';
 
@@ -15,7 +15,7 @@ export const TopBar = () => {
       {/* 1. الجانب الأيسر: محدد اللغة، الوضع الليلي، البريد، والهاتف بألوان هوية سوق الغنم */}
       <div className="flex items-center gap-3 sm:gap-5 pl-4 sm:pl-8 md:pl-12">
         
-        {/* محدد اللغة (العلم + السهم) */}
+        {/* محدد اللغة */}
         <div className="relative">
           <button
             type="button"
@@ -23,7 +23,8 @@ export const TopBar = () => {
             className="flex items-center gap-1.5 cursor-pointer hover:bg-white/10 transition-colors bg-white/5 px-2.5 py-1 rounded-md border border-[#7D9B86]/40"
             title="اختيار اللغة / Language Selector"
           >
-            <span className="text-base">{locale === 'ar' ? '🇸🇦' : '🇬🇧'}</span>
+            <Globe className="w-3.5 h-3.5 text-[#D3E2D8]" />
+            <span className="text-xs font-semibold text-white">{locale === 'ar' ? 'العربية' : 'EN'}</span>
             <ChevronDown className={`w-3.5 h-3.5 text-[#D3E2D8] transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
           </button>
 
@@ -42,7 +43,7 @@ export const TopBar = () => {
                   locale === 'ar' ? 'bg-white/15 text-white' : 'text-[#D3E2D8] hover:bg-white/5'
                 }`}
               >
-                <span>🇸🇦 العربية</span>
+                <span>العربية</span>
                 {locale === 'ar' && <span className="text-xs">✓</span>}
               </button>
               <button
@@ -55,7 +56,7 @@ export const TopBar = () => {
                   locale === 'en' ? 'bg-white/15 text-white' : 'text-[#D3E2D8] hover:bg-white/5'
                 }`}
               >
-                <span>🇬🇧 English</span>
+                <span>English</span>
                 {locale === 'en' && <span className="text-xs">✓</span>}
               </button>
             </div>
