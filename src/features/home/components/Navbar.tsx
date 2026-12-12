@@ -264,7 +264,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
             </Link>
           ))}
 
-          {isAuthenticated && user && (
+          {isAuthenticated && user ? (
             <div className="pt-2 border-t border-[#1E2C22] flex flex-col gap-2">
               <button
                 type="button"
@@ -325,6 +325,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>{isRtl ? "حذف الحساب نهائياً" : "Delete Account"}</span>
               </button>
+            </div>
+          ) : (
+            <div className="pt-2 border-t border-[#1E2C22] flex items-center gap-2">
+              <Link
+                href="/auth/login"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex-1 py-2.5 px-3 rounded-xl text-center text-xs font-bold text-white bg-white/10 hover:bg-white/15 transition-colors"
+              >
+                {t.navbar.login || (isRtl ? "تسجيل الدخول" : "Login")}
+              </Link>
+              <Link
+                href="/auth/register"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex-1 py-2.5 px-3 rounded-xl text-center text-xs font-bold text-black bg-white hover:bg-[#D3E2D8] transition-colors"
+              >
+                {t.navbar.register || (isRtl ? "حساب جديد" : "Register")}
+              </Link>
             </div>
           )}
         </div>

@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from "@/compat/Link";
 import { Sparkles, ArrowLeft } from 'lucide-react';
-import { AuthGuard } from '@/features/auth/components/AuthGuard';
 import { useAuth } from '@/features/auth/context/AuthContext';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { TopBar } from '@/features/home/components/TopBar';
@@ -21,12 +20,12 @@ import { Footer } from '@/features/home/components/Footer';
 
 function HomeContent() {
   const { t, isRtl } = useLanguage();
-  const { hasActiveSubscription, user } = useAuth();
+  const { isAuthenticated, hasActiveSubscription, user } = useAuth();
 
   return (
     <div className="min-h-screen bg-[#070D09] text-white flex flex-col overflow-x-hidden selection:bg-[#496050] selection:text-white" dir={isRtl ? "rtl" : "ltr"}>
       {/* شريط تنبيه الاشتراك للمستخدم المعتمد الذي لم يشترك بعد */}
-      {!hasActiveSubscription && (
+      {isAuthenticated && !hasActiveSubscription && (
         <div className="bg-gradient-to-r from-[#19291E] via-[#1E2C22] to-[#19291E] border-b border-[#D3E2D8]/20 py-2.5 px-4 text-center text-xs sm:text-sm text-[#D3E2D8] flex items-center justify-center gap-3 relative z-50">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-emerald-300 animate-pulse" />
@@ -99,9 +98,5 @@ function HomeContent() {
 }
 
 export default function HomePage() {
-  return (
-    <AuthGuard>
-      <HomeContent />
-    </AuthGuard>
-  );
+  return <HomeContent />;
 }

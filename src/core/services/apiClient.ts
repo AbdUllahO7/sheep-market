@@ -122,6 +122,11 @@ class ApiClient {
       return;
     }
 
+    const hadActiveSession = Boolean(this.getAuthToken() || localStorage.getItem('refresh_token'));
+    if (!hadActiveSession) {
+      return;
+    }
+
     this.inMemoryToken = null;
     localStorage.removeItem('auth_token');
     localStorage.removeItem('refresh_token');

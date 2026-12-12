@@ -1,9 +1,10 @@
 import React from 'react';
 import Image from "@/compat/Image";
+import Link from "@/compat/Link";
 import { useLanguage } from '@/i18n';
 
 export const HeroSection = () => {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   return (
     <section id="home" className="relative w-full min-h-[720px] lg:min-h-[860px] flex items-center overflow-hidden pt-28 pb-32 lg:pt-32 lg:pb-40">
@@ -50,11 +51,23 @@ export const HeroSection = () => {
             {t.hero.description}
           </p>
 
-          {/* زر معرفة المزيد */}
-          <div className="pt-3">
+          {/* أزرار التصفح وتحميل التطبيق */}
+          <div className="pt-3 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#download-app"
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-[12px] font-bold text-base sm:text-lg transition-all duration-200 transform hover:scale-[1.02] active:scale-95 shadow-xl cursor-pointer bg-[#F4F8F5] text-[#1E2C22] hover:bg-white border border-[#D3E2D8]"
+            >
+              {locale === 'ar' ? 'تحميل التطبيق' : 'Download App'}
+            </a>
+            <Link
+              href="/products"
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-[12px] font-bold text-base sm:text-lg transition-all duration-200 transform hover:scale-[1.02] active:scale-95 shadow-xl cursor-pointer bg-black/60 text-white hover:bg-black/80 border border-white/30 backdrop-blur-sm"
+            >
+              {locale === 'ar' ? 'تصفح السوق' : 'Browse Market'}
+            </Link>
             <a
               href="#about"
-              className="inline-flex items-center justify-center px-10 py-3.5 rounded-[12px] font-bold text-base sm:text-lg transition-all duration-200 transform hover:scale-[1.02] active:scale-95 shadow-xl cursor-pointer bg-[#F4F8F5] text-[#1E2C22] hover:bg-white border border-[#D3E2D8]"
+              className="inline-flex items-center justify-center px-6 py-3.5 rounded-[12px] font-semibold text-base transition-all duration-200 text-[#D3E2D8] hover:text-white"
             >
               {t.hero.learnMore}
             </a>
