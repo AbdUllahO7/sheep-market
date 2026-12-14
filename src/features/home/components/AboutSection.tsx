@@ -9,7 +9,7 @@ export const AboutSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="about" className="w-full py-12 sm:py-16 lg:py-24 px-4 sm:px-8 md:px-12 bg-[#070D09] text-white relative overflow-hidden">
+    <section id="about" className="w-full py-12 sm:py-16 lg:py-24 px-4 sm:px-8 md:px-12 bg-[#F4F8F5] text-black relative overflow-hidden">
       {/* تعريف قناع Vector 2 المتجاوب بدقة هندسية 100% مطابقة للحدود */}
       <svg width="0" height="0" className="absolute">
         <defs>
@@ -42,7 +42,7 @@ export const AboutSection = () => {
         
         {/* 1. رأس القسم المركزي (من نحن & حيث تلتقي الأصالة بالابتكار في عالم الغنم) */}
         <div className="flex flex-col items-center justify-center text-center gap-2.5 sm:gap-3">
-          <span className="text-xl sm:text-2xl lg:text-3xl font-normal text-white">
+          <span className="text-xl sm:text-2xl lg:text-3xl font-normal text-black">
             {t.about.badge}
           </span>
           
@@ -50,7 +50,7 @@ export const AboutSection = () => {
           <SectionDivider />
 
 
-          <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white leading-tight max-w-2xl sm:max-w-none">
+          <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-black leading-tight max-w-2xl sm:max-w-none">
             {t.about.heading}
           </h2>
         </div>
@@ -85,10 +85,10 @@ export const AboutSection = () => {
               <div
                 className="absolute top-0 right-[10px] w-[40%] h-[23%] rounded-[12px] sm:rounded-[17px] bg-[#F4F8F5] border border-[#D3E2D8] p-2 sm:p-4 flex flex-col items-center justify-center text-center shadow-2xl z-20"
               >
-                <span className="text-2xl sm:text-4xl lg:text-[48px] font-bold text-[#111C15] leading-none tracking-tight font-sans">
+                <span className="text-2xl sm:text-4xl lg:text-[48px] font-bold text-black leading-none tracking-tight font-sans">
                   {t.about.experienceYears}
                 </span>
-                <span className="text-[10px] sm:text-xs lg:text-sm font-bold text-[#496050] mt-1 sm:mt-1.5">
+                <span className="text-[10px] sm:text-xs lg:text-sm font-bold text-black mt-1 sm:mt-1.5">
                   {t.about.experienceLabel}
                 </span>
               </div>
@@ -109,14 +109,14 @@ export const AboutSection = () => {
           </div>
           
           {/* العمود الأيسر في RTL: عمود النصوص */}
-          <div className="w-full lg:flex-1 max-w-[650px] flex flex-col justify-between h-auto lg:h-[598px] text-right py-1">
+          <div className="w-full lg:flex-1 max-w-[650px] flex flex-col justify-between h-auto lg:h-[598px] text-start py-1">
             
             {/* الجزء العلوي: العنوان الرئيسي والفقرة */}
             <div className="flex flex-col gap-3 sm:gap-5">
-              <h3 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white leading-[1.25]">
+              <h3 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-black leading-[1.25]">
                 {t.about.subheading}
               </h3>
-              <p className="text-base sm:text-lg lg:text-[22px] text-[#D9D9D9] font-normal leading-[1.8] max-w-[580px]">
+              <p className="text-base sm:text-lg lg:text-[22px] text-black font-normal leading-[1.8] max-w-[580px]">
                 {t.about.description}
               </p>
             </div>
@@ -125,31 +125,31 @@ export const AboutSection = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 pt-4">
               
               {/* رسالتنا (Group 30) */}
-              <div className="flex flex-col gap-2.5 sm:gap-3 text-right">
+              <div className="flex flex-col gap-2.5 sm:gap-3 text-start">
                 <div className="flex items-center gap-3 sm:gap-3.5">
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white/5 border border-[#7D9B86]/40 flex items-center justify-center shrink-0 shadow-lg">
-                    <Mail className="w-5 h-5 sm:w-7 sm:h-7 text-[#D3E2D8]" />
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#EAF2EC] border border-[#7D9B86]/40 flex items-center justify-center shrink-0 shadow-lg">
+                    <Mail className="w-5 h-5 sm:w-7 sm:h-7 text-black" />
                   </div>
-                  <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-white">
+                  <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-black">
                     {t.about.missionTitle}
                   </h4>
                 </div>
-                <p className="text-xs sm:text-sm lg:text-base text-[#D9D9D9] leading-relaxed max-w-[240px]">
+                <p className="text-xs sm:text-sm lg:text-base text-black leading-relaxed max-w-[240px]">
                   {t.about.missionDesc}
                 </p>
               </div>
               
               {/* أهدافنا (Group 31) */}
-              <div className="flex flex-col gap-2.5 sm:gap-3 text-right">
+              <div className="flex flex-col gap-2.5 sm:gap-3 text-start">
                 <div className="flex items-center gap-3 sm:gap-3.5">
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white/5 border border-[#7D9B86]/40 flex items-center justify-center shrink-0 shadow-lg">
-                    <Target className="w-7 h-7 sm:w-8 sm:h-8 text-[#D3E2D8]" />
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#EAF2EC] border border-[#7D9B86]/40 flex items-center justify-center shrink-0 shadow-lg">
+                    <Target className="w-7 h-7 sm:w-8 sm:h-8 text-black" />
                   </div>
-                  <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-white">
+                  <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-black">
                     {t.about.goalsTitle}
                   </h4>
                 </div>
-                <p className="text-xs sm:text-sm lg:text-base text-[#D9D9D9] leading-relaxed max-w-[240px]">
+                <p className="text-xs sm:text-sm lg:text-base text-black leading-relaxed max-w-[240px]">
                   {t.about.goalsDesc}
                 </p>
               </div>

@@ -6,15 +6,15 @@ export const AppDownloadSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="download-app" className="w-full py-16 sm:py-20 lg:py-28 px-4 sm:px-8 md:px-12 bg-[#070D09] text-white relative overflow-hidden">
+    <section id="download-app" className="w-full py-16 sm:py-20 lg:py-28 px-4 sm:px-8 md:px-12 bg-[#F4F8F5] text-black relative overflow-hidden">
       <div className="max-w-[1618px] mx-auto">
         
         {/* بطاقة البانر الرئيسية بنفس هيكلية وتصميم سوق الخيل */}
         <div
           dir="ltr"
-          className="relative w-full rounded-[28px] sm:rounded-[36px] overflow-hidden border border-[#059669]/40 shadow-2xl bg-[#070D09] flex flex-col lg:flex-row lg:items-center select-none lg:min-h-[580px]"
+          className="relative w-full rounded-[28px] sm:rounded-[36px] overflow-hidden border border-[#059669]/40 shadow-2xl bg-[#F4F8F5] flex flex-col lg:flex-row lg:items-center select-none lg:min-h-[580px]"
           style={{
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.9)',
+            boxShadow: '0 20px 50px rgba(30,44,34,0.12)',
           }}
         >
           {/* خلفية داكنة مع إضاءة خفيفة وصورة الغنم على اليمين */}
@@ -66,20 +66,19 @@ export const AppDownloadSection = () => {
           {/* 1. جانب النصوص وأزرار المتاجر على اليسار تماماً كما في سوق الخيل */}
           <div
             className="relative z-20 p-6 sm:p-10 lg:pl-[10%] lg:pr-6 lg:py-16 w-full lg:w-[48%] flex flex-col items-center lg:items-start text-center lg:text-right gap-3 sm:gap-4"
-            dir="rtl"
           >
             {/* قم بتنزيل / تطبيقنا الان */}
             <div className="flex flex-col text-center lg:text-right w-full">
-              <h2 className="text-3xl sm:text-4xl lg:text-[50px] font-normal text-white leading-tight font-sans">
+              <h2 className="text-3xl sm:text-4xl lg:text-[50px] font-normal text-black leading-tight font-sans">
                 {t.appDownload.titleLine1}
               </h2>
-              <span className="text-3xl sm:text-4xl lg:text-[50px] font-bold text-[#059669] leading-tight font-sans mt-0.5">
+              <span className="text-3xl sm:text-4xl lg:text-[50px] font-bold text-black leading-tight font-sans mt-0.5">
                 {t.appDownload.titleLine2}
               </span>
             </div>
 
             {/* تجربة متكاملة لعالم الغنم بين يديك */}
-            <p className="text-base sm:text-xl lg:text-[28px] text-[#D9D9D9] font-normal leading-[1.5] text-center lg:text-right w-full max-w-[440px]">
+            <p className="text-base sm:text-xl lg:text-[28px] text-black font-normal leading-[1.5] text-center lg:text-right w-full max-w-[440px]">
               {t.appDownload.description}
             </p>
 
@@ -138,7 +137,7 @@ export const AppDownloadSection = () => {
 
               {/* الهاتف الفاتح بالأمام */}
               <div
-                className="absolute right-2 sm:right-4 top-8 sm:top-10 w-[165px] sm:w-[195px] lg:w-[215px] h-[310px] sm:h-[365px] lg:h-[405px] rounded-[34px] bg-[#F4F1EA] border-[5px] border-[#D6D3CB] shadow-[0_25px_50px_rgba(0,0,0,0.85)] flex flex-col items-center justify-center overflow-hidden"
+                className="absolute right-2 sm:right-4 top-8 sm:top-10 w-[165px] sm:w-[195px] lg:w-[215px] h-[310px] sm:h-[365px] lg:h-[405px] rounded-[34px] bg-[#F4F1EA] border-[5px] border-[#D6D3CB] shadow-[0_25px_50px_rgba(30,44,34,0.12)] flex flex-col items-center justify-center overflow-hidden"
                 style={{ transform: 'rotate(5deg)' }}
               >
                 <div className="absolute top-3 w-16 h-4 rounded-full bg-[#181818]" />

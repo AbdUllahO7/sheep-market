@@ -312,6 +312,26 @@ export interface Translations {
   reviewsSection: {
     badge: string;
     heading: string;
+    subtitle: string;
+    allVerifiedReviews: string;
+    sliderView: string;
+    gridView: string;
+    addReviewBtn: string;
+    prevReview: string;
+    nextReview: string;
+    loadingReviews: string;
+    modalTitle: string;
+    modalSubtitle: string;
+    starRatingLabel: string;
+    commentLabel: string;
+    commentPlaceholder: string;
+    submittingBtn: string;
+    submitBtn: string;
+    emptyCommentError: string;
+    submitSuccess: string;
+    loginRequiredError: string;
+    submitFailedError: string;
+    unexpectedError: string;
     sampleReviewer: string;
     sampleInitials: string;
     sampleReviewText: string;

@@ -23,12 +23,12 @@ function HomeContent() {
   const { isAuthenticated, hasActiveSubscription, user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-[#070D09] text-white flex flex-col overflow-x-hidden selection:bg-[#496050] selection:text-white" dir={isRtl ? "rtl" : "ltr"}>
+    <div className="min-h-screen bg-[#F4F8F5] text-black flex flex-col overflow-x-hidden selection:bg-[#D3E2D8] selection:text-black" dir={isRtl ? "rtl" : "ltr"}>
       {/* شريط تنبيه الاشتراك للمستخدم المعتمد الذي لم يشترك بعد */}
       {isAuthenticated && !hasActiveSubscription && (
-        <div className="bg-gradient-to-r from-[#19291E] via-[#1E2C22] to-[#19291E] border-b border-[#D3E2D8]/20 py-2.5 px-4 text-center text-xs sm:text-sm text-[#D3E2D8] flex items-center justify-center gap-3 relative z-50">
+        <div className="bg-gradient-to-r from-[#E1EBE4] via-[#D3E2D8] to-[#E1EBE4] border-b border-[#D3E2D8]/20 py-2.5 px-4 text-center text-xs sm:text-sm text-black flex items-center justify-center gap-3 relative z-50">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-emerald-300 animate-pulse" />
+            <Sparkles className="w-4 h-4 text-black animate-pulse" />
             <span>
               {t.homePage.welcomePrefix} {user?.fullName || t.homePage.defaultUser}{t.homePage.subscriptionBannerMessage}
             </span>
@@ -49,7 +49,7 @@ function HomeContent() {
       {/* 2. الحاوية المشتركة للهيرو وشريط التنقل العائم فوق الصورة تماماً كما في فيجما */}
       <div className="relative w-full">
         {/* شريط التنقل الزجاجي الذكي المثبت (Sticky Glassmorphic Header) */}
-        <div className="sticky top-0 z-40 w-full backdrop-blur-xl bg-black/75 transition-all duration-300">
+        <div className="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/90 transition-all duration-300">
           <Navbar />
         </div>
 
@@ -57,7 +57,7 @@ function HomeContent() {
         <HeroSection />
 
         {/* 3. شريط الفئات العائم (منصة مخصصة لكل الفئات) */}
-        <div className="pb-16 bg-[#070D09]">
+        <div className="pb-16 bg-[#F4F8F5]">
           <AudienceBar />
         </div>
       </div>

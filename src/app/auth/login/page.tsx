@@ -66,18 +66,18 @@ export default function LoginPage() {
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#070D09] text-white flex flex-col justify-between relative overflow-hidden font-sans selection:bg-white/20 selection:text-white"
+      className="min-h-screen bg-[#F4F8F5] text-black flex flex-col justify-between relative overflow-hidden font-sans selection:bg-[#D3E2D8] selection:text-black"
     >
       {/* خلفيات ضوئية فخمة لعلامة سوق الغنم */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-white/[0.05] rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[#1E2C22]/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#EAF2EC] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[#D3E2D8]/60 rounded-full blur-3xl pointer-events-none" />
 
       {/* الرأس: شعار سوق الغنم + محدد اللغة + رابط التسجيل */}
-      <header className="relative z-20 w-full py-6 px-6 sm:px-12 flex items-center justify-between border-b border-zinc-800/80 bg-[#070D09]/60 backdrop-blur-md">
+      <header className="relative z-20 w-full py-6 px-6 sm:px-12 flex items-center justify-between border-b border-[#D3E2D8] bg-[#F4F8F5]/90 backdrop-blur-md">
         <Link href="/" className="flex items-center gap-2">
           <div className="relative h-12 w-36 sm:w-44">
             <Image
-              src="/Sheep/logo-white.png"
+              src="/Sheep/logo.png"
               alt="سوق الغنم"
               fill
               priority
@@ -92,7 +92,7 @@ export default function LoginPage() {
 
           <Link
             href="/auth/register"
-            className="text-xs sm:text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-zinc-600 px-3.5 py-1.5 rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
+            className="text-xs sm:text-sm font-bold text-black bg-[#E1EBE4] hover:bg-[#C5D9CC] border border-[#A7C4B0] px-3.5 py-1.5 rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
           >
             <span>{t.auth.register}</span>
             <ArrowIcon className="w-4 h-4" />
@@ -103,29 +103,29 @@ export default function LoginPage() {
       {/* الحاوية المركزية لتسجيل الدخول */}
       <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
         <div
-          className="w-full max-w-md rounded-3xl bg-[#111C15]/95 backdrop-blur-2xl border border-zinc-700 p-6 sm:p-10 shadow-2xl transition-all duration-300"
+          className="w-full max-w-md rounded-3xl bg-white/95 backdrop-blur-2xl border border-[#B8CEC0] p-6 sm:p-10 shadow-2xl transition-all duration-300"
           style={{
-            boxShadow: '0 25px 60px rgba(0,0,0,0.9), 0 0 30px rgba(255,255,255,0.05)',
+            boxShadow: '0 25px 60px rgba(30,44,34,0.12), 0 0 30px rgba(30,44,34,0.08)',
           }}
         >
           {/* العنوان الترحيبي */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/10 border border-zinc-600 text-white mb-3">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#E1EBE4] border border-[#A7C4B0] text-black mb-3">
+              <ShieldCheck className="w-4 h-4 text-black" />
               <span>{t.auth.officialPlatform}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-wide">
+            <h1 className="text-2xl sm:text-3xl font-black text-black tracking-wide">
               {t.auth.loginTitle}
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-300 font-medium mt-2 leading-relaxed">
+            <p className="text-xs sm:text-sm text-black font-medium mt-2 leading-relaxed">
               {t.auth.loginSubtitle}
             </p>
           </div>
 
           {/* تنبيه الخطأ */}
           {errorMessage && (
-            <div className="mb-6 p-3.5 rounded-2xl bg-red-950/60 border border-red-500/50 text-red-100 text-xs sm:text-sm font-medium flex items-start gap-2.5 animate-fade-in shadow-lg">
-              <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+            <div className="mb-6 p-3.5 rounded-2xl bg-red-100 border border-red-500/50 text-black text-xs sm:text-sm font-medium flex items-start gap-2.5 animate-fade-in shadow-lg">
+              <AlertCircle className="w-5 h-5 text-black shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}
@@ -134,15 +134,15 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* حقل رقم الهاتف مع كود الدولة الخليجية */}
             <div>
-              <label className="block text-xs sm:text-sm font-bold text-white mb-2">
+              <label className="block text-xs sm:text-sm font-bold text-black mb-2">
                 {t.auth.phoneNumber}
               </label>
-              <div className="relative flex items-center rounded-2xl bg-[#142219] border border-zinc-700 focus-within:border-white focus-within:ring-2 focus-within:ring-white/20 transition-all overflow-hidden shadow-inner">
+              <div className="relative flex items-center rounded-2xl bg-[#EAF2EC] border border-[#B8CEC0] focus-within:border-[#496050] focus-within:ring-2 focus-within:ring-white/20 transition-all overflow-hidden shadow-inner">
                 {/* قائمة اختيار الدولة */}
                 <div
                   className={`flex items-center gap-1.5 px-3.5 py-3.5 ${
                     isRtl ? 'border-l' : 'border-r'
-                  } border-zinc-700 bg-[#1E2E24] shrink-0`}
+                  } border-[#B8CEC0] bg-[#D3E2D8] shrink-0`}
                 >
                   <span className="text-base">{selectedCountry.flag}</span>
                   <select
@@ -151,10 +151,10 @@ export default function LoginPage() {
                       const c = APP_CONFIG.supportedCountries.find((item) => item.code === e.target.value);
                       if (c) setSelectedCountry(c);
                     }}
-                    className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer pr-1"
+                    className="bg-transparent text-xs font-bold text-black focus:outline-none cursor-pointer pr-1"
                   >
                     {APP_CONFIG.supportedCountries.map((c) => (
-                      <option key={c.code} value={c.code} className="bg-[#19291E] text-white py-1 font-sans">
+                      <option key={c.code} value={c.code} className="bg-[#E1EBE4] text-black py-1 font-sans">
                         {c.dialCode} ({locale === 'ar' ? c.nameAr : c.nameEn})
                       </option>
                     ))}
@@ -169,10 +169,10 @@ export default function LoginPage() {
                     value={phoneNumberOnly}
                     onChange={(e) => setPhoneNumberOnly(e.target.value.replace(/\D/g, ''))}
                     placeholder="50000000"
-                    className="w-full bg-transparent px-4 py-3.5 text-sm font-semibold text-white placeholder:text-zinc-400 focus:outline-none text-left"
+                    className="w-full bg-transparent px-4 py-3.5 text-sm font-semibold text-black placeholder:text-black/55 focus:outline-none text-left"
                     autoComplete="tel"
                   />
-                  <Phone className={`w-4 h-4 text-zinc-400 ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />
+                  <Phone className={`w-4 h-4 text-black ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />
                 </div>
               </div>
             </div>
@@ -182,22 +182,22 @@ export default function LoginPage() {
               <div className="flex items-center justify-between mb-2">
                 <Link
                   href="/auth/forgot-password"
-                  className="text-xs font-semibold text-zinc-300 hover:text-white underline underline-offset-2 transition-colors"
+                  className="text-xs font-semibold text-black hover:text-black underline underline-offset-2 transition-colors"
                 >
                   {t.auth.forgotPassword}
                 </Link>
-                <label className="text-xs sm:text-sm font-bold text-white">
+                <label className="text-xs sm:text-sm font-bold text-black">
                   {t.auth.password}
                 </label>
               </div>
-              <div className="relative flex items-center rounded-2xl bg-[#142219] border border-zinc-700 focus-within:border-white focus-within:ring-2 focus-within:ring-white/20 transition-all shadow-inner">
+              <div className="relative flex items-center rounded-2xl bg-[#EAF2EC] border border-[#B8CEC0] focus-within:border-[#496050] focus-within:ring-2 focus-within:ring-white/20 transition-all shadow-inner">
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="p-3.5 text-zinc-300 hover:text-white transition-colors"
+                  className="p-3.5 text-black hover:text-black transition-colors"
                   aria-label="Toggle password"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4 text-zinc-300" />}
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4 text-black" />}
                 </button>
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -205,10 +205,10 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-transparent px-3 py-3.5 text-sm font-semibold text-white placeholder:text-zinc-400 focus:outline-none text-left"
+                  className="w-full bg-transparent px-3 py-3.5 text-sm font-semibold text-black placeholder:text-black/55 focus:outline-none text-left"
                   autoComplete="current-password"
                 />
-                <Lock className={`w-4 h-4 text-zinc-400 ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />
+                <Lock className={`w-4 h-4 text-black ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />
               </div>
             </div>
 
@@ -216,11 +216,11 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting || authLoading}
-              className="w-full py-4 px-4 rounded-2xl text-sm font-black text-white bg-gradient-to-r from-[#1E2E24] via-[#3D3D3D] to-[#1E2E24] border border-zinc-500 hover:border-white shadow-2xl hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2 tracking-wide"
+              className="w-full py-4 px-4 rounded-2xl text-sm font-black text-black bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] border border-[#7D9B86] hover:border-[#496050] shadow-2xl hover:shadow-[0_0_25px_rgba(30,44,34,0.08)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2 tracking-wide"
             >
               {isSubmitting ? (
                 <>
-                  <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin"></div>
+                  <div className="w-4 h-4 rounded-full border-2 border-[#B8CEC0] border-t-white animate-spin"></div>
                   <span className="font-bold">{locale === 'ar' ? 'جاري تسجيل الدخول...' : 'Signing in...'}</span>
                 </>
               ) : (
@@ -233,12 +233,12 @@ export default function LoginPage() {
           </form>
 
           {/* التوجيه للتسجيل */}
-          <div className="mt-8 pt-6 border-t border-zinc-800 text-center">
-            <p className="text-xs sm:text-sm text-zinc-300 font-medium">
+          <div className="mt-8 pt-6 border-t border-[#D3E2D8] text-center">
+            <p className="text-xs sm:text-sm text-black font-medium">
               {t.auth.noAccount}{' '}
               <Link
                 href="/auth/register"
-                className="font-bold text-white underline underline-offset-4 hover:text-zinc-200 transition-colors ml-1 mr-1"
+                className="font-bold text-black underline underline-offset-4 hover:text-black transition-colors ml-1 mr-1"
               >
                 {t.auth.registerNewAccount}
               </Link>
@@ -248,7 +248,7 @@ export default function LoginPage() {
       </main>
 
       {/* التذييل */}
-      <footer className="relative z-10 w-full py-4 text-center text-xs text-zinc-400 border-t border-zinc-900 bg-[#070D09]/80">
+      <footer className="relative z-10 w-full py-4 text-center text-xs text-black border-t border-[#D3E2D8] bg-white/90">
         {t.footer.rights}
       </footer>
     </div>

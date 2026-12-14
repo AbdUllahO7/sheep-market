@@ -118,7 +118,7 @@ export default function ForgotPasswordPage() {
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#070D09] text-white flex flex-col justify-between relative overflow-hidden font-sans selection:bg-[#496050] selection:text-white"
+      className="min-h-screen bg-[#F4F8F5] text-black flex flex-col justify-between relative overflow-hidden font-sans selection:bg-[#D3E2D8] selection:text-black"
     >
       {/* خلفيات */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-white/[0.02] rounded-full blur-3xl pointer-events-none" />
@@ -129,7 +129,7 @@ export default function ForgotPasswordPage() {
         <Link href="/" className="flex items-center gap-2">
           <div className="relative h-12 w-36">
             <Image
-              src="/Sheep/logo-white.png"
+              src="/Sheep/logo.png"
               alt="سوق الغنم"
               fill
               priority
@@ -141,7 +141,7 @@ export default function ForgotPasswordPage() {
           <AuthLanguageSwitch />
           <Link
             href="/auth/login"
-            className="text-xs sm:text-sm font-semibold text-[#D3E2D8] hover:text-white transition-colors flex items-center gap-1.5"
+            className="text-xs sm:text-sm font-semibold text-black hover:text-black transition-colors flex items-center gap-1.5"
           >
             <span>{t.auth.backToLogin}</span>
             <ArrowForward className="w-4 h-4" />
@@ -152,31 +152,31 @@ export default function ForgotPasswordPage() {
       {/* المحتوى */}
       <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
         <div
-          className="w-full max-w-md rounded-3xl bg-[#0F0F0F]/85 backdrop-blur-xl border border-[#1E2C22] p-6 sm:p-10 shadow-2xl"
+          className="w-full max-w-md rounded-3xl bg-white/95 backdrop-blur-xl border border-[#D3E2D8] p-6 sm:p-10 shadow-2xl"
           style={{
-            boxShadow: '0 20px 50px rgba(0,0,0,0.8), 0 0 25px rgba(255,255,255,0.03)',
+            boxShadow: '0 20px 50px rgba(30,44,34,0.12), 0 0 25px rgba(30,44,34,0.08)',
             borderColor: 'rgba(209, 209, 209, 0.15)',
           }}
         >
           <div className="text-center mb-8">
-            <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-3 text-white">
-              <KeyRound className="w-6 h-6 text-[#D3E2D8]" />
+            <div className="w-12 h-12 rounded-2xl bg-[#EAF2EC] border border-[#D3E2D8] flex items-center justify-center mx-auto mb-3 text-black">
+              <KeyRound className="w-6 h-6 text-black" />
             </div>
-            <h1 className="text-2xl font-bold text-white">{t.auth.resetPasswordTitle}</h1>
-            <p className="text-xs sm:text-sm text-[#7D9B86] mt-2">
+            <h1 className="text-2xl font-bold text-black">{t.auth.resetPasswordTitle}</h1>
+            <p className="text-xs sm:text-sm text-black mt-2">
               {step === 1 ? t.auth.resetPasswordDesc : (locale === 'ar' ? 'أدخل الكود المستلم وكلمة المرور الجديدة' : 'Enter received code and new password')}
             </p>
           </div>
 
           {errorMessage && (
-            <div className="mb-6 p-3 rounded-xl bg-red-950/40 border border-red-500/30 text-red-200 text-xs flex items-center gap-2">
+            <div className="mb-6 p-3 rounded-xl bg-red-100 border border-red-500/30 text-black text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
           )}
 
           {successMessage && (
-            <div className="mb-6 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-200 text-xs flex items-center gap-2">
+            <div className="mb-6 p-3 rounded-xl bg-emerald-50 border border-emerald-500/30 text-black text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{successMessage}</span>
             </div>
@@ -185,14 +185,14 @@ export default function ForgotPasswordPage() {
           {step === 1 ? (
             <form onSubmit={handleRequestOtp} className="space-y-5">
               <div>
-                <label className="block text-xs font-semibold text-[#D3E2D8] mb-2">
+                <label className="block text-xs font-semibold text-black mb-2">
                   {t.auth.phoneNumber}
                 </label>
-                <div className="relative flex items-center rounded-2xl bg-[#142219] border border-[#1E2C22] focus-within:border-[#D3E2D8] transition-all overflow-hidden">
+                <div className="relative flex items-center rounded-2xl bg-[#EAF2EC] border border-[#D3E2D8] focus-within:border-[#D3E2D8] transition-all overflow-hidden">
                   <div
                     className={`flex items-center gap-1 px-3 py-3 ${
                       isRtl ? 'border-l' : 'border-r'
-                    } border-[#1E2C22] bg-[#19291E] shrink-0`}
+                    } border-[#D3E2D8] bg-[#E1EBE4] shrink-0`}
                   >
                     <span className="text-base">{selectedCountry.flag}</span>
                     <select
@@ -201,10 +201,10 @@ export default function ForgotPasswordPage() {
                         const c = APP_CONFIG.supportedCountries.find((item) => item.code === e.target.value);
                         if (c) setSelectedCountry(c);
                       }}
-                      className="bg-transparent text-xs text-white focus:outline-none cursor-pointer pr-1"
+                      className="bg-transparent text-xs text-black focus:outline-none cursor-pointer pr-1"
                     >
                       {APP_CONFIG.supportedCountries.map((c) => (
-                        <option key={c.code} value={c.code} className="bg-[#19291E] text-white">
+                        <option key={c.code} value={c.code} className="bg-[#E1EBE4] text-black">
                           {c.dialCode}
                         </option>
                       ))}
@@ -216,16 +216,16 @@ export default function ForgotPasswordPage() {
                     value={phoneNumberOnly}
                     onChange={(e) => setPhoneNumberOnly(e.target.value.replace(/\D/g, ''))}
                     placeholder="50000000"
-                    className="w-full bg-transparent px-4 py-3 text-sm text-white placeholder:text-[#496050] focus:outline-none text-left"
+                    className="w-full bg-transparent px-4 py-3 text-sm text-black placeholder:text-black/55 focus:outline-none text-left"
                   />
-                  <Phone className={`w-4 h-4 text-[#7D9B86] ${isRtl ? 'ml-3' : 'mr-3'} shrink-0`} />
+                  <Phone className={`w-4 h-4 text-black ${isRtl ? 'ml-3' : 'mr-3'} shrink-0`} />
                 </div>
               </div>
 
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3.5 px-4 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-[#1E2C22] via-[#4A4A4A] to-[#1E2C22] border border-[#D3E2D8]/30 hover:border-white shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full py-3.5 px-4 rounded-2xl text-sm font-bold text-black bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] border border-[#D3E2D8]/30 hover:border-[#496050] shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isLoading ? (locale === 'ar' ? 'جاري الإرسال...' : 'Sending...') : t.auth.sendResetCode}
               </button>
@@ -233,7 +233,7 @@ export default function ForgotPasswordPage() {
           ) : (
             <form onSubmit={handleResetPassword} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#D3E2D8] mb-1.5">
+                <label className="block text-xs font-semibold text-black mb-1.5">
                   {locale === 'ar' ? 'كود التحقق من الواتساب' : 'WhatsApp OTP Code'}
                 </label>
                 <input
@@ -243,22 +243,22 @@ export default function ForgotPasswordPage() {
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
                   placeholder="• • • • • •"
-                  className="w-full text-center tracking-[8px] text-xl font-bold py-3 px-4 rounded-2xl bg-[#142219] border border-[#1E2C22] text-white focus:outline-none focus:border-white"
+                  className="w-full text-center tracking-[8px] text-xl font-bold py-3 px-4 rounded-2xl bg-[#EAF2EC] border border-[#D3E2D8] text-black focus:outline-none focus:border-[#496050]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#D3E2D8] mb-1.5">
+                <label className="block text-xs font-semibold text-black mb-1.5">
                   {t.auth.newPassword}
                 </label>
-                <div className="relative flex items-center rounded-2xl bg-[#142219] border border-[#1E2C22] focus-within:border-[#D3E2D8]">
+                <div className="relative flex items-center rounded-2xl bg-[#EAF2EC] border border-[#D3E2D8] focus-within:border-[#D3E2D8]">
                   <button
                     type="button"
                     onClick={() => setShowNewPassword(!showNewPassword)}
-                    className="p-3 text-zinc-400 hover:text-white transition-colors cursor-pointer shrink-0"
+                    className="p-3 text-black hover:text-black transition-colors cursor-pointer shrink-0"
                     aria-label="Toggle new password"
                   >
-                    {showNewPassword ? <EyeOff className="w-4 h-4 text-zinc-300" /> : <Eye className="w-4 h-4 text-zinc-400 hover:text-white" />}
+                    {showNewPassword ? <EyeOff className="w-4 h-4 text-black" /> : <Eye className="w-4 h-4 text-black hover:text-black" />}
                   </button>
                   <input
                     type={showNewPassword ? 'text' : 'password'}
@@ -266,24 +266,24 @@ export default function ForgotPasswordPage() {
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-transparent px-3 py-3 text-sm text-white focus:outline-none text-left"
+                    className="w-full bg-transparent px-3 py-3 text-sm text-black focus:outline-none text-left"
                   />
-                  <Lock className={`w-4 h-4 text-[#7D9B86] ${isRtl ? 'ml-3' : 'mr-3'} shrink-0`} />
+                  <Lock className={`w-4 h-4 text-black ${isRtl ? 'ml-3' : 'mr-3'} shrink-0`} />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#D3E2D8] mb-1.5">
+                <label className="block text-xs font-semibold text-black mb-1.5">
                   {t.auth.confirmNewPassword}
                 </label>
-                <div className="relative flex items-center rounded-2xl bg-[#142219] border border-[#1E2C22] focus-within:border-[#D3E2D8]">
+                <div className="relative flex items-center rounded-2xl bg-[#EAF2EC] border border-[#D3E2D8] focus-within:border-[#D3E2D8]">
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="p-3 text-zinc-400 hover:text-white transition-colors cursor-pointer shrink-0"
+                    className="p-3 text-black hover:text-black transition-colors cursor-pointer shrink-0"
                     aria-label="Toggle confirm new password"
                   >
-                    {showConfirmPassword ? <EyeOff className="w-4 h-4 text-zinc-300" /> : <Eye className="w-4 h-4 text-zinc-400 hover:text-white" />}
+                    {showConfirmPassword ? <EyeOff className="w-4 h-4 text-black" /> : <Eye className="w-4 h-4 text-black hover:text-black" />}
                   </button>
                   <input
                     type={showConfirmPassword ? 'text' : 'password'}
@@ -291,32 +291,32 @@ export default function ForgotPasswordPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-transparent px-3 py-3 text-sm text-white focus:outline-none text-left"
+                    className="w-full bg-transparent px-3 py-3 text-sm text-black focus:outline-none text-left"
                   />
-                  <Lock className={`w-4 h-4 text-[#7D9B86] ${isRtl ? 'ml-3' : 'mr-3'} shrink-0`} />
+                  <Lock className={`w-4 h-4 text-black ${isRtl ? 'ml-3' : 'mr-3'} shrink-0`} />
                 </div>
               </div>
 
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3.5 px-4 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-[#1E2C22] via-[#4A4A4A] to-[#1E2C22] border border-[#D3E2D8]/30 hover:border-white shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
+                className="w-full py-3.5 px-4 rounded-2xl text-sm font-bold text-black bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] border border-[#D3E2D8]/30 hover:border-[#496050] shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
               >
                 {isLoading ? (locale === 'ar' ? 'جاري الحفظ...' : 'Saving...') : (locale === 'ar' ? 'تأكيد وتعيين كلمة المرور الجديدة' : 'Confirm New Password')}
               </button>
 
-              <div className="pt-2 text-center text-xs font-semibold text-zinc-300">
+              <div className="pt-2 text-center text-xs font-semibold text-black">
                 {canResend ? (
                   <button
                     type="button"
                     onClick={() => handleRequestOtp()}
                     disabled={isLoading}
-                    className="font-bold text-white underline underline-offset-4 hover:text-zinc-200 transition-colors cursor-pointer"
+                    className="font-bold text-black underline underline-offset-4 hover:text-black transition-colors cursor-pointer"
                   >
                     {locale === 'ar' ? 'إعادة إرسال الرمز عبر واتساب' : 'Resend code via WhatsApp'}
                   </button>
                 ) : (
-                  <div className="flex items-center justify-center gap-1.5 text-zinc-400">
+                  <div className="flex items-center justify-center gap-1.5 text-black">
                     <Clock className="w-4 h-4" />
                     <span>{locale === 'ar' ? `إعادة الإرسال خلال ${timer} ثانية` : `Resend in ${timer}s`}</span>
                   </div>
@@ -327,7 +327,7 @@ export default function ForgotPasswordPage() {
         </div>
       </main>
 
-      <footer className="relative z-10 w-full py-4 text-center text-xs text-[#496050]">
+      <footer className="relative z-10 w-full py-4 text-center text-xs text-black">
         {t.footer.rights}
       </footer>
     </div>

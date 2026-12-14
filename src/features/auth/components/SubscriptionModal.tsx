@@ -315,21 +315,21 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-md animate-fade-in"
       dir={isRtl ? "rtl" : "ltr"}
       {...modalProps}
       aria-labelledby="subscription-modal-title"
     >
       <div
         ref={modalRef}
-        className={`relative w-full max-w-lg rounded-3xl bg-[#111C15] border border-[#1E2C22] p-6 sm:p-8 shadow-2xl ${
-          isRtl ? 'text-right' : 'text-left'
-        } text-white overflow-hidden`}
+        className={`relative w-full max-w-lg rounded-3xl bg-white border border-[#D3E2D8] p-6 sm:p-8 shadow-2xl ${
+          isRtl ? 'text-start' : 'text-left'
+        } text-black overflow-hidden`}
         style={{
-          boxShadow: '0 20px 60px rgba(0,0,0,0.8), 0 0 30px rgba(209, 209, 209, 0.05)',
+          boxShadow: '0 20px 60px rgba(30,44,34,0.12), 0 0 30px rgba(209, 209, 209, 0.05)',
         }}
       >
-        <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-white/5 blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-[#EAF2EC] blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-48 h-48 rounded-full bg-[#496050]/10 blur-3xl pointer-events-none" />
 
         {canDismiss && onClose && (
@@ -338,33 +338,33 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
             onClick={onClose}
             className={`absolute top-4 ${
               isRtl ? 'left-4' : 'right-4'
-            } p-2 rounded-full text-[#7D9B86] hover:text-white hover:bg-white/10 transition-colors cursor-pointer`}
+            } p-2 rounded-full text-black hover:text-black hover:bg-[#D3E2D8] transition-colors cursor-pointer`}
           >
             <X className="w-5 h-5" />
           </button>
         )}
 
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1E2C22] to-[#496050] border border-[#D3E2D8]/30 flex items-center justify-center text-white shadow-lg shrink-0">
-            <Sparkles className="w-6 h-6 text-[#D3E2D8]" />
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#D3E2D8] to-[#496050] border border-[#D3E2D8]/30 flex items-center justify-center text-black shadow-lg shrink-0">
+            <Sparkles className="w-6 h-6 text-black" />
           </div>
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-[#D3E2D8] border border-white/10">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E1EBE4] text-black border border-[#D3E2D8]">
+              <ShieldCheck className="w-3.5 h-3.5 text-black" />
               {subT.dedicatedPlanFor} {getRoleLabel()}
             </div>
-            <h2 id="subscription-modal-title" className="text-xl font-bold text-white mt-1">{subT.title}</h2>
+            <h2 id="subscription-modal-title" className="text-xl font-bold text-black mt-1">{subT.title}</h2>
           </div>
         </div>
 
-        <p className="text-sm text-[#7D9B86] mb-6 leading-relaxed">
+        <p className="text-sm text-black mb-6 leading-relaxed">
           {subT.descriptionPrefix}{getRoleLabel()}{subT.descriptionSuffix}
         </p>
 
         {errorMessage && (
-          <div className="mb-4 p-3.5 rounded-2xl bg-red-950/50 border border-red-500/40 text-red-200 text-xs flex flex-col gap-2.5">
+          <div className="mb-4 p-3.5 rounded-2xl bg-red-100 border border-red-500/40 text-black text-xs flex flex-col gap-2.5">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+              <AlertCircle className="w-4 h-4 shrink-0 text-black" />
               <span className="leading-relaxed">{errorMessage}</span>
             </div>
             {(errorMessage.includes('مستندات') ||
@@ -388,7 +388,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
         {loading ? (
           <div className="py-12 flex flex-col items-center justify-center">
             <div className="w-8 h-8 rounded-full border-2 border-[#496050] border-t-white animate-spin mb-3"></div>
-            <p className="text-xs text-[#7D9B86]">{subT.loadingDetails}</p>
+            <p className="text-xs text-black">{subT.loadingDetails}</p>
           </div>
         ) : (
           selectedPlan && (
@@ -396,7 +396,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               {/* قائمة الباقات المسموحة لدور المستخدم في حال وجود أكثر من باقة */}
               {plans.length > 1 && (
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-[#D3E2D8]">
+                  <div className="text-xs font-semibold text-black">
                     {subT.availablePlans || (isRtl ? 'الباقات المتاحة لدورك:' : 'Available Plans:')}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -409,20 +409,20 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                           onClick={() => setSelectedPlanId(p.id)}
                           className={`p-3 rounded-2xl text-start transition-all cursor-pointer border ${
                             isSelected
-                              ? 'bg-gradient-to-br from-white/10 to-white/5 border-white shadow-lg shadow-white/5'
-                              : 'bg-[#142219] border-[#1E2C22] hover:border-[#4B4B4B]'
+                              ? 'bg-gradient-to-br from-white/10 to-white/5 border-[#496050] shadow-lg shadow-white/5'
+                              : 'bg-[#EAF2EC] border-[#D3E2D8] hover:border-[#4B4B4B]'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-1 gap-2">
-                            <span className="text-xs font-bold text-white truncate">{p.title || p.name}</span>
+                            <span className="text-xs font-bold text-black truncate">{p.title || p.name}</span>
                             <div className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
-                              isSelected ? 'border-white bg-white' : 'border-[#496050]'
+                              isSelected ? 'border-[#496050] bg-white' : 'border-[#496050]'
                             }`}>
-                              {isSelected && <div className="w-2 h-2 rounded-full bg-black" />}
+                              {isSelected && <div className="w-2 h-2 rounded-full bg-[#EAF2EC]" />}
                             </div>
                           </div>
-                          <div className="text-sm font-extrabold text-white font-mono">
-                            {p.price} <span className="text-[10px] font-normal text-[#7D9B86]">{p.currency || subT.currency} / {p.durationDays ? `${p.durationDays} ${subT.days}` : subT.monthly}</span>
+                          <div className="text-sm font-extrabold text-black font-mono">
+                            {p.price} <span className="text-[10px] font-normal text-black">{p.currency || subT.currency} / {p.durationDays ? `${p.durationDays} ${subT.days}` : subT.monthly}</span>
                           </div>
                         </button>
                       );
@@ -431,18 +431,18 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 </div>
               )}
 
-              <div className="rounded-2xl bg-[#19291E] border border-[#1E2C22] p-4 flex items-center justify-between">
+              <div className="rounded-2xl bg-[#E1EBE4] border border-[#D3E2D8] p-4 flex items-center justify-between">
                 <div>
-                  <div className="text-xs text-[#7D9B86]">{selectedPlan.title || subT.subscriptionValue}</div>
-                  <div className="text-2xl font-black text-white flex items-baseline gap-1 mt-0.5 font-mono">
+                  <div className="text-xs text-black">{selectedPlan.title || subT.subscriptionValue}</div>
+                  <div className="text-2xl font-black text-black flex items-baseline gap-1 mt-0.5 font-mono">
                     <span>{selectedPlan.price}</span>
-                    <span className="text-xs font-normal text-[#D3E2D8]">
+                    <span className="text-xs font-normal text-black">
                       {selectedPlan.currency || subT.currency} / {selectedPlan.durationDays ? `${selectedPlan.durationDays} ${subT.days}` : subT.monthly}
                     </span>
                   </div>
                 </div>
-                <div className={isRtl ? "text-left" : "text-right"}>
-                  <span className="text-xs px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+                <div className={isRtl ? "text-left" : "text-start"}>
+                  <span className="text-xs px-3 py-1 rounded-lg bg-emerald-500/10 text-black border border-emerald-500/20 font-medium">
                     {subT.instantActivation}
                   </span>
                 </div>
@@ -450,11 +450,11 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
 
               {selectedPlan.features && selectedPlan.features.length > 0 && (
                 <div className="space-y-2.5">
-                  <div className="text-xs font-semibold text-[#D3E2D8]">{subT.planFeaturesTitle}</div>
+                  <div className="text-xs font-semibold text-black">{subT.planFeaturesTitle}</div>
                   <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
                     {selectedPlan.features.map((feat, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs text-[#D3E2D8]">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <div key={idx} className="flex items-start gap-2.5 text-xs text-black">
+                        <CheckCircle2 className="w-4 h-4 text-black shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -463,7 +463,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               )}
 
               <div>
-                <label htmlFor="coupon" className="block text-xs text-[#7D9B86] mb-1.5 font-medium">
+                <label htmlFor="coupon" className="block text-xs text-black mb-1.5 font-medium">
                   {subT.discountCouponLabel}
                 </label>
                 <input
@@ -472,7 +472,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value)}
                   placeholder={subT.discountCouponPlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D1610] border border-[#1E2C22] text-white text-xs placeholder:text-[#496050] focus:outline-none focus:border-[#D3E2D8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D3E2D8] text-black text-xs placeholder:text-black/55 focus:outline-none focus:border-[#D3E2D8]"
                 />
               </div>
 
@@ -482,7 +482,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                     type="button"
                     onClick={handleRecheckPayment}
                     disabled={isCheckingPending}
-                    className="w-full py-3 px-4 rounded-xl text-sm font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-3 px-4 rounded-xl text-sm font-bold text-black bg-[#FACC15]/10 border border-emerald-500/30 hover:bg-emerald-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {isCheckingPending ? (
                       <>
@@ -491,7 +491,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                       </>
                     ) : (
                       <>
-                        <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                        <ShieldCheck className="w-4 h-4 text-black" />
                         <span>{subT.recheckKnetBtn}</span>
                       </>
                     )}
@@ -522,7 +522,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="w-full py-2 text-xs text-[#7D9B86] hover:text-white transition-colors text-center cursor-pointer"
+                    className="w-full py-2 text-xs text-black hover:text-black transition-colors text-center cursor-pointer"
                   >
                     {subT.cancelAndBrowse}
                   </button>

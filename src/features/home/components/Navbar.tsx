@@ -4,6 +4,7 @@ import Link from "@/compat/Link";
 import { usePathname } from "@/compat/navigation";
 import { Menu, X, User as UserIcon, LogOut, Sparkles, ShieldCheck, Gavel, Wallet, Trash2 } from "lucide-react";
 import { useLanguage } from "@/i18n";
+import { useTheme } from "@/core/hooks/useTheme";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { WalletModal } from "@/features/wallet/components/WalletModal";
 import { DeleteAccountModal } from "@/features/auth/components/DeleteAccountModal";
@@ -25,6 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
       : "home"
   );
   const { t, isRtl, locale } = useLanguage();
+  const { isDark } = useTheme();
   const { user, isAuthenticated, hasActiveSubscription, logout } = useAuth();
 
   const navLinks = [
@@ -107,10 +109,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
   return (
     <nav className="w-full relative z-40 px-3 sm:px-6 md:px-8 lg:px-10 pt-3 pb-2">
       <div
-        className="max-w-[1440px] mx-auto rounded-2xl bg-[#070D09]/85 backdrop-blur-md px-4 sm:px-5 lg:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-3 xl:gap-6 border shadow-2xl transition-all duration-300"
+        className="max-w-[1440px] mx-auto rounded-2xl bg-white/95 backdrop-blur-md px-4 sm:px-5 lg:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-3 xl:gap-6 border shadow-2xl transition-all duration-300"
         style={{
           borderColor: "rgba(209, 209, 209, 0.25)",
-          boxShadow: "0 8px 30px rgba(0, 0, 0, 0.6)",
+          boxShadow: "0 8px 30px rgba(30,44,34,0.12)",
         }}
       >
         {/* الشعار */}
@@ -118,7 +120,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
           <Link href="/" className="flex items-center cursor-pointer">
             <div className="relative h-9 w-24 sm:h-11 sm:w-32">
               <Image
-                src="/Sheep/logo-white.png"
+                src={isDark ? "/Sheep/logo-white.png" : "/Sheep/logo.png"}
                 alt="سوق الغنم"
                 fill
                 priority
@@ -137,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
                 key={link.id}
                 href={link.href}
                 className={`relative py-1 text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors duration-200 ${
-                  isActive ? "text-white font-bold" : "text-[#D3E2D8] hover:text-white"
+                  isActive ? "text-black font-bold" : "text-black hover:text-black"
                 }`}
               >
                 {link.label}
@@ -162,10 +164,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
               <button
                 type="button"
                 onClick={() => setIsWalletModalOpen(true)}
-                className="px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-bold text-[#D3E2D8] hover:text-white bg-[#142219] hover:bg-[#1E2E24] border border-[#2B3F31] hover:border-[#666] transition-all flex items-center gap-1.5 shadow-md cursor-pointer whitespace-nowrap flex-shrink-0"
+                className="px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-bold text-black hover:text-black bg-[#EAF2EC] hover:bg-[#D3E2D8] border border-[#B8CEC0] hover:border-[#496050] transition-all flex items-center gap-1.5 shadow-md cursor-pointer whitespace-nowrap flex-shrink-0"
                 title={t.navbar.walletTitle || (isRtl ? "المحفظة والرصيد" : "Wallet")}
               >
-                <Wallet className="w-3.5 h-3.5 text-emerald-300 flex-shrink-0" />
+                <Wallet className="w-3.5 h-3.5 text-black flex-shrink-0" />
                 <span className="whitespace-nowrap">{t.navbar.wallet || (isRtl ? "المحفظة" : "Wallet")}</span>
               </button>
 
@@ -173,9 +175,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
               {!hasActiveSubscription && (
                 <Link
                   href="/auth/subscription-payment"
-                  className="px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#1E2C22] via-[#4A4A4A] to-[#1E2C22] border border-[#D3E2D8]/40 hover:border-white shadow-lg flex items-center gap-1.5 cursor-pointer whitespace-nowrap flex-shrink-0"
+                  className="px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-bold text-black bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] border border-[#D3E2D8]/40 hover:border-[#496050] shadow-lg flex items-center gap-1.5 cursor-pointer whitespace-nowrap flex-shrink-0"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-300 animate-pulse flex-shrink-0" />
+                  <Sparkles className="w-3.5 h-3.5 text-black animate-pulse flex-shrink-0" />
                   <span className="whitespace-nowrap">{t.navbar.activatePlan || (isRtl ? "تفعيل الاشتراك" : "Activate Plan")}</span>
                 </Link>
               )}
@@ -183,17 +185,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
               {/* شارة المستخدم والدور ورابط صفحة حالة التوثيق */}
               <Link
                 href="/auth/pending-approval"
-                className="flex items-center gap-2 px-2.5 xl:px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-[#333] transition-colors cursor-pointer flex-shrink-0 max-w-[130px] xl:max-w-[170px]"
+                className="flex items-center gap-2 px-2.5 xl:px-3 py-1.5 rounded-xl bg-[#EAF2EC] hover:bg-[#D3E2D8] border border-[#C5D9CC] transition-colors cursor-pointer flex-shrink-0 max-w-[130px] xl:max-w-[170px]"
                 title={isRtl ? "حالة توثيق الحساب والاشتراك" : "Account Verification & Subscription Status"}
               >
-                <div className="w-6 h-6 xl:w-7 xl:h-7 rounded-full bg-white/10 border border-[#D3E2D8] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                <div className="w-6 h-6 xl:w-7 xl:h-7 rounded-full bg-[#E1EBE4] border border-[#D3E2D8] flex items-center justify-center text-black text-xs font-bold flex-shrink-0">
                   {user.fullName ? user.fullName[0] : "خ"}
                 </div>
-                <div className={`flex flex-col min-w-0 ${isRtl ? "text-right" : "text-left"}`}>
-                  <span className="text-xs font-bold text-white leading-tight truncate block">
+                <div className={`flex flex-col min-w-0 ${isRtl ? "text-start" : "text-left"}`}>
+                  <span className="text-xs font-bold text-black leading-tight truncate block">
                     {user.fullName}
                   </span>
-                  <span className="text-[10px] text-emerald-300 font-semibold whitespace-nowrap block truncate">
+                  <span className="text-[10px] text-black font-semibold whitespace-nowrap block truncate">
                     {getRoleBadge(user.role)}
                   </span>
                 </div>
@@ -203,7 +205,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
               <button
                 type="button"
                 onClick={() => logout()}
-                className="p-1.5 xl:p-2 rounded-xl text-[#7D9B86] hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer flex-shrink-0"
+                className="p-1.5 xl:p-2 rounded-xl text-black hover:text-black hover:bg-red-500/10 transition-colors cursor-pointer flex-shrink-0"
                 title={t.navbar.logout || (isRtl ? "تسجيل الخروج" : "Logout")}
               >
                 <LogOut className="w-4 h-4" />
@@ -213,7 +215,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
               <button
                 type="button"
                 onClick={() => setIsDeleteAccountOpen(true)}
-                className="p-1.5 xl:p-2 rounded-xl text-zinc-600 hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer flex-shrink-0"
+                className="p-1.5 xl:p-2 rounded-xl text-black hover:text-black hover:bg-red-500/10 transition-colors cursor-pointer flex-shrink-0"
                 title={isRtl ? "حذف الحساب نهائياً" : "Delete Account"}
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -223,13 +225,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
             <div className="flex items-center gap-2 flex-shrink-0">
               <Link
                 href="/auth/login"
-                className="px-3 xl:px-4 py-2 rounded-xl text-xs font-bold text-white hover:bg-white/10 transition-colors whitespace-nowrap"
+                className="px-3 xl:px-4 py-2 rounded-xl text-xs font-bold text-black hover:bg-[#D3E2D8] transition-colors whitespace-nowrap"
               >
                 {t.navbar.login || (isRtl ? "تسجيل الدخول" : "Login")}
               </Link>
               <Link
                 href="/auth/register"
-                className="px-3 xl:px-4 py-2 rounded-xl text-xs font-bold text-black bg-white hover:bg-[#E1EBE4] transition-all shadow-md whitespace-nowrap"
+                className="px-3 xl:px-4 py-2 rounded-xl text-xs font-bold text-black bg-[#FACC15] hover:bg-[#FDE047] transition-all shadow-md whitespace-nowrap"
               >
                 {t.navbar.register || (isRtl ? "حساب جديد" : "Register")}
               </Link>
@@ -242,7 +244,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 rounded-xl text-[#D3E2D8] hover:text-white hover:bg-white/10 transition-colors"
+            className="p-2 rounded-xl text-black hover:text-black hover:bg-[#D3E2D8] transition-colors"
             aria-label="Toggle Menu"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -252,30 +254,30 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
 
       {/* قائمة الجوال المنسدلة */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden mt-2 max-w-7xl mx-auto rounded-2xl bg-[#111C15] border border-[#1E2C22] p-4 flex flex-col gap-3 shadow-2xl">
+        <div className="lg:hidden mt-2 max-w-7xl mx-auto rounded-2xl bg-white border border-[#D3E2D8] p-4 flex flex-col gap-3 shadow-2xl">
           {navLinks.map((link) => (
             <Link
               key={link.id}
               href={link.href}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="py-2 px-3 rounded-lg text-sm font-semibold text-[#D3E2D8] hover:text-white hover:bg-white/5 transition-colors"
+              className="py-2 px-3 rounded-lg text-sm font-semibold text-black hover:text-black hover:bg-[#E1EBE4] transition-colors"
             >
               {link.label}
             </Link>
           ))}
 
           {isAuthenticated && user ? (
-            <div className="pt-2 border-t border-[#1E2C22] flex flex-col gap-2">
+            <div className="pt-2 border-t border-[#D3E2D8] flex flex-col gap-2">
               <button
                 type="button"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
                   setIsWalletModalOpen(true);
                 }}
-                className="py-2 px-3 rounded-lg text-sm font-semibold text-white bg-[#19291E] hover:bg-[#282828] border border-[#333] flex items-center justify-between"
+                className="py-2 px-3 rounded-lg text-sm font-semibold text-black bg-[#E1EBE4] hover:bg-[#D3E2D8] border border-[#C5D9CC] flex items-center justify-between"
               >
                 <div className="flex items-center gap-2">
-                  <Wallet className="w-4 h-4 text-emerald-300" />
+                  <Wallet className="w-4 h-4 text-black" />
                   <span>{t.navbar.walletTitle || (isRtl ? "المحفظة والرصيد" : "My Wallet")}</span>
                 </div>
               </button>
@@ -283,10 +285,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
               <Link
                 href="/auth/pending-approval"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="py-2 px-3 rounded-lg text-sm font-semibold text-zinc-300 hover:text-white bg-[#19291E] hover:bg-[#282828] border border-[#333] flex items-center justify-between"
+                className="py-2 px-3 rounded-lg text-sm font-semibold text-black hover:text-black bg-[#E1EBE4] hover:bg-[#D3E2D8] border border-[#C5D9CC] flex items-center justify-between"
               >
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <ShieldCheck className="w-4 h-4 text-black" />
                   <span>{isRtl ? "حالة التوثيق ومستندات الحساب" : "Verification Status & Documents"}</span>
                 </div>
               </Link>
@@ -295,9 +297,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
                 <Link
                   href="/auth/subscription-payment"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#1E2C22] via-[#4A4A4A] to-[#1E2C22] border border-emerald-400/40 flex items-center justify-center gap-2"
+                  className="py-2.5 px-4 rounded-xl text-xs font-bold text-black bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] border border-emerald-400/40 flex items-center justify-center gap-2"
                 >
-                  <Sparkles className="w-4 h-4 text-emerald-300" />
+                  <Sparkles className="w-4 h-4 text-black" />
                   <span>{t.navbar.activatePlan || (isRtl ? "استكمال الدفع وتفعيل الاشتراك" : "Complete Payment & Activate")}</span>
                 </Link>
               )}
@@ -308,7 +310,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
                   setIsMobileMenuOpen(false);
                   logout();
                 }}
-                className="py-2 px-3 rounded-lg text-sm font-semibold text-red-400 hover:bg-red-500/10 flex items-center gap-2 transition-colors"
+                className="py-2 px-3 rounded-lg text-sm font-semibold text-black hover:bg-red-500/10 flex items-center gap-2 transition-colors"
               >
                 <LogOut className="w-4 h-4" />
                 <span>{t.navbar.logout || (isRtl ? "تسجيل الخروج" : "Logout")}</span>
@@ -320,25 +322,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
                   setIsMobileMenuOpen(false);
                   setIsDeleteAccountOpen(true);
                 }}
-                className="py-2 px-3 rounded-lg text-xs font-semibold text-zinc-500 hover:text-red-400 hover:bg-red-500/10 flex items-center gap-2 transition-colors"
+                className="py-2 px-3 rounded-lg text-xs font-semibold text-black hover:text-black hover:bg-red-500/10 flex items-center gap-2 transition-colors"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>{isRtl ? "حذف الحساب نهائياً" : "Delete Account"}</span>
               </button>
             </div>
           ) : (
-            <div className="pt-2 border-t border-[#1E2C22] flex items-center gap-2">
+            <div className="pt-2 border-t border-[#D3E2D8] flex items-center gap-2">
               <Link
                 href="/auth/login"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex-1 py-2.5 px-3 rounded-xl text-center text-xs font-bold text-white bg-white/10 hover:bg-white/15 transition-colors"
+                className="flex-1 py-2.5 px-3 rounded-xl text-center text-xs font-bold text-black bg-[#E1EBE4] hover:bg-[#D3E2D8] transition-colors"
               >
                 {t.navbar.login || (isRtl ? "تسجيل الدخول" : "Login")}
               </Link>
               <Link
                 href="/auth/register"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex-1 py-2.5 px-3 rounded-xl text-center text-xs font-bold text-black bg-white hover:bg-[#D3E2D8] transition-colors"
+                className="flex-1 py-2.5 px-3 rounded-xl text-center text-xs font-bold text-black bg-[#FACC15] hover:bg-[#FDE047] transition-colors"
               >
                 {t.navbar.register || (isRtl ? "حساب جديد" : "Register")}
               </Link>

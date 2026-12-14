@@ -96,31 +96,31 @@ export const AuctionsSection = () => {
     user?.role === "StableOwner";
 
   return (
-    <section id="auctions" className="w-full py-20 lg:py-28 px-4 sm:px-8 md:px-12 bg-[#070D09] text-white relative overflow-hidden" dir={isRtl ? "rtl" : "ltr"}>
+    <section id="auctions" className="w-full py-20 lg:py-28 px-4 sm:px-8 md:px-12 bg-[#F4F8F5] text-black relative overflow-hidden" dir={isRtl ? "rtl" : "ltr"}>
       <div className="max-w-[1620px] mx-auto flex flex-col gap-12 sm:gap-16">
         
         {/* 1. رأس القسم المركزي المعتمد للهوية الرسمية */}
         <div className="flex flex-col items-center justify-center text-center gap-3">
-          <span className="text-xl sm:text-2xl lg:text-[30px] font-normal text-white leading-[33px]">
+          <span className="text-xl sm:text-2xl lg:text-[30px] font-normal text-black leading-[33px]">
             {t.auctionsSection.badge}
           </span>
 
           <SectionDivider />
 
-          <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-white leading-tight max-w-4xl px-2">
+          <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-black leading-tight max-w-4xl px-2">
             {t.auctionsSection.heading}
           </h2>
 
-          <p className="text-sm sm:text-base text-[#7D9B86] max-w-2xl mt-1 leading-relaxed">
+          <p className="text-sm sm:text-base text-black max-w-2xl mt-1 leading-relaxed">
             {t.auctionsSection.description}
           </p>
         </div>
 
         {/* 2. شريط الأزرار والإجراءات */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1E2E24] pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D3E2D8] pb-6">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-sm font-bold text-white">
+            <span className="text-sm font-bold text-black">
               {t.auctionsSection.activeAuctions} ({auctions.length})
             </span>
           </div>
@@ -131,7 +131,7 @@ export const AuctionsSection = () => {
               <button
                 type="button"
                 onClick={handleCreateAuctionClick}
-                className="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-black bg-gradient-to-r from-[#FFFFFF] via-[#F4F8F5] to-[#D3E2D8] hover:scale-105 transition-all shadow-[0_4px_15px_rgba(255,255,255,0.2)] flex items-center gap-2 cursor-pointer"
+                className="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-black bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] hover:scale-105 transition-all shadow-[0_4px_15px_rgba(30,44,34,0.08)] flex items-center gap-2 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>{t.auctionsSection.createNewAuction}</span>
@@ -141,7 +141,7 @@ export const AuctionsSection = () => {
             {/* رابط كافة المزادات */}
             <Link
               href="/auctions"
-              className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#D3E2D8] hover:text-white bg-[#111C15] hover:bg-[#19291E] border border-[#1E2C22] transition-colors flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-black hover:text-black bg-white hover:bg-[#D3E2D8] border border-[#D3E2D8] transition-colors flex items-center gap-1.5"
             >
               <span>{t.auctionsSection.viewAllAuctions}</span>
               <ArrowLeft className={`w-4 h-4 transition-transform ${isRtl ? "" : "rotate-180"}`} />
@@ -151,13 +151,13 @@ export const AuctionsSection = () => {
 
         {/* 3. شبكة كروت المزادات */}
         {isLoading && auctions.length === 0 ? (
-          <div className="py-20 flex flex-col items-center justify-center gap-3 text-zinc-500">
-            <RefreshCw className="w-8 h-8 animate-spin text-[#7D9B86]" />
+          <div className="py-20 flex flex-col items-center justify-center gap-3 text-black">
+            <RefreshCw className="w-8 h-8 animate-spin text-black" />
             <span className="text-sm">{t.auctionsSection.loadingAuctions}</span>
           </div>
         ) : auctions.length === 0 ? (
-          <div className="py-20 flex flex-col items-center justify-center gap-3 text-zinc-500">
-            <Gavel className="w-10 h-10 text-zinc-600" />
+          <div className="py-20 flex flex-col items-center justify-center gap-3 text-black">
+            <Gavel className="w-10 h-10 text-black" />
             <span className="text-sm">{t.auctionsSection.noActiveAuctions}</span>
           </div>
         ) : (

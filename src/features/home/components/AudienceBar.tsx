@@ -23,7 +23,7 @@ export const AudienceBar = () => {
         <VisitorsIcon
           size={56}
           color="#D3E2D8"
-          className="group-hover:text-white transition-colors duration-200"
+          className="group-hover:text-black transition-colors duration-200"
         />
       ),
     },
@@ -36,7 +36,7 @@ export const AudienceBar = () => {
         <OwnersIcon
           size={56}
           color="#D3E2D8"
-          className="group-hover:text-white transition-colors duration-200"
+          className="group-hover:text-black transition-colors duration-200"
         />
       ),
     },
@@ -49,7 +49,7 @@ export const AudienceBar = () => {
         <StablesIcon
           size={56}
           color="#D3E2D8"
-          className="group-hover:text-white transition-colors duration-200"
+          className="group-hover:text-black transition-colors duration-200"
         />
       ),
     },
@@ -62,7 +62,7 @@ export const AudienceBar = () => {
         <MerchantsIcon
           size={56}
           color="#D3E2D8"
-          className="group-hover:text-white transition-colors duration-200"
+          className="group-hover:text-black transition-colors duration-200"
         />
       ),
     },
@@ -75,7 +75,7 @@ export const AudienceBar = () => {
         <AdvertisersIcon
           size={56}
           color="#D3E2D8"
-          className="group-hover:text-white transition-colors duration-200"
+          className="group-hover:text-black transition-colors duration-200"
         />
       ),
     },
@@ -84,10 +84,10 @@ export const AudienceBar = () => {
   return (
     <div id="categories" className="w-full max-w-[1620px] mx-auto px-4 sm:px-8 -mt-16 sm:-mt-24 relative z-30">
       <div
-        className="w-full bg-[#1E2C22] rounded-[26px] p-4 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-6 border shadow-2xl"
+        className="w-full bg-[#D3E2D8] rounded-[26px] p-4 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-6 border shadow-2xl"
         style={{
           borderColor: '#496050',
-          boxShadow: '0px 8px 30px rgba(0, 0, 0, 0.5)',
+          boxShadow: '0px 8px 30px rgba(30,44,34,0.12)',
         }}
       >
         {/* فئات المستفيدين الخمسة (على اليمين) */}
@@ -97,12 +97,12 @@ export const AudienceBar = () => {
               <Link
                 href={cat.href}
                 title={cat.description}
-                className="flex flex-col items-center justify-center gap-2.5 py-3 px-3.5 rounded-2xl group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:bg-white/[0.04]"
+                className="flex flex-col items-center justify-center gap-2.5 py-3 px-3.5 rounded-2xl group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:bg-[#F4F8F5]"
               >
                 <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 drop-shadow-md">
                   {cat.icon}
                 </div>
-                <span className="text-base sm:text-lg font-bold text-[#D3E2D8] group-hover:text-white transition-colors text-center whitespace-nowrap">
+                <span className="text-base sm:text-lg font-bold text-black group-hover:text-black transition-colors text-center whitespace-nowrap">
                   {cat.title}
                 </span>
               </Link>
@@ -125,7 +125,7 @@ export const AudienceBar = () => {
           href="#about"
           className="w-full lg:w-[280px] h-[180px] lg:h-[210px] shrink-0 rounded-[15px] p-6 flex items-center justify-center text-center shadow-lg transition-transform hover:scale-[1.02] bg-[#F4F8F5] border border-[#D3E2D8] cursor-pointer"
         >
-          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-black text-[#1E2C22] leading-[1.3]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-black text-black leading-[1.3]">
             {t.audience.mainTitle}
             <br />
             {t.audience.mainTitleLine2}

@@ -20,7 +20,7 @@ export const ListingCard = ({ listing, onSelect }: ListingCardProps) => {
           alt={listing.title}
         />
         {listing.isVerified && (
-          <span className="absolute top-3 right-3 bg-brand-primary text-white text-xs font-semibold px-2.5 py-1 rounded-full">
+          <span className="absolute top-3 right-3 bg-brand-primary text-black text-xs font-semibold px-2.5 py-1 rounded-full">
             ✓ مفحوص وموثق
           </span>
         )}
@@ -29,25 +29,25 @@ export const ListingCard = ({ listing, onSelect }: ListingCardProps) => {
       {/* تفاصيل الغنم */}
       <div className="p-4 flex flex-col gap-2 flex-grow">
         <div className="flex justify-between items-center text-xs">
-          <span className="text-brand-medium">
+          <span className="text-black">
             السلالة: {listing.breed}
           </span>
-          <span className="text-brand-secondary">
+          <span className="text-black">
             {listing.city}، {listing.country}
           </span>
         </div>
 
-        <h3 className="text-sm font-bold text-brand-primary line-clamp-1">
+        <h3 className="text-sm font-bold text-black line-clamp-1">
           {listing.title}
         </h3>
 
         <div className="mt-auto pt-3 border-t border-brand-border flex justify-between items-center">
-          <span className="text-base font-bold text-brand-primary">
+          <span className="text-base font-bold text-black">
             {formatPrice(listing.price, listing.currency)}
           </span>
           <button
             type="button"
-            className="bg-brand-surface text-brand-primary border border-brand-border px-3 py-1 rounded-lg text-xs font-semibold hover:bg-brand-light/30 transition-colors"
+            className="bg-brand-surface text-black border border-brand-border px-3 py-1 rounded-lg text-xs font-semibold hover:bg-brand-light/30 transition-colors"
           >
             التفاصيل
           </button>

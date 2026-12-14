@@ -237,37 +237,37 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-md animate-fade-in" dir={isRtl ? "rtl" : "ltr"}>
+      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-md animate-fade-in" dir={isRtl ? "rtl" : "ltr"}>
         <div
-          className="relative w-full max-w-2xl rounded-t-[32px] sm:rounded-[30px] bg-[#0D1610] border-t sm:border border border-[#1E2C22] p-6 sm:p-8 shadow-2xl text-white overflow-hidden max-h-[92vh] flex flex-col"
+          className="relative w-full max-w-2xl rounded-t-[32px] sm:rounded-[30px] bg-white border-t sm:border border border-[#D3E2D8] p-6 sm:p-8 shadow-2xl text-black overflow-hidden max-h-[92vh] flex flex-col"
           style={{
-            boxShadow: "0 30px 80px rgba(0, 0, 0, 0.95), 0 0 50px rgba(255, 255, 255, 0.05)",
+            boxShadow: "0 30px 80px rgba(30,44,34,0.12), 0 0 50px rgba(30,44,34,0.08)",
           }}
         >
           {/* شريط السحب على الهاتف المحمول (Mobile Drag Handle) */}
-          <div className="w-12 h-1.5 bg-zinc-700/80 rounded-full mx-auto -mt-2 mb-3 sm:hidden shrink-0" />
+          <div className="w-12 h-1.5 bg-[#D3E2D8] rounded-full mx-auto -mt-2 mb-3 sm:hidden shrink-0" />
 
           {/* زر الإغلاق */}
           <button
             type="button"
             onClick={onClose}
-            className={`absolute top-5 ${isRtl ? 'left-5' : 'right-5'} p-2 rounded-full text-[#7D9B86] hover:text-white hover:bg-white/10 transition-colors z-20 cursor-pointer`}
+            className={`absolute top-5 ${isRtl ? 'left-5' : 'right-5'} p-2 rounded-full text-black hover:text-black hover:bg-[#D3E2D8] transition-colors z-20 cursor-pointer`}
           >
             <X className="w-5 h-5" />
           </button>
 
           {/* رأس النافذة */}
-          <div className="flex items-center justify-between mb-6 border-b border-[#1E2E24] pb-4">
+          <div className="flex items-center justify-between mb-6 border-b border-[#D3E2D8] pb-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1E2C22] to-[#454545] border border-[#D3E2D8]/30 flex items-center justify-center text-white shadow-lg shrink-0">
-                <Plus className="w-6 h-6 text-white" />
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#D3E2D8] to-[#454545] border border-[#D3E2D8]/30 flex items-center justify-center text-black shadow-lg shrink-0">
+                <Plus className="w-6 h-6 text-black" />
               </div>
               <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-[#D3E2D8] mb-1">
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E1EBE4] text-black mb-1">
+                  <Sparkles className="w-3.5 h-3.5 text-black" />
                   {modalT.badge}
                 </div>
-                <h3 className="text-xl font-bold text-white">{modalT.title}</h3>
+                <h3 className="text-xl font-bold text-black">{modalT.title}</h3>
               </div>
             </div>
 
@@ -279,7 +279,7 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
                 setWalletRequiredAmount(selectedPlan?.price || 10);
                 setShowWalletModal(true);
               }}
-              className={`px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${isRtl ? 'ml-8' : 'mr-8'}`}
+              className={`px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-black hover:bg-emerald-500/20 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${isRtl ? 'ml-8' : 'mr-8'}`}
               title={modalT.walletTooltip}
             >
               <Wallet className="w-4 h-4" />
@@ -289,16 +289,16 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
 
           {/* رسائل التنبيه والنجاح */}
           {successMessage && (
-            <div className="mb-4 p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-200 text-xs flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="mb-4 p-3.5 rounded-xl bg-emerald-100/80 border border-emerald-500/50 text-black text-xs flex items-center gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-black shrink-0" />
               <span>{successMessage}</span>
             </div>
           )}
 
           {errorMessage && (
-            <div className="mb-4 p-3.5 rounded-xl bg-red-950/60 border border-red-500/50 text-red-200 text-xs flex items-center justify-between gap-2.5">
+            <div className="mb-4 p-3.5 rounded-xl bg-red-100 border border-red-500/50 text-black text-xs flex items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5">
-                <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+                <AlertCircle className="w-4 h-4 text-black shrink-0" />
                 <span>{errorMessage}</span>
               </div>
               <button
@@ -308,7 +308,7 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
                   setWalletRequiredAmount(selectedPlan?.price || 10);
                   setShowWalletModal(true);
                 }}
-                className="px-3 py-1.5 rounded-lg bg-red-900/60 hover:bg-red-800 border border-red-400/30 text-white text-[11px] font-bold shrink-0 transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-red-100 hover:bg-red-300 border border-red-400/30 text-black text-[11px] font-bold shrink-0 transition-colors cursor-pointer"
               >
                 {modalT.chargeWallet}
               </button>
@@ -316,8 +316,8 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
           )}
 
           {!isSellerRole ? (
-            <div className="py-12 text-center text-zinc-400 space-y-3">
-              <p className="text-sm font-bold text-white">{modalT.sellersOnlyTitle}</p>
+            <div className="py-12 text-center text-black space-y-3">
+              <p className="text-sm font-bold text-black">{modalT.sellersOnlyTitle}</p>
               <p className="text-xs">
                 {modalT.sellersOnlyDescPrefix}{user?.role || (isRtl ? "مشتري" : "Buyer")}{modalT.sellersOnlyDescSuffix}
               </p>
@@ -327,14 +327,14 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
             <form onSubmit={handleSubmit} className="flex flex-col gap-4 overflow-y-auto pr-1 flex-1">
               {/* تنبيه اشتراك الباقة المطلوب */}
               {!hasActiveSubscription && (
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-emerald-900/10 to-[#142219] border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg animate-fade-in">
+                <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-emerald-900/10 to-[#E1EBE4] border border-emerald-500/40 text-black text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg animate-fade-in">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
-                      <Lock className="w-4 h-4 text-emerald-400" />
+                      <Lock className="w-4 h-4 text-black" />
                     </div>
                     <div>
-                      <p className="font-bold text-white text-sm">{modalT.subscriptionRequiredTitle}</p>
-                      <p className="text-zinc-300 text-xs mt-0.5 leading-relaxed">
+                      <p className="font-bold text-black text-sm">{modalT.subscriptionRequiredTitle}</p>
+                      <p className="text-black text-xs mt-0.5 leading-relaxed">
                         {modalT.subscriptionRequiredDesc}
                       </p>
                     </div>
@@ -344,7 +344,7 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
                     onClick={() => {
                       openSubscriptionModal();
                     }}
-                    className="w-full sm:w-auto px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400 text-black text-xs font-black transition-all shrink-0 cursor-pointer shadow-md text-center"
+                    className="w-full sm:w-auto px-4 py-2 rounded-xl bg-gradient-to-r from-[#FDE047] to-[#FACC15] hover:from-emerald-300 hover:to-emerald-400 text-black text-xs font-black transition-all shrink-0 cursor-pointer shadow-md text-center"
                   >
                     {modalT.subscribeNow}
                   </button>
@@ -353,7 +353,7 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
 
               {/* عنوان المزاد */}
               <div>
-                <label className="block text-xs font-bold text-[#D3E2D8] mb-1.5">
+                <label className="block text-xs font-bold text-black mb-1.5">
                   {modalT.auctionTitleLabel}
                 </label>
                 <input
@@ -362,14 +362,14 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder={modalT.auctionTitlePlaceholder}
-                  className="w-full px-4 py-3 rounded-xl bg-[#142219] border border-[#1E2C22] text-white text-sm placeholder:text-[#555] focus:outline-none focus:border-[#FFFFFF] transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-[#EAF2EC] border border-[#D3E2D8] text-black text-sm placeholder:text-black/55 focus:outline-none focus:border-[#496050] transition-colors"
                 />
               </div>
 
               {/* سعر البداية والموقع */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#D3E2D8] mb-1.5">
+                  <label className="block text-xs font-bold text-black mb-1.5">
                     {modalT.startPriceLabel}
                   </label>
                   <input
@@ -379,12 +379,12 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
                     value={startPrice}
                     onChange={(e) => setStartPrice(e.target.value === "" ? "" : Number(e.target.value))}
                     placeholder="0"
-                    className="w-full px-4 py-3 rounded-xl bg-[#142219] border border-[#1E2C22] text-white text-sm placeholder:text-[#555] focus:outline-none focus:border-[#FFFFFF] transition-colors font-bold font-mono"
+                    className="w-full px-4 py-3 rounded-xl bg-[#EAF2EC] border border-[#D3E2D8] text-black text-sm placeholder:text-black/55 focus:outline-none focus:border-[#496050] transition-colors font-bold font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#D3E2D8] mb-1.5">
+                  <label className="block text-xs font-bold text-black mb-1.5">
                     {modalT.locationLabel}
                   </label>
                   <input
@@ -393,20 +393,20 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder={modalT.locationPlaceholder}
-                    className="w-full px-4 py-3 rounded-xl bg-[#142219] border border-[#1E2C22] text-white text-sm placeholder:text-[#555] focus:outline-none focus:border-[#FFFFFF] transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-[#EAF2EC] border border-[#D3E2D8] text-black text-sm placeholder:text-black/55 focus:outline-none focus:border-[#496050] transition-colors"
                   />
                 </div>
               </div>
 
               {/* باقة المزاد (FeaturePlanId) */}
               <div>
-                <label className="block text-xs font-bold text-[#D3E2D8] mb-2">
+                <label className="block text-xs font-bold text-black mb-2">
                   {modalT.planLabel}
                 </label>
                 {isLoadingPlans ? (
-                  <div className="py-4 text-xs text-[#7D9B86] text-center">{modalT.loadingPlans}</div>
+                  <div className="py-4 text-xs text-black text-center">{modalT.loadingPlans}</div>
                 ) : plans.length === 0 ? (
-                  <div className="p-3 rounded-xl bg-red-950/40 border border-red-500/30 text-red-200 text-xs">
+                  <div className="p-3 rounded-xl bg-red-100 border border-red-500/30 text-black text-xs">
                     {modalT.noPlans}
                   </div>
                 ) : (
@@ -418,14 +418,14 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
                           key={plan.id}
                           type="button"
                           onClick={() => setSelectedPlanId(plan.id)}
-                          className={`p-3 rounded-xl border ${isRtl ? 'text-right' : 'text-left'} transition-all cursor-pointer flex flex-col justify-between ${
+                          className={`p-3 rounded-xl border ${isRtl ? 'text-start' : 'text-left'} transition-all cursor-pointer flex flex-col justify-between ${
                             isSelected
-                              ? "bg-[#19291E] border-[#FFFFFF] shadow-[0_0_15px_rgba(255,255,255,0.15)]"
-                              : "bg-[#111C15] border-[#1E2C22] hover:border-[#666]"
+                              ? "bg-[#E1EBE4] border-[#496050] shadow-[0_0_15px_rgba(30,44,34,0.08)]"
+                              : "bg-white border-[#D3E2D8] hover:border-[#496050]"
                           }`}
                         >
-                          <span className="text-xs font-bold text-white leading-tight">{plan.name}</span>
-                          <span className="text-sm font-black text-emerald-300 mt-2 font-mono">
+                          <span className="text-xs font-bold text-black leading-tight">{plan.name}</span>
+                          <span className="text-sm font-black text-black mt-2 font-mono">
                             {plan.price} {modalT.currency}
                           </span>
                         </button>
@@ -437,7 +437,7 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
 
               {/* تفاصيل المزاد */}
               <div>
-                <label className="block text-xs font-bold text-[#D3E2D8] mb-1.5">
+                <label className="block text-xs font-bold text-black mb-1.5">
                   {modalT.descriptionLabel}
                 </label>
                 <textarea
@@ -446,28 +446,28 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder={modalT.descriptionPlaceholder}
-                  className="w-full px-4 py-3 rounded-xl bg-[#142219] border border-[#1E2C22] text-white text-sm placeholder:text-[#555] focus:outline-none focus:border-[#FFFFFF] transition-colors resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-[#EAF2EC] border border-[#D3E2D8] text-black text-sm placeholder:text-black/55 focus:outline-none focus:border-[#496050] transition-colors resize-none"
                 />
               </div>
 
               {/* رفع صور الغنم (الحد الأقصى 6 صور) */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="block text-xs font-bold text-[#D3E2D8]">
+                  <label className="block text-xs font-bold text-black">
                     {modalT.imagesLabel}
                   </label>
-                  <span className="text-[11px] text-[#7D9B86] font-mono">
+                  <span className="text-[11px] text-black font-mono">
                     {images.length} / 6
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   {previews.map((url, idx) => (
-                    <div key={idx} className="relative w-20 h-20 rounded-xl overflow-hidden border border-[#333] group">
+                    <div key={idx} className="relative w-20 h-20 rounded-xl overflow-hidden border border-[#C5D9CC] group">
                       <Image src={url} alt="preview" fill className="object-cover" />
                       <button
                         type="button"
                         onClick={() => removeImage(idx)}
-                        className="absolute inset-0 bg-red-950/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="absolute inset-0 bg-red-100 text-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -475,9 +475,9 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
                   ))}
 
                   {images.length < 6 && (
-                    <label className="w-20 h-20 rounded-xl border border-dashed border-[#444] hover:border-white bg-[#111C15] flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors">
-                      <Upload className="w-5 h-5 text-[#7D9B86]" />
-                      <span className="text-[10px] text-[#7D9B86]">{modalT.addImage}</span>
+                    <label className="w-20 h-20 rounded-xl border border-dashed border-[#444] hover:border-[#496050] bg-white flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors">
+                      <Upload className="w-5 h-5 text-black" />
+                      <span className="text-[10px] text-black">{modalT.addImage}</span>
                       <input
                         type="file"
                         accept="image/*"
@@ -495,13 +495,13 @@ export const CreateAuctionModal: React.FC<CreateAuctionModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting || plans.length === 0 || !hasActiveSubscription}
-                  className="w-full py-3.5 px-4 rounded-xl text-base font-bold text-black bg-gradient-to-r from-[#FFFFFF] via-[#F4F8F5] to-[#D3E2D8] hover:scale-[1.02] shadow-[0_4px_25px_rgba(255,255,255,0.2)] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-4 rounded-xl text-base font-bold text-black bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] hover:scale-[1.02] shadow-[0_4px_25px_rgba(30,44,34,0.08)] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <span>{modalT.submitting}</span>
                   ) : !hasActiveSubscription ? (
                     <>
-                      <Lock className="w-4 h-4 text-emerald-900" />
+                      <Lock className="w-4 h-4 text-black" />
                       <span>{modalT.subscriptionRequiredButton}</span>
                     </>
                   ) : (

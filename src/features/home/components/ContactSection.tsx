@@ -8,13 +8,12 @@ export const ContactSection = () => {
   const { formData, isSubmitting, isSuccess, errorMessage, handleChange, submitForm } = useContactForm();
 
   return (
-    <section id="contact" className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-8 md:px-12 bg-[#070D09] text-white relative overflow-hidden">
+    <section id="contact" className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-8 md:px-12 bg-[#F4F8F5] text-black relative overflow-hidden">
       <div className="max-w-[1550px] mx-auto">
         
         {/* حاوية بطاقة تواصل معنا الفخمة */}
         <div
-          className="relative rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] bg-[#070707] border border-[#1E2E24] shadow-[0_20px_50px_rgba(0,0,0,0.9)] p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14 overflow-hidden"
-          dir="rtl"
+          className="relative rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] bg-white border border-[#D3E2D8] shadow-[0_20px_50px_rgba(30,44,34,0.12)] p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14 overflow-hidden"
         >
           {/* 1. جانب نموذج البيانات (Form) */}
           <div className="w-full lg:w-[50%] flex flex-col justify-between gap-8 sm:gap-10 z-20">
@@ -23,8 +22,8 @@ export const ContactSection = () => {
               {/* الصف الأول: الاسم الأول + الاسم الأخير */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 w-full">
                 {/* الاسم الأول */}
-                <div className="flex flex-col gap-2 text-right">
-                  <label className="text-base sm:text-lg font-bold text-white">
+                <div className="flex flex-col gap-2 text-start">
+                  <label className="text-base sm:text-lg font-bold text-black">
                     {t.contactSection.firstNameLabel}
                   </label>
                   <input
@@ -34,13 +33,13 @@ export const ContactSection = () => {
                     onChange={handleChange}
                     required
                     placeholder={t.contactSection.firstNamePlaceholder}
-                    className="w-full bg-transparent border-b border-[#24362A] focus:border-[#FFFFFF] pb-3 text-sm sm:text-base text-white placeholder:text-[#555555] outline-none transition-colors text-right"
+                    className="w-full bg-transparent border-b border-[#C5D9CC] focus:border-[#496050] pb-3 text-sm sm:text-base text-black placeholder:text-black/55 outline-none transition-colors text-start"
                   />
                 </div>
 
                 {/* الاسم الأخير */}
-                <div className="flex flex-col gap-2 text-right">
-                  <label className="text-base sm:text-lg font-bold text-white">
+                <div className="flex flex-col gap-2 text-start">
+                  <label className="text-base sm:text-lg font-bold text-black">
                     {t.contactSection.lastNameLabel}
                   </label>
                   <input
@@ -49,7 +48,7 @@ export const ContactSection = () => {
                     value={formData.lastName}
                     onChange={handleChange}
                     placeholder={t.contactSection.lastNamePlaceholder}
-                    className="w-full bg-transparent border-b border-[#24362A] focus:border-[#FFFFFF] pb-3 text-sm sm:text-base text-white placeholder:text-[#555555] outline-none transition-colors text-right"
+                    className="w-full bg-transparent border-b border-[#C5D9CC] focus:border-[#496050] pb-3 text-sm sm:text-base text-black placeholder:text-black/55 outline-none transition-colors text-start"
                   />
                 </div>
               </div>
@@ -57,8 +56,8 @@ export const ContactSection = () => {
               {/* الصف الثاني: البريد الإلكتروني + رقم الهاتف */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 w-full">
                 {/* البريد الإلكتروني */}
-                <div className="flex flex-col gap-2 text-right">
-                  <label className="text-base sm:text-lg font-bold text-white">
+                <div className="flex flex-col gap-2 text-start">
+                  <label className="text-base sm:text-lg font-bold text-black">
                     {t.contactSection.emailLabel}
                   </label>
                   <input
@@ -67,13 +66,13 @@ export const ContactSection = () => {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder={t.contactSection.emailPlaceholder}
-                    className="w-full bg-transparent border-b border-[#24362A] focus:border-[#FFFFFF] pb-3 text-sm sm:text-base text-white placeholder:text-[#555555] outline-none transition-colors text-right"
+                    className="w-full bg-transparent border-b border-[#C5D9CC] focus:border-[#496050] pb-3 text-sm sm:text-base text-black placeholder:text-black/55 outline-none transition-colors text-start"
                   />
                 </div>
 
                 {/* رقم الهاتف */}
-                <div className="flex flex-col gap-2 text-right">
-                  <label className="text-base sm:text-lg font-bold text-white">
+                <div className="flex flex-col gap-2 text-start">
+                  <label className="text-base sm:text-lg font-bold text-black">
                     {t.contactSection.phoneLabel}
                   </label>
                   <input
@@ -83,14 +82,14 @@ export const ContactSection = () => {
                     onChange={handleChange}
                     required
                     placeholder={t.contactSection.phonePlaceholder}
-                    className="w-full bg-transparent border-b border-[#24362A] focus:border-[#FFFFFF] pb-3 text-sm sm:text-base text-white placeholder:text-[#555555] outline-none transition-colors text-right"
+                    className="w-full bg-transparent border-b border-[#C5D9CC] focus:border-[#496050] pb-3 text-sm sm:text-base text-black placeholder:text-black/55 outline-none transition-colors text-start"
                   />
                 </div>
               </div>
 
               {/* الصف الثالث: الرسالة */}
-              <div className="flex flex-col gap-2 text-right w-full">
-                <label className="text-base sm:text-lg font-bold text-white">
+              <div className="flex flex-col gap-2 text-start w-full">
+                <label className="text-base sm:text-lg font-bold text-black">
                   {t.contactSection.messageLabel}
                 </label>
                 <input
@@ -100,21 +99,21 @@ export const ContactSection = () => {
                   onChange={handleChange}
                   required
                   placeholder={t.contactSection.messagePlaceholder}
-                  className="w-full bg-transparent border-b border-[#24362A] focus:border-[#FFFFFF] pb-3 text-sm sm:text-base text-white placeholder:text-[#555555] outline-none transition-colors text-right"
+                  className="w-full bg-transparent border-b border-[#C5D9CC] focus:border-[#496050] pb-3 text-sm sm:text-base text-black placeholder:text-black/55 outline-none transition-colors text-start"
                 />
               </div>
 
               {/* رسائل التنبيه والنجاح */}
               {isSuccess && (
-                <div className="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-200 text-sm text-right flex items-center gap-2.5 shadow-lg animate-fade-in">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                <div className="p-3.5 rounded-xl bg-emerald-100/80 border border-emerald-500/50 text-black text-sm text-start flex items-center gap-2.5 shadow-lg animate-fade-in">
+                  <CheckCircle2 className="w-5 h-5 text-black shrink-0" />
                   <span>تم استلام رسالتك بنجاح! سيقوم فريق الدعم الفني بمراجعتها والتواصل معك.</span>
                 </div>
               )}
 
               {errorMessage && (
-                <div className="p-3.5 rounded-xl bg-red-950/60 border border-red-500/50 text-red-200 text-sm text-right flex items-center gap-2.5 shadow-lg animate-fade-in">
-                  <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
+                <div className="p-3.5 rounded-xl bg-red-100 border border-red-500/50 text-black text-sm text-start flex items-center gap-2.5 shadow-lg animate-fade-in">
+                  <AlertCircle className="w-5 h-5 text-black shrink-0" />
                   <span>{errorMessage}</span>
                 </div>
               )}
@@ -125,7 +124,7 @@ export const ContactSection = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`w-[140px] sm:w-[170px] h-[48px] sm:h-[52px] rounded-[10px] bg-gradient-to-b from-[#FFFFFF] via-[#F4F8F5] to-[#D3E2D8] text-[#070D09] font-bold text-base sm:text-lg hover:scale-105 transition-all duration-300 shadow-[0_4px_20px_rgba(255,255,255,0.25)] cursor-pointer flex items-center justify-center gap-2 relative z-20 ${
+                  className={`w-[140px] sm:w-[170px] h-[48px] sm:h-[52px] rounded-[10px] bg-gradient-to-b from-[#FEF08A] via-[#FDE047] to-[#FACC15] text-black font-bold text-base sm:text-lg hover:scale-105 transition-all duration-300 shadow-[0_4px_20px_rgba(30,44,34,0.08)] cursor-pointer flex items-center justify-center gap-2 relative z-20 ${
                     isSubmitting ? 'opacity-60 cursor-not-allowed' : ''
                   }`}
                 >
@@ -164,7 +163,7 @@ export const ContactSection = () => {
           </div>
 
           {/* 2. جانب صورة الغنم (ContactUs.png) */}
-          <div className="w-full lg:w-[48%] h-[360px] sm:h-[480px] lg:h-[560px] rounded-[24px] sm:rounded-[32px] overflow-hidden relative shadow-2xl border border-white/5 shrink-0 select-none">
+          <div className="w-full lg:w-[48%] h-[360px] sm:h-[480px] lg:h-[560px] rounded-[24px] sm:rounded-[32px] overflow-hidden relative shadow-2xl border border-[#E1EBE4] shrink-0 select-none">
             <Image
               src="/Sheep/ContactUs.png"
               alt="تواصل معنا"

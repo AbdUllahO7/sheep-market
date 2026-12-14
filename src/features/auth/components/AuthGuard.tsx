@@ -32,13 +32,13 @@ export const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
 
   if (isLoading) {
     return (
-      <div className="fixed inset-0 z-50 bg-[#070D09] flex flex-col items-center justify-center p-4">
+      <div className="fixed inset-0 z-50 bg-[#F4F8F5] flex flex-col items-center justify-center p-4">
         <div className="relative mb-6">
-          <div className="w-24 h-24 rounded-full border-2 border-[#1E2C22] border-t-[#D3E2D8] animate-spin flex items-center justify-center"></div>
+          <div className="w-24 h-24 rounded-full border-2 border-[#D3E2D8] border-t-[#D3E2D8] animate-spin flex items-center justify-center"></div>
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="relative w-12 h-12">
               <Image
-                src="/Sheep/logo-white.png"
+                src="/Sheep/logo.png"
                 alt="سوق الغنم"
                 fill
                 className="object-contain"
@@ -47,8 +47,8 @@ export const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
             </div>
           </div>
         </div>
-        <h2 className="text-lg font-bold text-white tracking-wide">سوق الغنم</h2>
-        <p className="text-xs text-[#7D9B86] mt-1 animate-pulse">جاري التحقق من أمان الجلسة والتوثيق...</p>
+        <h2 className="text-lg font-bold text-black tracking-wide">سوق الغنم</h2>
+        <p className="text-xs text-black mt-1 animate-pulse">جاري التحقق من أمان الجلسة والتوثيق...</p>
       </div>
     );
   }

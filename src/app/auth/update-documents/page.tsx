@@ -267,27 +267,27 @@ function UpdateDocumentsInner() {
       case UserVerificationStatus.Active:
         return {
           text: locale === 'ar' ? 'مقبول — الحساب موثق' : 'Approved & Verified',
-          cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+          cls: 'bg-emerald-500/15 text-black border-emerald-500/30',
         };
       case UserVerificationStatus.Pending:
         return {
           text: locale === 'ar' ? 'طلبك قيد المراجعة' : 'Under Review',
-          cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+          cls: 'bg-emerald-500/15 text-black border-emerald-500/30',
         };
       case UserVerificationStatus.NeedModification:
         return {
           text: locale === 'ar' ? 'يحتاج تعديل — إعادة رفع بدون دفع جديد' : 'Needs Modification',
-          cls: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+          cls: 'bg-orange-500/15 text-black border-orange-500/30',
         };
       case UserVerificationStatus.Rejected:
         return {
           text: locale === 'ar' ? 'مرفوض' : 'Rejected',
-          cls: 'bg-red-500/15 text-red-300 border-red-500/30',
+          cls: 'bg-red-500/15 text-black border-red-500/30',
         };
       default:
         return {
           text: locale === 'ar' ? 'فحص حالة التوثيق' : 'Verification Status',
-          cls: 'bg-zinc-500/15 text-zinc-300 border-zinc-500/30',
+          cls: 'bg-zinc-500/15 text-black border-zinc-500/30',
         };
     }
   };
@@ -311,17 +311,17 @@ function UpdateDocumentsInner() {
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#070D09] text-white flex flex-col justify-between relative overflow-hidden font-sans selection:bg-[#496050] selection:text-white"
+      className="min-h-screen bg-[#F4F8F5] text-black flex flex-col justify-between relative overflow-hidden font-sans selection:bg-[#D3E2D8] selection:text-black"
     >
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-white/[0.03] rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-[#1E2C22]/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-[#F4F8F5] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-[#D3E2D8]/60 rounded-full blur-3xl pointer-events-none" />
 
       {/* الهيدر */}
-      <header className="relative z-20 w-full py-5 px-6 sm:px-12 flex items-center justify-between border-b border-zinc-800/80 bg-[#070D09]/80 backdrop-blur-md">
+      <header className="relative z-20 w-full py-5 px-6 sm:px-12 flex items-center justify-between border-b border-[#D3E2D8] bg-white/90 backdrop-blur-md">
         <Link href="/" className="flex items-center gap-2">
           <div className="relative h-11 w-32 sm:w-40">
             <Image
-              src="/Sheep/logo-white.png"
+              src="/Sheep/logo.png"
               alt="سوق الغنم"
               fill
               priority
@@ -333,7 +333,7 @@ function UpdateDocumentsInner() {
         <div className="flex items-center gap-2.5 sm:gap-3">
           <Link
             href="/"
-            className="text-xs font-semibold text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-zinc-700"
+            className="text-xs font-semibold text-black hover:text-black transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EAF2EC] hover:bg-[#D3E2D8] border border-[#B8CEC0]"
           >
             <Home className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{locale === 'ar' ? 'الرئيسية' : 'Home'}</span>
@@ -342,7 +342,7 @@ function UpdateDocumentsInner() {
           <button
             type="button"
             onClick={logout}
-            className="text-xs font-semibold text-zinc-400 hover:text-red-400 transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-zinc-700 cursor-pointer"
+            className="text-xs font-semibold text-black hover:text-black transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EAF2EC] hover:bg-[#D3E2D8] border border-[#B8CEC0] cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>{t.auth.logout}</span>
@@ -352,20 +352,20 @@ function UpdateDocumentsInner() {
 
       {/* شريط التنقل بين الصفحات */}
       <div className="relative z-20 max-w-3xl w-full mx-auto px-4 pt-6">
-        <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#111C15] border border-zinc-800 shadow-lg">
+        <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-white border border-[#D3E2D8] shadow-lg">
           <Link
             href="/auth/pending-approval"
-            className="py-2.5 px-3 rounded-xl text-xs font-bold text-zinc-400 hover:text-white hover:bg-white/5 transition-all flex items-center justify-center gap-1.5 text-center"
+            className="py-2.5 px-3 rounded-xl text-xs font-bold text-black hover:text-black hover:bg-[#E1EBE4] transition-all flex items-center justify-center gap-1.5 text-center"
           >
-            <ShieldCheck className="w-4 h-4 shrink-0 text-zinc-400" />
+            <ShieldCheck className="w-4 h-4 shrink-0 text-black" />
             <span className="truncate">{locale === 'ar' ? 'التوثيق وحالة الطلب' : 'Verification & Status'}</span>
           </Link>
 
           <Link
             href="/auth/subscription-payment"
-            className="py-2.5 px-3 rounded-xl text-xs font-bold text-zinc-400 hover:text-white hover:bg-white/5 transition-all flex items-center justify-center gap-1.5 text-center"
+            className="py-2.5 px-3 rounded-xl text-xs font-bold text-black hover:text-black hover:bg-[#E1EBE4] transition-all flex items-center justify-center gap-1.5 text-center"
           >
-            <CreditCard className="w-4 h-4 shrink-0 text-zinc-400" />
+            <CreditCard className="w-4 h-4 shrink-0 text-black" />
             <span className="truncate">{locale === 'ar' ? 'إكمال الدفع والاشتراك' : 'Complete Payment'}</span>
           </Link>
 
@@ -382,22 +382,22 @@ function UpdateDocumentsInner() {
       {/* المحتوى الرئيسي */}
       <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
         <div
-          className="w-full max-w-3xl rounded-3xl bg-[#111C15]/95 backdrop-blur-2xl border border-zinc-700 p-6 sm:p-10 shadow-2xl space-y-6"
+          className="w-full max-w-3xl rounded-3xl bg-white/95 backdrop-blur-2xl border border-[#B8CEC0] p-6 sm:p-10 shadow-2xl space-y-6"
           style={{
-            boxShadow: '0 25px 60px rgba(0,0,0,0.9), 0 0 30px rgba(255,255,255,0.05)',
+            boxShadow: '0 25px 60px rgba(30,44,34,0.12), 0 0 30px rgba(30,44,34,0.08)',
           }}
         >
           {/* رأس الصفحة */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D3E2D8] pb-5">
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1E2C22] to-[#19291E] border border-emerald-400/30 flex items-center justify-center shadow-lg shrink-0">
-                <FileEdit className="w-6 h-6 text-emerald-400" />
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#D3E2D8] to-[#D3E2D8] border border-emerald-400/30 flex items-center justify-center shadow-lg shrink-0">
+                <FileEdit className="w-6 h-6 text-black" />
               </div>
               <div>
                 <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getVerificationBadge().cls}`}>
                   {getVerificationBadge().text}
                 </span>
-                <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
+                <h1 className="text-xl sm:text-2xl font-black text-black mt-1">
                   {locale === 'ar'
                     ? 'إعادة رفع الملفات المطلوبة (UpdateVerificationFiles)'
                     : 'Re-upload Verification Documents'}
@@ -409,7 +409,7 @@ function UpdateDocumentsInner() {
               type="button"
               onClick={fetchVerificationInfo}
               disabled={loading}
-              className="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-zinc-700 text-xs font-bold text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-[#EAF2EC] hover:bg-[#D3E2D8] border border-[#B8CEC0] text-xs font-bold text-black hover:text-black flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <RotateCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>{locale === 'ar' ? 'فحص الحالة' : 'Refresh'}</span>
@@ -418,8 +418,8 @@ function UpdateDocumentsInner() {
 
           {loading ? (
             <div className="py-16 flex flex-col items-center justify-center space-y-3">
-              <div className="w-9 h-9 rounded-full border-2 border-zinc-600 border-t-white animate-spin" />
-              <p className="text-xs text-zinc-400">
+              <div className="w-9 h-9 rounded-full border-2 border-[#A7C4B0] border-t-white animate-spin" />
+              <p className="text-xs text-black">
                 {locale === 'ar' ? 'جاري فحص حالة وثائق التوثيق...' : 'Checking verification status...'}
               </p>
             </div>
@@ -427,16 +427,16 @@ function UpdateDocumentsInner() {
             <div className="space-y-6">
               {/* تنبيه قاعدة الخطوة 6 من الوثيقة: فقط عند "يحتاج تعديل" يُسمح بـ UpdateVerificationFiles */}
               {(parsedStatus === UserVerificationStatus.Pending || isLockedByPendingState) && (
-                <div className="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/40 space-y-3">
+                <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-500/40 space-y-3">
                   <div className="flex items-start gap-3">
-                    <Clock className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                    <Clock className="w-5 h-5 text-black shrink-0 mt-0.5" />
                     <div className="space-y-1 text-xs sm:text-sm">
-                      <h3 className="font-bold text-emerald-200">
+                      <h3 className="font-bold text-black">
                         {locale === 'ar'
                           ? 'طلبك حالياً قيد المراجعة — التعديل متاح فقط عند قرار "يحتاج تعديل"'
                           : 'Your request is under review — Modification is only enabled when admin requests changes'}
                       </h3>
-                      <p className="text-emerald-100/80 text-xs leading-relaxed">
+                      <p className="text-black text-xs leading-relaxed">
                         {locale === 'ar'
                           ? 'وفق نظام التوثيق، إعادة رفع الملفات عبر (Auth/UpdateVerificationFiles) تعمل فقط عندما تراجع الإدارة الطلب وتضع حالته "يحتاج تعديل" (بدون دفع جديد). إذا كنت لم تُكمل الدفع بعد، انتقل لصفحة إكمال الدفع.'
                           : 'Per verification rules, UpdateVerificationFiles is only allowed when status is NeedModification (without new payment).'}
@@ -456,9 +456,9 @@ function UpdateDocumentsInner() {
 
                     <Link
                       href="/auth/pending-approval"
-                      className="px-4 py-2.5 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/20 border border-zinc-700 transition-colors flex items-center gap-2"
+                      className="px-4 py-2.5 rounded-xl bg-[#E1EBE4] text-black text-xs font-bold hover:bg-[#C5D9CC] border border-[#B8CEC0] transition-colors flex items-center gap-2"
                     >
-                      <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                      <ShieldCheck className="w-4 h-4 text-black" />
                       <span>{locale === 'ar' ? 'صفحة حالة الطلب' : 'Request Status Page'}</span>
                     </Link>
                   </div>
@@ -467,9 +467,9 @@ function UpdateDocumentsInner() {
 
               {/* عرض الملفات المحفوظة حالياً عبر Blob بالتوكن */}
               {blobEntries.length > 0 && (
-                <div className="p-4 rounded-2xl bg-white/[0.03] border border-zinc-800 space-y-2.5">
-                  <div className="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                    <Eye className="w-4 h-4 text-emerald-400" />
+                <div className="p-4 rounded-2xl bg-[#F4F8F5] border border-[#D3E2D8] space-y-2.5">
+                  <div className="text-xs font-bold text-black flex items-center gap-1.5">
+                    <Eye className="w-4 h-4 text-black" />
                     <span>
                       {locale === 'ar'
                         ? 'معاينة المستندات المرفوعة حالياً (محمية بالتوكن Blob):'
@@ -483,7 +483,7 @@ function UpdateDocumentsInner() {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-zinc-700 text-xs font-semibold text-emerald-300 flex items-center gap-1.5 transition-colors"
+                        className="px-3.5 py-2 rounded-xl bg-[#EAF2EC] hover:bg-[#D3E2D8] border border-[#B8CEC0] text-xs font-semibold text-black flex items-center gap-1.5 transition-colors"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>{blobLabels[key] || key}</span>
@@ -495,26 +495,26 @@ function UpdateDocumentsInner() {
 
               {/* ملاحظة الإدارة عند "يحتاج تعديل" أو "مرفوض" */}
               {adminReason && (
-                <div className="p-4 rounded-2xl bg-red-950/40 border border-red-500/40 space-y-1.5">
-                  <div className="flex items-center gap-2 text-red-300 text-xs font-bold">
-                    <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
+                <div className="p-4 rounded-2xl bg-red-100 border border-red-500/40 space-y-1.5">
+                  <div className="flex items-center gap-2 text-black text-xs font-bold">
+                    <AlertTriangle className="w-4 h-4 text-black shrink-0" />
                     <span>{locale === 'ar' ? 'ملاحظة الإدارة:' : 'Admin Note:'}</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-red-100 leading-relaxed pr-6">{adminReason}</p>
+                  <p className="text-xs sm:text-sm text-black leading-relaxed pr-6">{adminReason}</p>
                 </div>
               )}
 
               {/* رسائل السيرفر كما هي */}
               {errorMessage && (
-                <div className="p-4 rounded-2xl bg-red-950/70 border border-red-500/50 text-red-100 text-xs sm:text-sm flex items-start gap-2.5">
-                  <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+                <div className="p-4 rounded-2xl bg-red-100 border border-red-500/50 text-black text-xs sm:text-sm flex items-start gap-2.5">
+                  <AlertTriangle className="w-5 h-5 text-black shrink-0 mt-0.5" />
                   <span className="leading-relaxed">{errorMessage}</span>
                 </div>
               )}
 
               {successMessage && (
-                <div className="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm flex items-center gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                <div className="p-4 rounded-2xl bg-emerald-100/80 border border-emerald-500/40 text-black text-xs sm:text-sm flex items-center gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-black shrink-0" />
                   <span>{successMessage}</span>
                 </div>
               )}
@@ -524,15 +524,15 @@ function UpdateDocumentsInner() {
                 {isCommercialAccount && (
                   <>
                     <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-start space-y-1">
-                      <div className="flex items-center gap-2 text-emerald-300 text-xs font-bold">
-                        <Building2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <div className="flex items-center gap-2 text-black text-xs font-bold">
+                        <Building2 className="w-4 h-4 text-black shrink-0" />
                         <span>
                           {locale === 'ar'
                             ? 'متطلبات توثيق حساب تاجر معتمد (صاحب متجر / صاحب إسطبل):'
                             : 'Approved Merchant Verification (Store Owner / Stable Owner):'}
                         </span>
                       </div>
-                      <p className="text-[11px] text-zinc-300 leading-relaxed">
+                      <p className="text-[11px] text-black leading-relaxed">
                         {locale === 'ar'
                           ? 'يرجى إدخال اسم المنشأة والمستندات التجارية الثلاثة الرسمية، بالإضافة إلى صور إثبات الهوية الشخصية للمالك أو المفوض.'
                           : 'Please provide company/stable name, 3 commercial documents, and 3 personal ID verification photos.'}
@@ -542,14 +542,14 @@ function UpdateDocumentsInner() {
                     <div className="space-y-4">
                       {/* اسم الشركة / المنشأة التجارية أو الإسطبل */}
                       <div className="space-y-1.5 text-start">
-                        <label className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-                          <Building2 className="w-4 h-4 text-emerald-400" />
+                        <label className="text-xs sm:text-sm font-bold text-black flex items-center gap-1.5">
+                          <Building2 className="w-4 h-4 text-black" />
                           <span>
                             {locale === 'ar'
                               ? 'اسم الشركة / المنشأة التجارية أو الإسطبل (المطابق للرخصة):'
                               : 'Company / Commercial Entity / Stable Name (as in license):'}
                           </span>
-                          <span className="text-red-400 font-bold">*</span>
+                          <span className="text-black font-bold">*</span>
                         </label>
                         <input
                           type="text"
@@ -560,22 +560,22 @@ function UpdateDocumentsInner() {
                               ? 'أدخل اسم الشركة أو الإسطبل كما هو مدون في السجل التجاري...'
                               : 'Enter company or stable name as stated in commercial license...'
                           }
-                          className="w-full bg-[#142219] border border-zinc-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none transition-all"
+                          className="w-full bg-[#EAF2EC] border border-[#B8CEC0] focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-4 py-3 text-sm text-black placeholder-zinc-500 outline-none transition-all"
                           required
                         />
                       </div>
 
                       <div className="space-y-1 text-start">
-                        <label className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-                          <FileText className="w-4 h-4 text-emerald-400" />
+                        <label className="text-xs sm:text-sm font-bold text-black flex items-center gap-1.5">
+                          <FileText className="w-4 h-4 text-black" />
                           <span>
                             {locale === 'ar'
                               ? 'المستندات التجارية المطلوبة (الرخصة التجارية، عقد التأسيس، المستفيدون):'
                               : 'Store Documents (Commercial License, Articles of Association, Beneficial Owners):'}
                           </span>
-                          <span className="text-red-400 font-bold">*</span>
+                          <span className="text-black font-bold">*</span>
                         </label>
-                        <p className="text-[11px] text-zinc-400">
+                        <p className="text-[11px] text-black">
                           {locale === 'ar'
                             ? 'الصيغ: jpg · jpeg · png · webp · pdf — حتى 10MB للملف.'
                             : 'Formats: jpg, jpeg, png, webp, pdf — up to 10MB per file.'}
@@ -598,23 +598,23 @@ function UpdateDocumentsInner() {
                             onClick={() => licenseInputRef.current?.click()}
                             className={`h-36 rounded-2xl border-2 border-dashed ${
                               previews.license
-                                ? 'border-emerald-500 bg-emerald-950/20'
-                                : 'border-zinc-700 hover:border-white bg-[#142219]'
-                            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-zinc-800/60 text-center`}
+                                ? 'border-emerald-500 bg-emerald-50'
+                                : 'border-[#B8CEC0] hover:border-[#496050] bg-[#EAF2EC]'
+                            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-[#EAF2EC] text-center`}
                           >
                             {previews.license ? (
                               <div className="flex flex-col items-center gap-1.5">
-                                <CheckCircle2 className="w-7 h-7 text-emerald-400" />
-                                <span className="text-xs text-emerald-300 font-bold">{t.auth.changeImage}</span>
-                                <span className="text-[10px] text-zinc-400">الرخصة التجارية ✓</span>
+                                <CheckCircle2 className="w-7 h-7 text-black" />
+                                <span className="text-xs text-black font-bold">{t.auth.changeImage}</span>
+                                <span className="text-[10px] text-black">الرخصة التجارية ✓</span>
                               </div>
                             ) : (
                               <>
-                                <FileText className="w-7 h-7 text-zinc-400 mb-2" />
-                                <span className="text-xs font-bold text-white">
+                                <FileText className="w-7 h-7 text-black mb-2" />
+                                <span className="text-xs font-bold text-black">
                                   {locale === 'ar' ? 'الرخصة التجارية' : 'Commercial License'}
                                 </span>
-                                <span className="text-[10px] text-zinc-400 mt-1">CommercialLicense</span>
+                                <span className="text-[10px] text-black mt-1">CommercialLicense</span>
                               </>
                             )}
                           </div>
@@ -635,23 +635,23 @@ function UpdateDocumentsInner() {
                             onClick={() => articlesInputRef.current?.click()}
                             className={`h-36 rounded-2xl border-2 border-dashed ${
                               previews.articles
-                                ? 'border-emerald-500 bg-emerald-950/20'
-                                : 'border-zinc-700 hover:border-white bg-[#142219]'
-                            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-zinc-800/60 text-center`}
+                                ? 'border-emerald-500 bg-emerald-50'
+                                : 'border-[#B8CEC0] hover:border-[#496050] bg-[#EAF2EC]'
+                            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-[#EAF2EC] text-center`}
                           >
                             {previews.articles ? (
                               <div className="flex flex-col items-center gap-1.5">
-                                <CheckCircle2 className="w-7 h-7 text-emerald-400" />
-                                <span className="text-xs text-emerald-300 font-bold">{t.auth.changeImage}</span>
-                                <span className="text-[10px] text-zinc-400">عقد التأسيس ✓</span>
+                                <CheckCircle2 className="w-7 h-7 text-black" />
+                                <span className="text-xs text-black font-bold">{t.auth.changeImage}</span>
+                                <span className="text-[10px] text-black">عقد التأسيس ✓</span>
                               </div>
                             ) : (
                               <>
-                                <FileText className="w-7 h-7 text-zinc-400 mb-2" />
-                                <span className="text-xs font-bold text-white">
+                                <FileText className="w-7 h-7 text-black mb-2" />
+                                <span className="text-xs font-bold text-black">
                                   {locale === 'ar' ? 'عقد التأسيس' : 'Articles of Association'}
                                 </span>
-                                <span className="text-[10px] text-zinc-400 mt-1">ArticlesOfAssociation</span>
+                                <span className="text-[10px] text-black mt-1">ArticlesOfAssociation</span>
                               </>
                             )}
                           </div>
@@ -672,23 +672,23 @@ function UpdateDocumentsInner() {
                             onClick={() => ownersInputRef.current?.click()}
                             className={`h-36 rounded-2xl border-2 border-dashed ${
                               previews.owners
-                                ? 'border-emerald-500 bg-emerald-950/20'
-                                : 'border-zinc-700 hover:border-white bg-[#142219]'
-                            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-zinc-800/60 text-center`}
+                                ? 'border-emerald-500 bg-emerald-50'
+                                : 'border-[#B8CEC0] hover:border-[#496050] bg-[#EAF2EC]'
+                            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-[#EAF2EC] text-center`}
                           >
                             {previews.owners ? (
                               <div className="flex flex-col items-center gap-1.5">
-                                <CheckCircle2 className="w-7 h-7 text-emerald-400" />
-                                <span className="text-xs text-emerald-300 font-bold">{t.auth.changeImage}</span>
-                                <span className="text-[10px] text-zinc-400">المستفيدون ✓</span>
+                                <CheckCircle2 className="w-7 h-7 text-black" />
+                                <span className="text-xs text-black font-bold">{t.auth.changeImage}</span>
+                                <span className="text-[10px] text-black">المستفيدون ✓</span>
                               </div>
                             ) : (
                               <>
-                                <FileText className="w-7 h-7 text-zinc-400 mb-2" />
-                                <span className="text-xs font-bold text-white">
+                                <FileText className="w-7 h-7 text-black mb-2" />
+                                <span className="text-xs font-bold text-black">
                                   {locale === 'ar' ? 'المستفيدون' : 'Beneficial Owners'}
                                 </span>
-                                <span className="text-[10px] text-zinc-400 mt-1">BeneficialOwnersDocument</span>
+                                <span className="text-[10px] text-black mt-1">BeneficialOwnersDocument</span>
                               </>
                             )}
                           </div>
@@ -700,8 +700,8 @@ function UpdateDocumentsInner() {
 
                 {/* إثبات الهوية الشخصية (مطلوب لجميع الأدوار: مشتري، صاحب متجر، صاحب إسطبل) */}
                 <div className="space-y-3">
-                  <label className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-                    <Camera className="w-4 h-4 text-emerald-400" />
+                  <label className="text-xs sm:text-sm font-bold text-black flex items-center gap-1.5">
+                    <Camera className="w-4 h-4 text-black" />
                     <span>
                       {isCommercialAccount
                         ? locale === 'ar'
@@ -711,9 +711,9 @@ function UpdateDocumentsInner() {
                         ? 'ملفات الهوية المطلوبة للمشتري (الهوية أمام، الهوية خلف، سيلفي مع الهوية):'
                         : 'Identity Images (Front ID, Back ID, Selfie with ID):'}
                     </span>
-                    <span className="text-red-400 font-bold">*</span>
+                    <span className="text-black font-bold">*</span>
                   </label>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-[11px] text-black">
                     {locale === 'ar'
                       ? 'الصيغ: jpg · jpeg · png · webp · pdf — حتى 10MB للملف.'
                       : 'Formats: jpg, jpeg, png, webp, pdf — up to 10MB per file.'}
@@ -735,21 +735,21 @@ function UpdateDocumentsInner() {
                         onClick={() => frontInputRef.current?.click()}
                         className={`h-36 rounded-2xl border-2 border-dashed ${
                           previews.front
-                            ? 'border-emerald-500 bg-emerald-950/20'
-                            : 'border-zinc-700 hover:border-white bg-[#142219]'
-                        } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-zinc-800/60 text-center`}
+                            ? 'border-emerald-500 bg-emerald-50'
+                            : 'border-[#B8CEC0] hover:border-[#496050] bg-[#EAF2EC]'
+                        } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-[#EAF2EC] text-center`}
                       >
                         {previews.front ? (
                           <div className="flex flex-col items-center gap-1.5">
-                            <CheckCircle2 className="w-7 h-7 text-emerald-400" />
-                            <span className="text-xs text-emerald-300 font-bold">{t.auth.changeImage}</span>
-                            <span className="text-[10px] text-zinc-400">الهوية أمام ✓</span>
+                            <CheckCircle2 className="w-7 h-7 text-black" />
+                            <span className="text-xs text-black font-bold">{t.auth.changeImage}</span>
+                            <span className="text-[10px] text-black">الهوية أمام ✓</span>
                           </div>
                         ) : (
                           <>
-                            <FileText className="w-7 h-7 text-zinc-400 mb-2" />
-                            <span className="text-xs font-bold text-white">{t.auth.frontId}</span>
-                            <span className="text-[10px] text-zinc-400 mt-1">FrontIdentityImage</span>
+                            <FileText className="w-7 h-7 text-black mb-2" />
+                            <span className="text-xs font-bold text-black">{t.auth.frontId}</span>
+                            <span className="text-[10px] text-black mt-1">FrontIdentityImage</span>
                           </>
                         )}
                       </div>
@@ -770,21 +770,21 @@ function UpdateDocumentsInner() {
                         onClick={() => backInputRef.current?.click()}
                         className={`h-36 rounded-2xl border-2 border-dashed ${
                           previews.back
-                            ? 'border-emerald-500 bg-emerald-950/20'
-                            : 'border-zinc-700 hover:border-white bg-[#142219]'
-                        } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-zinc-800/60 text-center`}
+                            ? 'border-emerald-500 bg-emerald-50'
+                            : 'border-[#B8CEC0] hover:border-[#496050] bg-[#EAF2EC]'
+                        } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-[#EAF2EC] text-center`}
                       >
                         {previews.back ? (
                           <div className="flex flex-col items-center gap-1.5">
-                            <CheckCircle2 className="w-7 h-7 text-emerald-400" />
-                            <span className="text-xs text-emerald-300 font-bold">{t.auth.changeImage}</span>
-                            <span className="text-[10px] text-zinc-400">الهوية خلف ✓</span>
+                            <CheckCircle2 className="w-7 h-7 text-black" />
+                            <span className="text-xs text-black font-bold">{t.auth.changeImage}</span>
+                            <span className="text-[10px] text-black">الهوية خلف ✓</span>
                           </div>
                         ) : (
                           <>
-                            <FileText className="w-7 h-7 text-zinc-400 mb-2" />
-                            <span className="text-xs font-bold text-white">{t.auth.backId}</span>
-                            <span className="text-[10px] text-zinc-400 mt-1">BackIdentityImage</span>
+                            <FileText className="w-7 h-7 text-black mb-2" />
+                            <span className="text-xs font-bold text-black">{t.auth.backId}</span>
+                            <span className="text-[10px] text-black mt-1">BackIdentityImage</span>
                           </>
                         )}
                       </div>
@@ -805,21 +805,21 @@ function UpdateDocumentsInner() {
                         onClick={() => selfieInputRef.current?.click()}
                         className={`h-36 rounded-2xl border-2 border-dashed ${
                           previews.selfie
-                            ? 'border-emerald-500 bg-emerald-950/20'
-                            : 'border-zinc-700 hover:border-white bg-[#142219]'
-                        } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-zinc-800/60 text-center`}
+                            ? 'border-emerald-500 bg-emerald-50'
+                            : 'border-[#B8CEC0] hover:border-[#496050] bg-[#EAF2EC]'
+                        } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-[#EAF2EC] text-center`}
                       >
                         {previews.selfie ? (
                           <div className="flex flex-col items-center gap-1.5">
-                            <CheckCircle2 className="w-7 h-7 text-emerald-400" />
-                            <span className="text-xs text-emerald-300 font-bold">{t.auth.changeImage}</span>
-                            <span className="text-[10px] text-zinc-400">سيلفي مع الهوية ✓</span>
+                            <CheckCircle2 className="w-7 h-7 text-black" />
+                            <span className="text-xs text-black font-bold">{t.auth.changeImage}</span>
+                            <span className="text-[10px] text-black">سيلفي مع الهوية ✓</span>
                           </div>
                         ) : (
                           <>
-                            <Camera className="w-7 h-7 text-zinc-400 mb-2" />
-                            <span className="text-xs font-bold text-white">{t.auth.selfieId}</span>
-                            <span className="text-[10px] text-zinc-400 mt-1">SelfieWithIdentityImage</span>
+                            <Camera className="w-7 h-7 text-black mb-2" />
+                            <span className="text-xs font-bold text-black">{t.auth.selfieId}</span>
+                            <span className="text-[10px] text-black mt-1">SelfieWithIdentityImage</span>
                           </>
                         )}
                       </div>
@@ -829,15 +829,15 @@ function UpdateDocumentsInner() {
 
                 {/* مؤشر تقدم الرفع الحي بالنسبة المئوية */}
                 {submitting && (
-                  <div className="w-full space-y-2.5 p-4 rounded-2xl bg-[#142219] border border-emerald-500/30 animate-fade-in shadow-xl">
-                    <div className="flex items-center justify-between text-xs font-bold text-white">
+                  <div className="w-full space-y-2.5 p-4 rounded-2xl bg-[#EAF2EC] border border-emerald-500/30 animate-fade-in shadow-xl">
+                    <div className="flex items-center justify-between text-xs font-bold text-black">
                       <span className="flex items-center gap-2">
-                        <UploadCloud className="w-4 h-4 text-emerald-400 animate-bounce" />
+                        <UploadCloud className="w-4 h-4 text-black animate-bounce" />
                         <span>{locale === 'ar' ? 'جاري رفع المستندات إلى الخادم...' : 'Uploading documents to server...'}</span>
                       </span>
-                      <span className="font-mono text-emerald-400 font-extrabold text-sm">{uploadProgress}%</span>
+                      <span className="font-mono text-black font-extrabold text-sm">{uploadProgress}%</span>
                     </div>
-                    <div className="w-full h-2 rounded-full bg-zinc-800 overflow-hidden relative border border-white/5">
+                    <div className="w-full h-2 rounded-full bg-[#EAF2EC] overflow-hidden relative border border-[#E1EBE4]">
                       <div
                         className="h-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-400 transition-all duration-200 ease-out"
                         style={{ width: `${uploadProgress}%` }}
@@ -872,7 +872,7 @@ function UpdateDocumentsInner() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <Link
                       href="/auth/subscription-payment"
-                      className="py-3 px-4 rounded-xl text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors flex items-center justify-center gap-2"
+                      className="py-3 px-4 rounded-xl text-xs font-bold text-black bg-[#FACC15]/10 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors flex items-center justify-center gap-2"
                     >
                       <CreditCard className="w-4 h-4" />
                       <span>{locale === 'ar' ? 'صفحة إكمال الدفع' : 'Complete Payment Page'}</span>
@@ -882,9 +882,9 @@ function UpdateDocumentsInner() {
                       href="https://wa.me/+96590000000"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="py-3 px-4 rounded-xl text-xs font-bold text-zinc-300 hover:text-white bg-white/5 border border-zinc-700 hover:bg-white/10 transition-colors flex items-center justify-center gap-2"
+                      className="py-3 px-4 rounded-xl text-xs font-bold text-black hover:text-black bg-[#EAF2EC] border border-[#B8CEC0] hover:bg-[#D3E2D8] transition-colors flex items-center justify-center gap-2"
                     >
-                      <MessageCircle className="w-4 h-4 text-emerald-400" />
+                      <MessageCircle className="w-4 h-4 text-black" />
                       <span>{t.auth.contactSupport}</span>
                     </a>
                   </div>
@@ -895,7 +895,7 @@ function UpdateDocumentsInner() {
         </div>
       </main>
 
-      <footer className="relative z-10 w-full py-4 text-center text-xs text-zinc-400 border-t border-zinc-900 bg-[#070D09]/80">
+      <footer className="relative z-10 w-full py-4 text-center text-xs text-black border-t border-[#D3E2D8] bg-white/90">
         {t.footer.rights}
       </footer>
     </div>
@@ -906,8 +906,8 @@ export default function UpdateDocumentsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#070D09] flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full border-2 border-zinc-600 border-t-white animate-spin" />
+        <div className="min-h-screen bg-[#F4F8F5] flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full border-2 border-[#A7C4B0] border-t-white animate-spin" />
         </div>
       }
     >

@@ -95,7 +95,7 @@ export const AdDetailsModal: React.FC<AdDetailsModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[99999] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-md animate-fade-in"
       dir={isRtl ? 'rtl' : 'ltr'}
       {...modalProps}
       aria-labelledby="ad-details-title"
@@ -105,9 +105,9 @@ export const AdDetailsModal: React.FC<AdDetailsModalProps> = ({
     >
       <div
         ref={modalRef}
-        className="relative w-full max-w-xl max-h-[92vh] flex flex-col rounded-3xl bg-[#111C15] border border-zinc-800 p-6 sm:p-8 shadow-2xl text-white overflow-hidden"
+        className="relative w-full max-w-xl max-h-[92vh] flex flex-col rounded-3xl bg-white border border-[#D3E2D8] p-6 sm:p-8 shadow-2xl text-black overflow-hidden"
         style={{
-          boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.95)',
+          boxShadow: '0 25px 60px -15px rgba(30,44,34,0.12)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -116,14 +116,14 @@ export const AdDetailsModal: React.FC<AdDetailsModalProps> = ({
           type="button"
           onClick={onClose}
           disabled={isChangingStatus || isDeleting}
-          className="absolute top-5 right-5 p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors disabled:opacity-50 cursor-pointer"
+          className="absolute top-5 right-5 p-2 rounded-full text-black hover:text-black hover:bg-[#D3E2D8] transition-colors disabled:opacity-50 cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="overflow-y-auto pr-1 flex-1">
           {/* صورة الإعلان */}
-          <div className="relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 mb-5 max-h-72">
+          <div className="relative rounded-2xl overflow-hidden bg-white border border-[#D3E2D8] mb-5 max-h-72">
             <img
               src={formatAdImageUrl(ad.image)}
               alt={ad.title}
@@ -141,8 +141,8 @@ export const AdDetailsModal: React.FC<AdDetailsModalProps> = ({
               <span
                 className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-md ${
                   isActive
-                    ? 'bg-emerald-500/90 text-white border border-emerald-400/40'
-                    : 'bg-zinc-700/90 text-zinc-300 border border-zinc-600/40'
+                    ? 'bg-emerald-500/90 text-black border border-emerald-400/40'
+                    : 'bg-[#D3E2D8] text-black border border-zinc-600/40'
                 }`}
               >
                 <span className={`w-2 h-2 rounded-full ${isActive ? 'bg-emerald-300 animate-pulse' : 'bg-zinc-400'}`} />
@@ -155,7 +155,7 @@ export const AdDetailsModal: React.FC<AdDetailsModalProps> = ({
                   : 'Inactive'}
               </span>
 
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-black/75 text-emerald-300 border border-emerald-400/30 flex items-center gap-1">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/90 text-black border border-emerald-400/30 flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
                 <span>{ad.time_Show} {locale === 'ar' ? 'ثوانٍ' : 's'}</span>
               </span>
@@ -165,19 +165,19 @@ export const AdDetailsModal: React.FC<AdDetailsModalProps> = ({
           {/* تفاصيل الإعلان */}
           <div className="space-y-4 mb-6">
             <div>
-              <div className="text-[11px] font-mono text-zinc-500">ID: #{ad.id}</div>
-              <h2 id="ad-details-title" className="text-xl sm:text-2xl font-black text-white mt-0.5">
+              <div className="text-[11px] font-mono text-black">ID: #{ad.id}</div>
+              <h2 id="ad-details-title" className="text-xl sm:text-2xl font-black text-black mt-0.5">
                 {ad.title}
               </h2>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-xs">
+            <div className="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-[#F4F8F5] border border-[#D3E2D8] text-xs">
               <div>
-                <span className="text-zinc-400 flex items-center gap-1 mb-1">
-                  <Layout className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-black flex items-center gap-1 mb-1">
+                  <Layout className="w-3.5 h-3.5 text-black" />
                   <span>{locale === 'ar' ? 'نوع العرض:' : 'Ad Type:'}</span>
                 </span>
-                <span className="font-bold text-white">
+                <span className="font-bold text-black">
                   {ad.type === AdsType.Banner || ad.type === 1
                     ? locale === 'ar'
                       ? 'بانر رئيسي عريض (Type 1)'
@@ -189,11 +189,11 @@ export const AdDetailsModal: React.FC<AdDetailsModalProps> = ({
               </div>
 
               <div>
-                <span className="text-zinc-400 flex items-center gap-1 mb-1">
-                  <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-black flex items-center gap-1 mb-1">
+                  <Clock className="w-3.5 h-3.5 text-black" />
                   <span>{locale === 'ar' ? 'مدة العرض:' : 'Duration:'}</span>
                 </span>
-                <span className="font-bold text-white">
+                <span className="font-bold text-black">
                   {ad.time_Show} {locale === 'ar' ? 'ثانية لكل ظهور' : 'seconds per view'}
                 </span>
               </div>
@@ -202,8 +202,8 @@ export const AdDetailsModal: React.FC<AdDetailsModalProps> = ({
 
           {/* تأكيد الحذف إن طُلب */}
           {showDeleteConfirm ? (
-            <div className="p-4 rounded-2xl bg-red-950/40 border border-red-500/40 text-xs mb-4 animate-fade-in">
-              <div className="flex items-center gap-2 text-red-400 font-bold mb-2">
+            <div className="p-4 rounded-2xl bg-red-100 border border-red-500/40 text-xs mb-4 animate-fade-in">
+              <div className="flex items-center gap-2 text-black font-bold mb-2">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>{locale === 'ar' ? 'هل أنت متأكد من رغبتك في حذف هذا الإعلان نهائياً؟' : 'Are you sure you want to permanently delete this ad?'}</span>
               </div>
@@ -212,7 +212,7 @@ export const AdDetailsModal: React.FC<AdDetailsModalProps> = ({
                   type="button"
                   onClick={handleDelete}
                   disabled={isDeleting}
-                  className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl bg-red-300 hover:bg-red-400 text-black font-bold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
                 >
                   {isDeleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                   <span>{locale === 'ar' ? 'نعم، احذف الإعلان' : 'Yes, Delete'}</span>
@@ -221,7 +221,7 @@ export const AdDetailsModal: React.FC<AdDetailsModalProps> = ({
                   type="button"
                   onClick={() => setShowDeleteConfirm(false)}
                   disabled={isDeleting}
-                  className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#EAF2EC] hover:bg-[#C5D9CC] text-black font-bold transition-all cursor-pointer"
                 >
                   {locale === 'ar' ? 'إلغاء' : 'Cancel'}
                 </button>
@@ -236,15 +236,15 @@ export const AdDetailsModal: React.FC<AdDetailsModalProps> = ({
                 disabled={isChangingStatus}
                 className={`w-full sm:flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-zinc-800 hover:bg-zinc-700 text-emerald-300 border border-zinc-700'
-                    : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg'
+                    ? 'bg-[#EAF2EC] hover:bg-[#C5D9CC] text-black border border-[#B8CEC0]'
+                    : 'bg-[#FACC15] hover:bg-[#EAB308] text-black shadow-lg'
                 }`}
               >
                 {isChangingStatus ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
                 ) : isActive ? (
                   <>
-                    <PowerOff className="w-4 h-4 text-emerald-400" />
+                    <PowerOff className="w-4 h-4 text-black" />
                     <span>{locale === 'ar' ? 'إيقاف الإعلان مؤقتاً' : 'Deactivate Ad'}</span>
                   </>
                 ) : (
@@ -259,7 +259,7 @@ export const AdDetailsModal: React.FC<AdDetailsModalProps> = ({
                 type="button"
                 onClick={() => setShowDeleteConfirm(true)}
                 disabled={isChangingStatus || isDeleting}
-                className="w-full sm:w-auto py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full sm:w-auto py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-red-500/10 hover:bg-red-500/20 text-black border border-red-500/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>{locale === 'ar' ? 'حذف الإعلان' : 'Delete'}</span>

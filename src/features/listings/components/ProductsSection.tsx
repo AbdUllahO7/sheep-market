@@ -154,14 +154,14 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
       {showTitle && (
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#34D399]/10 border border-[#34D399]/30 text-[#34D399] text-xs font-semibold mb-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#34D399]/10 border border-[#34D399]/30 text-black text-xs font-semibold mb-3">
               <Sparkles className="w-3.5 h-3.5" />
               <span>{isRtl ? 'سوق الغنم والمنتجات المعتمد' : 'Verified Sheep & Livestock Market'}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-black text-black tracking-tight">
               {isRtl ? 'سوق الغنم والمنتجات' : 'Sheep & Livestock Market'}
             </h1>
-            <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-black mt-2 max-w-2xl leading-relaxed">
               {isRtl
                 ? 'استعرض واشترِ أرقى سلالات الخيول العربية الأصيلة والمعدات من أشهر المرابط والمتاجر المعتمدة أو أضف غنمك للبيع مباشرة.'
                 : 'Browse and buy noble horses and equipment from verified studs and stores, or list your own horse.'}
@@ -175,7 +175,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsMyPackagesModalOpen(true)}
-                  className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-[#34D399]/40 text-[#6EE7B7] font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white hover:bg-[#D3E2D8] border border-[#34D399]/40 text-black font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Package className="w-4 h-4" />
                   <span>{isRtl ? 'باقاتي' : 'My Packages'}</span>
@@ -184,7 +184,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               <button
                 type="button"
                 onClick={handleCreateClick}
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#34D399] to-[#6EE7B7] text-black font-bold text-sm hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-[#34D399]/20 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#FACC15] to-[#FDE047] text-black font-bold text-sm hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-[#34D399]/20 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Plus className="w-5 h-5 stroke-[2.5]" />
                 <span>{isRtl ? 'إضافة غنم / منتج جديد' : 'Add New Product'}</span>
@@ -195,17 +195,17 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
       )}
 
       {/* 2. شريط البحث والفلترة */}
-      <div className="bg-[#0d0d0d] border border-zinc-800/80 rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
+      <div className="bg-white border border-[#D3E2D8] rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
           {/* حقل البحث */}
           <div className="relative flex-1">
-            <Search className={`absolute top-1/2 -translate-y-1/2 ${isRtl ? 'right-3.5' : 'left-3.5'} w-4 h-4 text-zinc-500`} />
+            <Search className={`absolute top-1/2 -translate-y-1/2 ${isRtl ? 'right-3.5' : 'left-3.5'} w-4 h-4 text-black`} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={isRtl ? 'ابحث بالاسم، السلالة، الموقع...' : 'Search by name, breed, location...'}
-              className={`w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 focus:border-[#34D399] text-white text-sm outline-none transition-all placeholder:text-zinc-600`}
+              className={`w-full ${isRtl ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-2.5 rounded-xl bg-white/95 border border-[#D3E2D8] focus:border-[#34D399] text-black text-sm outline-none transition-all placeholder:text-black/55`}
             />
           </div>
 
@@ -216,8 +216,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               onClick={() => setSelectedOwnerType(null)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
                 selectedOwnerType === null
-                  ? 'bg-[#34D399] text-black'
-                  : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white'
+                  ? 'bg-[#FACC15] text-black'
+                  : 'bg-white border border-[#D3E2D8] text-black hover:text-black'
               }`}
             >
               {isRtl ? 'جميع المعروض' : 'All'}
@@ -227,8 +227,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               onClick={() => setSelectedOwnerType(2)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                 selectedOwnerType === 2
-                  ? 'bg-[#34D399] text-black'
-                  : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white'
+                  ? 'bg-[#FACC15] text-black'
+                  : 'bg-white border border-[#D3E2D8] text-black hover:text-black'
               }`}
             >
               <Store className="w-3.5 h-3.5" />
@@ -239,8 +239,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               onClick={() => setSelectedOwnerType(1)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                 selectedOwnerType === 1
-                  ? 'bg-[#34D399] text-black'
-                  : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white'
+                  ? 'bg-[#FACC15] text-black'
+                  : 'bg-white border border-[#D3E2D8] text-black hover:text-black'
               }`}
             >
               <UserCheck className="w-3.5 h-3.5" />
@@ -254,8 +254,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                 onClick={() => setShowOnlyMine(!showOnlyMine)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                   showOnlyMine
-                    ? 'bg-emerald-500 text-black font-bold'
-                    : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white'
+                    ? 'bg-[#FACC15] text-black font-bold'
+                    : 'bg-white border border-[#D3E2D8] text-black hover:text-black'
                 }`}
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
@@ -273,8 +273,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               onClick={() => setSelectedCategoryId(null)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
                 selectedCategoryId === null
-                  ? 'bg-zinc-800 text-[#34D399] border border-[#34D399]/40'
-                  : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
+                  ? 'bg-[#EAF2EC] text-black border border-[#34D399]/40'
+                  : 'text-black hover:text-black hover:bg-white'
               }`}
             >
               {isRtl ? 'كل التصنيفات' : 'All Categories'}
@@ -286,8 +286,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                 onClick={() => setSelectedCategoryId(c.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
                   selectedCategoryId === c.id
-                    ? 'bg-zinc-800 text-[#34D399] border border-[#34D399]/40'
-                    : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
+                    ? 'bg-[#EAF2EC] text-black border border-[#34D399]/40'
+                    : 'text-black hover:text-black hover:bg-white'
                 }`}
               >
                 {c.name}
@@ -303,26 +303,26 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
           {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
             <div
               key={i}
-              className="bg-[#0d0d0d] rounded-2xl border border-zinc-800/60 overflow-hidden animate-pulse h-80"
+              className="bg-white rounded-2xl border border-zinc-800/60 overflow-hidden animate-pulse h-80"
             >
-              <div className="w-full h-48 bg-zinc-900" />
+              <div className="w-full h-48 bg-white" />
               <div className="p-4 space-y-3">
-                <div className="h-4 bg-zinc-800 rounded w-3/4" />
-                <div className="h-3 bg-zinc-800/60 rounded w-1/2" />
-                <div className="h-4 bg-zinc-800/80 rounded w-1/3" />
+                <div className="h-4 bg-[#EAF2EC] rounded w-3/4" />
+                <div className="h-3 bg-[#EAF2EC] rounded w-1/2" />
+                <div className="h-4 bg-[#EAF2EC] rounded w-1/3" />
               </div>
             </div>
           ))}
         </div>
       ) : products.length === 0 ? (
-        <div className="py-20 text-center bg-[#0d0d0d] border border-zinc-800/60 rounded-3xl p-8 max-w-xl mx-auto">
-          <div className="w-16 h-16 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto mb-4 text-zinc-500">
+        <div className="py-20 text-center bg-white border border-zinc-800/60 rounded-3xl p-8 max-w-xl mx-auto">
+          <div className="w-16 h-16 rounded-full bg-white border border-[#D3E2D8] flex items-center justify-center mx-auto mb-4 text-black">
             <ShoppingBag className="w-8 h-8" />
           </div>
-          <h3 className="text-lg font-bold text-white mb-2">
+          <h3 className="text-lg font-bold text-black mb-2">
             {isRtl ? 'لا توجد منتجات مطابقة حالياً' : 'No products found'}
           </h3>
-          <p className="text-xs sm:text-sm text-zinc-400 mb-6 leading-relaxed">
+          <p className="text-xs sm:text-sm text-black mb-6 leading-relaxed">
             {isRtl
               ? 'لم يتم العثور على خيول أو منتجات تطابق معايير البحث الحالية. يمكنك إضافة غنم جديد للبيع الآن.'
               : 'No products matched your criteria. You can list a horse for sale now.'}
@@ -331,7 +331,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
             <button
               type="button"
               onClick={handleCreateClick}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#34D399] to-[#6EE7B7] text-black font-bold text-xs hover:brightness-110 transition-all inline-flex items-center gap-2"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#FACC15] to-[#FDE047] text-black font-bold text-xs hover:brightness-110 transition-all inline-flex items-center gap-2"
             >
               <Plus className="w-4 h-4" />
               <span>{isRtl ? 'إضافة غنم / منتج للبيع' : 'List Product For Sale'}</span>

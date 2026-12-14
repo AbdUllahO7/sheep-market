@@ -17,8 +17,8 @@ export const BRANDS_CONFIG: Record<MarketId, BrandConfig> = {
       light: '#D1D1D1',         // رمادي فاتح
       surface: '#F7F7F7',       // أبيض نقي
       background: '#FFFFFF',
-      textPrimary: '#2B2B2B',
-      textSecondary: '#616161',
+      textPrimary: '#000000',
+      textSecondary: '#000000',
       border: '#E5E5E5',
     },
     typography: {
@@ -77,8 +77,8 @@ export const BRANDS_CONFIG: Record<MarketId, BrandConfig> = {
       light: '#DCC9AA',         // بيج فاتح
       surface: '#FAF7F2',       // أبيض عاجي
       background: '#FFFFFF',
-      textPrimary: '#0E0E0E',
-      textSecondary: '#3A2F23',
+      textPrimary: '#000000',
+      textSecondary: '#000000',
       border: '#EADBCE',
     },
     typography: {
@@ -143,8 +143,8 @@ export const BRANDS_CONFIG: Record<MarketId, BrandConfig> = {
       light: '#D3E2D8',         // رمادي عشبي فاتح
       surface: '#F4F8F5',       // أخضر فاتح نقي
       background: '#FFFFFF',
-      textPrimary: '#1E2C22',
-      textSecondary: '#496050',
+      textPrimary: '#000000',
+      textSecondary: '#000000',
       border: '#E1EBE4',
     },
     typography: {
