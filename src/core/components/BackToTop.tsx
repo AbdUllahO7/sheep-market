@@ -31,9 +31,9 @@ export const BackToTop: React.FC = () => {
       type="button"
       onClick={scrollToTop}
       aria-label="العودة لأعلى الصفحة"
-      className="fixed bottom-6 left-6 z-50 p-3.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-white border border-emerald-500/30 hover:border-emerald-400 shadow-[0_4px_20px_rgba(0,0,0,0.6)] hover:shadow-[0_0_20px_rgba(52,211,153,0.3)] backdrop-blur-md transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer flex items-center justify-center group"
+      className="fixed bottom-6 left-6 z-50 p-3.5 rounded-full bg-white/95 hover:bg-[#D3E2D8] text-black border border-emerald-500/30 hover:border-emerald-400 shadow-[0_4px_20px_rgba(30,44,34,0.12)] hover:shadow-[0_0_20px_rgba(52,211,153,0.3)] backdrop-blur-md transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer flex items-center justify-center group"
     >
-      <ArrowUp className="w-5 h-5 text-emerald-300 group-hover:-translate-y-0.5 transition-transform" />
+      <ArrowUp className="w-5 h-5 text-black group-hover:-translate-y-0.5 transition-transform" />
     </button>
   );
 };

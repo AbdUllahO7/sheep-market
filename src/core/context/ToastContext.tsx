@@ -89,34 +89,33 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       {/* حاوية الإشعارات العائمة الفخمة */}
       <div
         className="fixed bottom-5 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-auto sm:right-6 z-[9999] flex flex-col gap-2.5 max-w-[92vw] sm:max-w-md w-full pointer-events-none"
-        dir="rtl"
       >
         {toasts.map((item) => (
           <div
             key={item.id}
             className={`pointer-events-auto flex items-start gap-3 p-4 rounded-2xl border backdrop-blur-xl shadow-2xl transition-all duration-300 animate-in fade-in slide-in-from-bottom-3 ${
               item.type === 'success'
-                ? 'bg-zinc-950/90 border-emerald-500/40 text-white shadow-[0_8px_30px_rgba(16,185,129,0.15)]'
+                ? 'bg-white/95 border-emerald-500/40 text-black shadow-[0_8px_30px_rgba(16,185,129,0.15)]'
                 : item.type === 'error'
-                ? 'bg-zinc-950/90 border-rose-500/40 text-white shadow-[0_8px_30px_rgba(244,63,94,0.15)]'
-                : 'bg-zinc-950/90 border-emerald-500/40 text-white shadow-[0_8px_30px_rgba(52,211,153,0.15)]'
+                ? 'bg-white/95 border-rose-500/40 text-black shadow-[0_8px_30px_rgba(244,63,94,0.15)]'
+                : 'bg-white/95 border-emerald-500/40 text-black shadow-[0_8px_30px_rgba(52,211,153,0.15)]'
             }`}
           >
             <div className="mt-0.5 shrink-0">
-              {item.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-400" />}
-              {item.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-400" />}
-              {item.type === 'info' && <Info className="w-5 h-5 text-emerald-400" />}
+              {item.type === 'success' && <CheckCircle2 className="w-5 h-5 text-black" />}
+              {item.type === 'error' && <AlertCircle className="w-5 h-5 text-black" />}
+              {item.type === 'info' && <Info className="w-5 h-5 text-black" />}
             </div>
 
-            <div className="flex-1 min-w-0 text-right">
-              {item.title && <h4 className="text-sm font-bold text-white mb-0.5">{item.title}</h4>}
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed break-words">{item.message}</p>
+            <div className="flex-1 min-w-0 text-start">
+              {item.title && <h4 className="text-sm font-bold text-black mb-0.5">{item.title}</h4>}
+              <p className="text-xs sm:text-sm text-black leading-relaxed break-words">{item.message}</p>
             </div>
 
             <button
               type="button"
               onClick={() => removeToast(item.id)}
-              className="text-zinc-400 hover:text-white transition-colors p-1 -mr-1 -mt-1 cursor-pointer shrink-0"
+              className="text-black hover:text-black transition-colors p-1 -mr-1 -mt-1 cursor-pointer shrink-0"
               aria-label="إغلاق الإشعار"
             >
               <X className="w-4 h-4" />

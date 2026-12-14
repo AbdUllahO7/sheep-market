@@ -27,7 +27,7 @@ export const HighlightText: React.FC<HighlightTextProps> = ({
         regex.test(part) ? (
           <mark
             key={index}
-            className="bg-emerald-400/25 text-emerald-200 font-bold px-0.5 rounded shadow-[0_0_8px_rgba(52,211,153,0.2)]"
+            className="bg-emerald-400/25 text-black font-bold px-0.5 rounded shadow-[0_0_8px_rgba(52,211,153,0.2)]"
           >
             {part}
           </mark>
