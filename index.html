@@ -14,8 +14,29 @@
         --font-cairo: "Cairo", sans-serif;
       }
     </style>
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('sheep_color_mode');
+          if (mode === 'dark') {
+            document.documentElement.setAttribute('data-color-mode', 'dark');
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.setAttribute('data-color-mode', 'light');
+          }
+          var locale = localStorage.getItem('app_locale');
+          if (locale === 'en') {
+            document.documentElement.lang = 'en';
+            document.documentElement.dir = 'ltr';
+          } else {
+            document.documentElement.lang = 'ar';
+            document.documentElement.dir = 'rtl';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="min-h-screen bg-[#070D09] text-white antialiased">
+  <body class="min-h-screen bg-[#F4F8F5] text-black antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
