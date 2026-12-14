@@ -37,6 +37,7 @@ export const LanguageProvider = ({
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = direction;
+    document.body.dir = direction;
     localStorage.setItem('app_locale', locale);
   }, [locale, direction]);
 
