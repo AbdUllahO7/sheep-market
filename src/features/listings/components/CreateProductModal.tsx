@@ -662,22 +662,22 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
-      <div className="relative w-full max-w-2xl bg-[#0D1610] border border-zinc-800 rounded-3xl shadow-2xl p-6 sm:p-8 my-8 text-white max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div className="relative w-full max-w-2xl bg-white border border-[#D3E2D8] rounded-3xl shadow-2xl p-6 sm:p-8 my-8 text-black max-h-[92vh] overflow-y-auto custom-scrollbar">
         {/* شريط الرأس */}
-        <div className="flex items-center justify-between pb-4 mb-5 border-b border-zinc-800/80">
+        <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#D3E2D8]">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="p-1.5 rounded-xl bg-[#34D399]/10 text-[#34D399] border border-[#34D399]/20">
+              <span className="p-1.5 rounded-xl bg-[#34D399]/10 text-black border border-[#34D399]/20">
                 <Sparkles className="w-4 h-4" />
               </span>
-              <span className="text-xs uppercase font-semibold tracking-wider text-[#34D399]">
+              <span className="text-xs uppercase font-semibold tracking-wider text-black">
                 {isRtl ? 'سوق الغنم والمنتجات' : 'Sheep & Livestock Market'}
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
+            <h2 className="text-xl sm:text-2xl font-bold text-black">
               {isRtl ? 'إضافة غنم / منتج جديد' : 'Add New Horse / Product'}
             </h2>
           </div>
@@ -687,7 +687,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
               <button
                 type="button"
                 onClick={onOpenMyPackages}
-                className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-[#34D399] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#D3E2D8] border border-[#B8CEC0] text-black text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <Package className="w-3.5 h-3.5" />
                 <span>{isRtl ? 'باقاتي' : 'My Packages'}</span>
@@ -696,7 +696,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
             <button
               type="button"
               onClick={handleClose}
-              className="p-2 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+              className="p-2 rounded-full bg-white border border-[#D3E2D8] text-black hover:text-black hover:bg-[#D3E2D8] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -705,16 +705,16 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
 
         {/* رسالة الخطأ + زر شحن المحفظة عند الكود 407 */}
         {errorMessage && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-red-300 text-xs sm:text-sm">
+          <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-black text-xs sm:text-sm">
             <div className="flex items-center gap-2.5">
-              <AlertCircle className="w-5 h-5 flex-shrink-0 text-red-400" />
+              <AlertCircle className="w-5 h-5 flex-shrink-0 text-black" />
               <span>{errorMessage}</span>
             </div>
             {isInsufficientBalance && (
               <button
                 type="button"
                 onClick={openWalletModal}
-                className="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer shadow-md"
+                className="px-4 py-2 rounded-xl bg-[#FACC15] hover:bg-[#FDE047] text-black text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer shadow-md"
               >
                 <Wallet className="w-4 h-4" />
                 <span>{isRtl ? 'شحن المحفظة' : 'Top-up Wallet'}</span>
@@ -728,11 +728,11 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
           {/* 1. اختيار القسم (Category) */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-semibold text-zinc-300">
+              <label className="text-xs font-semibold text-black">
                 {isRtl ? 'القسم (التصنيف) *' : 'Category *'}
               </label>
               {isCheckingCategoryPackage && (
-                <span className="text-[11px] text-[#34D399] flex items-center gap-1">
+                <span className="text-[11px] text-black flex items-center gap-1">
                   <RefreshCw className="w-3 h-3 animate-spin" />
                   <span>{isRtl ? 'جاري فحص باقة القسم...' : 'Checking package...'}</span>
                 </span>
@@ -740,8 +740,8 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
             </div>
 
             {isLoadingPrerequisites ? (
-              <div className="py-3 px-4 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-400 flex items-center gap-2">
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#34D399]" />
+              <div className="py-3 px-4 rounded-xl bg-white border border-[#D3E2D8] text-xs text-black flex items-center gap-2">
+                <RefreshCw className="w-3.5 h-3.5 animate-spin text-black" />
                 <span>{isRtl ? 'جاري تحميل الأقسام وحالة الباقات...' : 'Loading categories...'}</span>
               </div>
             ) : (
@@ -763,22 +763,22 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
 
           {/* 2. خيارات النشر حسب حالة باقة القسم (مطابق للقسم 4 من SheepMarket-Product-Packages.pdf) */}
           {categoryId && !isLoadingPrerequisites && (
-            <div className="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800 space-y-4">
+            <div className="p-4 rounded-2xl bg-[#F4F8F5] border border-[#D3E2D8] space-y-4">
               {hasActivePkgWithBalance && currentCategoryPackage ? (
                 /* الحالة أ: في باقة فعالة فيها رصيد -> خيار "نشر من الباقة (متبقي X)" فقط -> Products/Create بدون Plan_Id */
                 <div className="space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="p-2 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      <span className="p-2 rounded-xl bg-emerald-500/15 text-black border border-emerald-500/30">
                         <CheckCircle2 className="w-4 h-4" />
                       </span>
                       <div>
-                        <h4 className="text-xs sm:text-sm font-bold text-white">
+                        <h4 className="text-xs sm:text-sm font-bold text-black">
                           {isRtl
                             ? `نشر من الباقة (متبقي ${currentCategoryPackage.remainingProducts})`
                             : `Publish from Package (${currentCategoryPackage.remainingProducts} remaining)`}
                         </h4>
-                        <p className="text-[11px] text-zinc-400">
+                        <p className="text-[11px] text-black">
                           {isRtl
                             ? `لديك باقة فعالة لقسم (${selectedCategoryObj?.name || currentCategoryPackage.categoryName}) — النشر يتم مباشرة من رصيد الباقة بدون رسوم إضافية.`
                             : 'Active package found for this category — publishing deducts from your package balance.'}
@@ -786,31 +786,31 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                       </div>
                     </div>
 
-                    <span className="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-black text-xs font-bold shrink-0 self-start sm:self-auto">
+                    <span className="px-3.5 py-1.5 rounded-xl bg-[#FACC15] text-black text-xs font-bold shrink-0 self-start sm:self-auto">
                       {isRtl
                         ? `نشر من الباقة (متبقي ${currentCategoryPackage.remainingProducts})`
                         : `From Package (${currentCategoryPackage.remainingProducts})`}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 p-3 rounded-xl bg-black/40 border border-emerald-500/20 text-center text-xs">
+                  <div className="grid grid-cols-3 gap-2 p-3 rounded-xl bg-white/90 border border-emerald-500/20 text-center text-xs">
                     <div>
-                      <span className="text-[10px] text-zinc-400 block">
+                      <span className="text-[10px] text-black block">
                         {isRtl ? 'العدد الكلي' : 'Total Limit'}
                       </span>
-                      <span className="font-bold text-white">{currentCategoryPackage.totalProducts}</span>
+                      <span className="font-bold text-black">{currentCategoryPackage.totalProducts}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-zinc-400 block">
+                      <span className="text-[10px] text-black block">
                         {isRtl ? 'المستخدم' : 'Used'}
                       </span>
-                      <span className="font-bold text-emerald-300">{currentCategoryPackage.usedProducts}</span>
+                      <span className="font-bold text-black">{currentCategoryPackage.usedProducts}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-zinc-400 block">
+                      <span className="text-[10px] text-black block">
                         {isRtl ? 'المتبقي في الباقة' : 'Remaining'}
                       </span>
-                      <span className="font-black text-emerald-400">
+                      <span className="font-black text-black">
                         {currentCategoryPackage.remainingProducts}
                       </span>
                     </div>
@@ -820,24 +820,24 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                 /* الحالة ب: ما في باقة فعالة لهذا القسم -> خياران: "اشترِ باقة لهالقسم" أو "إعلان مفرد" (أو إعلان مفرد فقط للعميل) */
                 <div className="space-y-3">
                   {!isCustomerOnly && (
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-800">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#D3E2D8]">
                       <div>
-                        <h4 className="text-xs sm:text-sm font-bold text-emerald-300 flex items-center gap-1.5">
-                          <Layers className="w-4 h-4 text-[#34D399]" />
+                        <h4 className="text-xs sm:text-sm font-bold text-black flex items-center gap-1.5">
+                          <Layers className="w-4 h-4 text-black" />
                           <span>
                             {isRtl
                               ? `لا توجد باقة فعالة لقسم (${selectedCategoryObj?.name || ''})`
                               : `No active package for (${selectedCategoryObj?.name || ''})`}
                           </span>
                         </h4>
-                        <p className="text-[11px] text-zinc-400 mt-0.5">
+                        <p className="text-[11px] text-black mt-0.5">
                           {isRtl
                             ? 'اختر إما شراء باقة منتجات لهذا القسم أو نشر هذا المنتج كإعلان مفرد:'
                             : 'Choose either to buy a package for this category or publish as a single ad:'}
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-1.5 bg-black/60 p-1 rounded-xl border border-zinc-800 shrink-0">
+                      <div className="flex items-center gap-1.5 bg-white/90 p-1 rounded-xl border border-[#D3E2D8] shrink-0">
                         <button
                           type="button"
                           onClick={() => {
@@ -846,8 +846,8 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                           }}
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
                             publishMode === 'buy_package'
-                              ? 'bg-[#34D399] text-black shadow'
-                              : 'text-zinc-400 hover:text-white'
+                              ? 'bg-[#FACC15] text-black shadow'
+                              : 'text-black hover:text-black'
                           }`}
                         >
                           <ShoppingCart className="w-3.5 h-3.5" />
@@ -861,8 +861,8 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                           }}
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
                             publishMode === 'single_ad'
-                              ? 'bg-[#34D399] text-black shadow'
-                              : 'text-zinc-400 hover:text-white'
+                              ? 'bg-[#FACC15] text-black shadow'
+                              : 'text-black hover:text-black'
                           }`}
                         >
                           <Tag className="w-3.5 h-3.5" />
@@ -875,14 +875,14 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                   {/* محتوى خيار 1: اشترِ باقة لهالقسم (FeaturePlanType.productPackage = 4) */}
                   {publishMode === 'buy_package' && !isCustomerOnly && (
                     <div className="space-y-3 animate-in fade-in duration-150">
-                      <div className="text-xs font-semibold text-zinc-300">
+                      <div className="text-xs font-semibold text-black">
                         {isRtl
                           ? `اختر باقة المنتجات لقسم (${selectedCategoryObj?.name || ''}) — الدفع من المحفظة:`
                           : 'Select a Product Package plan (paid from wallet):'}
                       </div>
 
                       {categoryPackagePlans.length === 0 ? (
-                        <div className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-emerald-300">
+                        <div className="p-3 rounded-xl bg-white border border-[#D3E2D8] text-xs text-black">
                           {isRtl
                             ? 'لا توجد باقات أقسام متاحة حالياً، يمكنك التبديل إلى "إعلان مفرد".'
                             : 'No category package plans available. Switch to "Single Ad".'}
@@ -898,22 +898,22 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                                 className={`p-3.5 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
                                   isSelected
                                     ? 'bg-[#34D399]/15 border-[#34D399] shadow-md'
-                                    : 'bg-zinc-950/70 border-zinc-800 hover:border-zinc-700'
+                                    : 'bg-white/90 border-[#D3E2D8] hover:border-[#B8CEC0]'
                                 }`}
                               >
                                 <div>
                                   <div className="flex items-center justify-between gap-2 mb-1">
-                                    <span className="text-xs font-bold text-white">
+                                    <span className="text-xs font-bold text-black">
                                       {plan.name || plan.featureName}
                                     </span>
-                                    <span className="px-2 py-0.5 rounded-md bg-[#34D399]/20 text-[#6EE7B7] text-[10px] font-bold">
+                                    <span className="px-2 py-0.5 rounded-md bg-[#34D399]/20 text-black text-[10px] font-bold">
                                       {isRtl
                                         ? `${plan.quantity_Limit} منتجات`
                                         : `${plan.quantity_Limit} Products`}
                                     </span>
                                   </div>
-                                  <div className="text-[11px] text-zinc-400 flex items-center gap-1">
-                                    <Clock className="w-3 h-3 text-zinc-500" />
+                                  <div className="text-[11px] text-black flex items-center gap-1">
+                                    <Clock className="w-3 h-3 text-black" />
                                     <span>
                                       {plan.is_Lifetime
                                         ? isRtl
@@ -924,8 +924,8 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                                   </div>
                                 </div>
 
-                                <div className="mt-2.5 pt-2 border-t border-zinc-800/80 flex items-center justify-between">
-                                  <span className="text-xs font-black text-[#6EE7B7]">
+                                <div className="mt-2.5 pt-2 border-t border-[#D3E2D8] flex items-center justify-between">
+                                  <span className="text-xs font-black text-black">
                                     {plan.price > 0
                                       ? `${plan.price} ${isRtl ? 'د.ك' : 'KWD'}`
                                       : isRtl
@@ -933,7 +933,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                                       : 'Free'}
                                   </span>
                                   {isSelected && (
-                                    <span className="text-[10px] text-[#34D399] font-bold flex items-center gap-1">
+                                    <span className="text-[10px] text-black font-bold flex items-center gap-1">
                                       <CheckCircle2 className="w-3 h-3" />
                                       {isRtl ? 'محددة' : 'Selected'}
                                     </span>
@@ -949,7 +949,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                         <button
                           type="button"
                           onClick={openWalletModal}
-                          className="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                          className="px-3 py-2 rounded-xl bg-[#EAF2EC] hover:bg-[#C5D9CC] text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                         >
                           <Wallet className="w-3.5 h-3.5" />
                           <span>{isRtl ? 'شحن المحفظة' : 'Top-up Wallet'}</span>
@@ -959,7 +959,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                           type="button"
                           onClick={handlePurchasePackageForCategory}
                           disabled={isPurchasingPackage || !selectedPackagePlanId}
-                          className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 hover:brightness-110 text-black text-xs font-bold shadow-md disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                          className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FDE047] to-[#FACC15] hover:brightness-110 text-black text-xs font-bold shadow-md disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
                         >
                           {isPurchasingPackage ? (
                             <>
@@ -985,7 +985,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
               {publishMode === 'single_ad' && (
                 <div className="space-y-2.5 animate-in fade-in duration-150">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-zinc-300">
+                    <span className="text-xs font-semibold text-black">
                       {isRtl
                         ? 'اختر خطة الإعلان المفرد (ProductAdvertisement):'
                         : 'Select Single Product Ad Plan:'}
@@ -993,7 +993,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                     <button
                       type="button"
                       onClick={openWalletModal}
-                      className="text-[11px] text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-[11px] text-black hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <Wallet className="w-3 h-3" />
                       <span>{isRtl ? 'شحن المحفظة' : 'Top-up Wallet'}</span>
@@ -1001,7 +1001,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                   </div>
 
                   {singleAdPlans.length === 0 ? (
-                    <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-emerald-400">
+                    <div className="p-3 rounded-xl bg-white border border-[#D3E2D8] text-xs text-black">
                       {isRtl ? 'لا توجد خطط إعلان مفرد متاحة حالياً.' : 'No single ad plans available.'}
                     </div>
                   ) : (
@@ -1015,26 +1015,26 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                             className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
                               isSelected
                                 ? 'bg-[#34D399]/15 border-[#34D399] shadow-md'
-                                : 'bg-zinc-950/70 border-zinc-800 hover:border-zinc-700'
+                                : 'bg-white/90 border-[#D3E2D8] hover:border-[#B8CEC0]'
                             }`}
                           >
                             <div>
-                              <div className="text-xs font-bold text-white truncate mb-1">
+                              <div className="text-xs font-bold text-black truncate mb-1">
                                 {p.name || p.featureName}
                               </div>
-                              <div className="text-[11px] text-zinc-400">
+                              <div className="text-[11px] text-black">
                                 {getDurationLabel(p.duration_Value, p.duration_Type)}
                               </div>
                             </div>
-                            <div className="mt-2.5 pt-2 border-t border-zinc-800/80 flex items-center justify-between">
-                              <span className="text-xs font-bold text-[#6EE7B7]">
+                            <div className="mt-2.5 pt-2 border-t border-[#D3E2D8] flex items-center justify-between">
+                              <span className="text-xs font-bold text-black">
                                 {p.price > 0
                                   ? `${p.price} ${isRtl ? 'د.ك' : 'KWD'}`
                                   : isRtl
                                   ? 'مجاناً'
                                   : 'Free'}
                               </span>
-                              {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" />}
+                              {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-black" />}
                             </div>
                           </div>
                         );
@@ -1048,7 +1048,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
 
           {/* 3. اسم الغنم / المنتج */}
           <div>
-            <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+            <label className="block text-xs font-semibold text-black mb-1.5">
               {isRtl ? 'اسم الغنم / المنتج *' : 'Horse / Product Name *'}
             </label>
             <input
@@ -1056,14 +1056,14 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={isRtl ? 'مثال: الغنم العربية الأصيلة كحيلة' : 'e.g. Pure Arabian Mare'}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-[#34D399] focus:ring-1 focus:ring-[#34D399] text-white text-sm outline-none transition-all placeholder:text-zinc-600"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#D3E2D8] focus:border-[#34D399] focus:ring-1 focus:ring-[#34D399] text-black text-sm outline-none transition-all placeholder:text-black/55"
               required
             />
           </div>
 
           {/* 4. السلالة */}
           <div>
-            <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+            <label className="block text-xs font-semibold text-black mb-1.5">
               {isRtl ? 'السلالة *' : 'Breed *'}
             </label>
             <div className="relative">
@@ -1072,7 +1072,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                 onChange={(e) => setBreedId(Number(e.target.value))}
                 className={`w-full appearance-none ${
                   isRtl ? 'pl-10 pr-4' : 'pr-10 pl-4'
-                } py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-[#34D399] text-white text-sm outline-none transition-all cursor-pointer`}
+                } py-2.5 rounded-xl bg-white border border-[#D3E2D8] focus:border-[#34D399] text-black text-sm outline-none transition-all cursor-pointer`}
                 required
               >
                 <option value="" disabled>
@@ -1087,7 +1087,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
               <ChevronDown
                 className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${
                   isRtl ? 'left-3.5' : 'right-3.5'
-                } w-4 h-4 text-zinc-400`}
+                } w-4 h-4 text-black`}
               />
             </div>
           </div>
@@ -1095,7 +1095,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
           {/* 5. السعر، الوزن، العمر */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+              <label className="block text-xs font-semibold text-black mb-1.5">
                 {isRtl ? 'السعر الثابت *' : 'Fixed Price *'}
               </label>
               <input
@@ -1105,13 +1105,13 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                 value={fixedPrice}
                 onChange={(e) => setFixedPrice(e.target.value ? Number(e.target.value) : '')}
                 placeholder="2500"
-                className="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-[#34D399] text-white text-sm outline-none transition-all placeholder:text-zinc-600"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#D3E2D8] focus:border-[#34D399] text-black text-sm outline-none transition-all placeholder:text-black/55"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+              <label className="block text-xs font-semibold text-black mb-1.5">
                 {isRtl ? 'الوزن (كجم) *' : 'Weight (kg) *'}
               </label>
               <input
@@ -1121,13 +1121,13 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                 value={weight}
                 onChange={(e) => setWeight(e.target.value ? Number(e.target.value) : '')}
                 placeholder="420"
-                className="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-[#34D399] text-white text-sm outline-none transition-all placeholder:text-zinc-600"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#D3E2D8] focus:border-[#34D399] text-black text-sm outline-none transition-all placeholder:text-black/55"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+              <label className="block text-xs font-semibold text-black mb-1.5">
                 {isRtl ? 'العمر (سنوات) *' : 'Age (years) *'}
               </label>
               <input
@@ -1137,7 +1137,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                 value={age}
                 onChange={(e) => setAge(e.target.value ? Number(e.target.value) : '')}
                 placeholder="4"
-                className="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-[#34D399] text-white text-sm outline-none transition-all placeholder:text-zinc-600"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#D3E2D8] focus:border-[#34D399] text-black text-sm outline-none transition-all placeholder:text-black/55"
                 required
               />
             </div>
@@ -1145,7 +1145,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
 
           {/* 6. الموقع / المدينة */}
           <div>
-            <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+            <label className="block text-xs font-semibold text-black mb-1.5">
               {isRtl ? 'الموقع / المدينة *' : 'Address / City *'}
             </label>
             <input
@@ -1153,14 +1153,14 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder={isRtl ? 'مثال: الكويت' : 'e.g. Kuwait City'}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-[#34D399] text-white text-sm outline-none transition-all placeholder:text-zinc-600"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#D3E2D8] focus:border-[#34D399] text-black text-sm outline-none transition-all placeholder:text-black/55"
               required
             />
           </div>
 
           {/* 7. الوصف والتفاصيل */}
           <div>
-            <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+            <label className="block text-xs font-semibold text-black mb-1.5">
               {isRtl ? 'الوصف والتفاصيل *' : 'Description & Details *'}
             </label>
             <textarea
@@ -1172,7 +1172,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                   ? 'اكتب تفاصيل كاملة عن الغنم، النسب، السجلات، الصحة، وغيرها...'
                   : 'Provide comprehensive details about pedigree, health, and achievements...'
               }
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-[#34D399] text-white text-sm outline-none transition-all placeholder:text-zinc-600 resize-none"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#D3E2D8] focus:border-[#34D399] text-black text-sm outline-none transition-all placeholder:text-black/55 resize-none"
               required
             />
           </div>
@@ -1180,10 +1180,10 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
           {/* 8. رفع الصور (حتى 6 صور) */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-semibold text-zinc-300">
+              <label className="text-xs font-semibold text-black">
                 {isRtl ? 'صور الغنم / المنتج (حتى 6 صور) *' : 'Product Images (up to 6) *'}
               </label>
-              <span className="text-[11px] text-zinc-500">{images.length} / 6</span>
+              <span className="text-[11px] text-black">{images.length} / 6</span>
             </div>
 
             {previews.length > 0 && (
@@ -1191,18 +1191,18 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                 {previews.map((src, idx) => (
                   <div
                     key={idx}
-                    className="relative aspect-square rounded-xl overflow-hidden border border-zinc-700 bg-zinc-900 group"
+                    className="relative aspect-square rounded-xl overflow-hidden border border-[#B8CEC0] bg-white group"
                   >
                     <Image src={src} alt={`Preview ${idx + 1}`} fill className="object-cover" />
                     <button
                       type="button"
                       onClick={() => handleRemoveImage(idx)}
-                      className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-red-400 hover:text-red-300"
+                      className="absolute inset-0 bg-white/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-black hover:text-black"
                     >
                       <Trash2 className="w-5 h-5" />
                     </button>
                     {idx === 0 && (
-                      <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[10px] text-[#34D399] font-medium">
+                      <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-white/90 text-[10px] text-black font-medium">
                         {isRtl ? 'الرئيسية' : 'Cover'}
                       </span>
                     )}
@@ -1212,12 +1212,12 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
             )}
 
             {images.length < 6 && (
-              <label className="flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed border-zinc-800 hover:border-[#34D399]/50 bg-zinc-900/40 hover:bg-zinc-900/70 transition-all cursor-pointer">
-                <Upload className="w-6 h-6 text-[#34D399] mb-1.5" />
-                <span className="text-xs font-semibold text-white">
+              <label className="flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed border-[#D3E2D8] hover:border-[#34D399]/50 bg-[#EAF2EC] hover:bg-[#F4F8F5] transition-all cursor-pointer">
+                <Upload className="w-6 h-6 text-black mb-1.5" />
+                <span className="text-xs font-semibold text-black">
                   {isRtl ? 'انقر لاختيار صور الغنم' : 'Click to select images'}
                 </span>
-                <span className="text-[11px] text-zinc-500 mt-0.5">
+                <span className="text-[11px] text-black mt-0.5">
                   PNG, JPG, WEBP {isRtl ? 'حتى 10MB للصورة' : 'up to 10MB'}
                 </span>
                 <input
@@ -1234,11 +1234,11 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
           {/* شريط تقدم الرفع */}
           {isSubmitting && uploadProgress > 0 && (
             <div className="space-y-1">
-              <div className="flex justify-between text-xs text-zinc-400">
+              <div className="flex justify-between text-xs text-black">
                 <span>{isRtl ? 'جاري رفع البيانات والصور...' : 'Uploading...'}</span>
                 <span>{uploadProgress}%</span>
               </div>
-              <div className="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+              <div className="w-full h-1.5 rounded-full bg-[#EAF2EC] overflow-hidden">
                 <div
                   className="h-full bg-[#34D399] transition-all duration-300"
                   style={{ width: `${uploadProgress}%` }}
@@ -1248,19 +1248,19 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
           )}
 
           {/* أزرار الإجراءات */}
-          <div className="pt-4 border-t border-zinc-800 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[#D3E2D8] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={handleClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl border border-zinc-800 text-zinc-300 hover:bg-zinc-900 text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-xl border border-[#D3E2D8] text-black hover:bg-white text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
             >
               {isRtl ? 'إلغاء' : 'Cancel'}
             </button>
             <button
               type="submit"
               disabled={isSubmitting || !categoryId || publishMode === 'buy_package'}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#34D399] to-[#6EE7B7] text-black text-sm font-bold hover:brightness-110 transition-all shadow-lg shadow-[#34D399]/15 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#FACC15] to-[#FDE047] text-black text-sm font-bold hover:brightness-110 transition-all shadow-lg shadow-[#34D399]/15 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
