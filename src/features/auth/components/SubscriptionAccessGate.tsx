@@ -94,21 +94,21 @@ export const SubscriptionAccessGate: React.FC<SubscriptionAccessGateProps> = ({
 
   if (authLoading || checking) {
     return (
-      <div className="min-h-[400px] flex flex-col items-center justify-center p-8 bg-black/90 text-white rounded-3xl border border-[#222]">
-        <RefreshCw className="w-8 h-8 animate-spin text-[#7D9B86] mb-3" />
-        <p className="text-sm text-[#D3E2D8]">جاري التحقق من صلاحية الاشتراك الرسمي...</p>
+      <div className="min-h-[400px] flex flex-col items-center justify-center p-8 bg-[#EAF2EC]/90 text-black rounded-3xl border border-[#222]">
+        <RefreshCw className="w-8 h-8 animate-spin text-black mb-3" />
+        <p className="text-sm text-black">جاري التحقق من صلاحية الاشتراك الرسمي...</p>
       </div>
     );
   }
 
   if (errorMessage) {
     return (
-      <div className="min-h-[350px] flex flex-col items-center justify-center p-8 bg-[#111C15] text-white rounded-3xl border border-red-500/30 text-center max-w-lg mx-auto my-8">
-        <div className="w-12 h-12 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mb-4">
+      <div className="min-h-[350px] flex flex-col items-center justify-center p-8 bg-white text-black rounded-3xl border border-red-500/30 text-center max-w-lg mx-auto my-8">
+        <div className="w-12 h-12 rounded-full bg-red-500/10 text-black flex items-center justify-center mb-4">
           <AlertTriangle className="w-6 h-6" />
         </div>
         <h3 className="text-lg font-bold mb-2">تعذر التحقق من الاشتراك</h3>
-        <p className="text-xs text-[#7D9B86] mb-6 leading-relaxed">{errorMessage}</p>
+        <p className="text-xs text-black mb-6 leading-relaxed">{errorMessage}</p>
         <button
           type="button"
           onClick={checkSubscription}
@@ -123,12 +123,12 @@ export const SubscriptionAccessGate: React.FC<SubscriptionAccessGateProps> = ({
 
   if (!hasSubscription) {
     return (
-      <div className="min-h-[450px] flex flex-col items-center justify-center p-8 bg-[#0D1610] text-white rounded-3xl border border-emerald-500/20 text-center max-w-lg mx-auto my-8">
-        <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4 shadow-lg">
+      <div className="min-h-[450px] flex flex-col items-center justify-center p-8 bg-white text-black rounded-3xl border border-emerald-500/20 text-center max-w-lg mx-auto my-8">
+        <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-black flex items-center justify-center mb-4 shadow-lg">
           <ShieldCheck className="w-7 h-7" />
         </div>
         <h3 className="text-xl font-bold mb-2">الاشتراك العام مطلوب</h3>
-        <p className="text-xs text-[#7D9B86] mb-6 leading-relaxed">
+        <p className="text-xs text-black mb-6 leading-relaxed">
           وفقاً لضوابط المنصة، يتطلب دور حسابك ({user?.role}) تفعيل اشتراك معتمد للوصول إلى هذه الميزة.
         </p>
         <div className="flex flex-col sm:flex-row items-center gap-3">
@@ -141,7 +141,7 @@ export const SubscriptionAccessGate: React.FC<SubscriptionAccessGateProps> = ({
           </Link>
           <Link
             href="/auth/pending-approval"
-            className="px-6 py-3 rounded-xl text-xs font-bold text-zinc-300 hover:text-white bg-white/5 border border-zinc-700 hover:bg-white/10 transition-colors"
+            className="px-6 py-3 rounded-xl text-xs font-bold text-black hover:text-black bg-[#EAF2EC] border border-[#B8CEC0] hover:bg-[#D3E2D8] transition-colors"
           >
             حالة التوثيق والوثائق
           </Link>
