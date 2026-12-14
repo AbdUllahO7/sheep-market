@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  /* ألوان الهوية البصرية المعتمدة لسوق الغنم */
+  /* ألوان الهوية البصرية المعتمدة لسوق الغنم (وضع فاتح بنصوص سوداء عالية التباين) */
   --brand-primary: #1E2C22;       /* أخضر غابات داكن */
   --brand-secondary: #496050;     /* أخضر زيتوني متوسط */
   --brand-medium: #7D9B86;        /* أخضر عشبي ناعم */
   --brand-light: #D3E2D8;         /* أخضر فاتح ناعم */
   --brand-surface: #F4F8F5;       /* أبيض عشبي نقي */
   --brand-bg: #FFFFFF;
-  --brand-text-primary: #1E2C22;
-  --brand-text-secondary: #496050;
-  --brand-border: #E1EBE4;
+  --brand-text-primary: #000000;
+  --brand-text-secondary: #000000;
+  --brand-border: #D3E2D8;
 
-  --background: #070D09;
-  --foreground: #F4F8F5;
+  --background: #F4F8F5;
+  --foreground: #000000;
 }
 
 /* تمرير سلس مع إزاحة لهيدر التثبيت العلوي */
@@ -43,13 +43,13 @@ html {
 }
 
 body {
-  background-color: #070D09;
-  color: #F4F8F5;
+  background-color: #F4F8F5;
+  color: #000000;
   font-family: var(--font-cairo), sans-serif;
   min-height: 100vh;
 }
 
-/* حل مشكلة تباين نصوص الإدخال والإكمال التلقائي في الوضع الليلي */
+/* حل مشكلة تباين نصوص الإدخال والإكمال التلقائي */
 input:-webkit-autofill,
 input:-webkit-autofill:hover, 
 input:-webkit-autofill:focus,
@@ -59,17 +59,230 @@ textarea:-webkit-autofill:focus,
 select:-webkit-autofill,
 select:-webkit-autofill:hover,
 select:-webkit-autofill:focus {
-  -webkit-text-fill-color: #FFFFFF !important;
-  -webkit-box-shadow: 0 0 0px 1000px #142219 inset !important;
+  -webkit-text-fill-color: #000000 !important;
+  -webkit-box-shadow: 0 0 0px 1000px #FFFFFF inset !important;
   transition: background-color 5000s ease-in-out 0s;
-  color: #FFFFFF !important;
+  color: #000000 !important;
 }
 
 input, select, textarea {
-  color: #FFFFFF;
+  color: #000000;
 }
 
 ::placeholder {
-  color: #94A3B8 !important;
+  color: rgba(0, 0, 0, 0.55) !important;
   opacity: 1;
+}
+
+/* ==========================================================================
+   Dark Mode Theme (Activated via data-color-mode="dark" on <html>)
+   ========================================================================== */
+[data-color-mode="dark"] {
+  --background: #070D09;
+  --foreground: #F4F8F5;
+  --brand-surface: #070D09;
+  --brand-bg: #0D1610;
+  --brand-text-primary: #FFFFFF;
+  --brand-text-secondary: #D3E2D8;
+  --brand-border: #1E2E24;
+  color-scheme: dark;
+}
+
+[data-color-mode="dark"] body {
+  background-color: #070D09 !important;
+  color: #F4F8F5 !important;
+}
+
+[data-color-mode="dark"] h1,
+[data-color-mode="dark"] h2,
+[data-color-mode="dark"] h3,
+[data-color-mode="dark"] h4,
+[data-color-mode="dark"] h5,
+[data-color-mode="dark"] h6 {
+  color: #FFFFFF;
+}
+
+[data-color-mode="dark"] input,
+[data-color-mode="dark"] select,
+[data-color-mode="dark"] textarea {
+  color: #FFFFFF !important;
+}
+
+[data-color-mode="dark"] input:-webkit-autofill,
+[data-color-mode="dark"] input:-webkit-autofill:hover,
+[data-color-mode="dark"] input:-webkit-autofill:focus,
+[data-color-mode="dark"] textarea:-webkit-autofill,
+[data-color-mode="dark"] textarea:-webkit-autofill:hover,
+[data-color-mode="dark"] textarea:-webkit-autofill:focus,
+[data-color-mode="dark"] select:-webkit-autofill,
+[data-color-mode="dark"] select:-webkit-autofill:hover,
+[data-color-mode="dark"] select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #FFFFFF !important;
+  -webkit-box-shadow: 0 0 0px 1000px #142219 inset !important;
+  color: #FFFFFF !important;
+}
+
+[data-color-mode="dark"] ::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* Dark mode surface overrides */
+[data-color-mode="dark"] .bg-\[\#F4F8F5\] {
+  background-color: #070D09 !important;
+}
+[data-color-mode="dark"] .bg-\[\#F4F8F5\]\/90 {
+  background-color: rgba(7, 13, 9, 0.9) !important;
+}
+[data-color-mode="dark"] .bg-white {
+  background-color: #0D1610 !important;
+}
+[data-color-mode="dark"] .bg-white\/95 {
+  background-color: rgba(13, 22, 16, 0.95) !important;
+}
+[data-color-mode="dark"] .bg-white\/90 {
+  background-color: rgba(13, 22, 16, 0.88) !important;
+}
+[data-color-mode="dark"] .bg-\[\#EAF2EC\],
+[data-color-mode="dark"] .bg-\[\#EAF2EC\]\/90,
+[data-color-mode="dark"] .bg-\[\#EAF2EC\]\/80 {
+  background-color: #142219 !important;
+}
+[data-color-mode="dark"] .bg-\[\#E1EBE4\] {
+  background-color: #19291E !important;
+}
+[data-color-mode="dark"] .bg-\[\#D3E2D8\],
+[data-color-mode="dark"] .bg-\[\#D3E2D8\]\/85,
+[data-color-mode="dark"] .bg-\[\#D3E2D8\]\/80,
+[data-color-mode="dark"] .bg-\[\#D3E2D8\]\/70,
+[data-color-mode="dark"] .bg-\[\#D3E2D8\]\/60 {
+  background-color: #1E2E24 !important;
+}
+[data-color-mode="dark"] .bg-\[\#C5D9CC\] {
+  background-color: #24362A !important;
+}
+
+/* Semantic light alerts -> rich dark alerts */
+[data-color-mode="dark"] .bg-emerald-50,
+[data-color-mode="dark"] .bg-emerald-100,
+[data-color-mode="dark"] .bg-emerald-100\/80,
+[data-color-mode="dark"] .bg-emerald-100\/70 {
+  background-color: rgba(6, 78, 59, 0.45) !important;
+}
+[data-color-mode="dark"] .bg-red-50,
+[data-color-mode="dark"] .bg-red-100,
+[data-color-mode="dark"] .bg-rose-100 {
+  background-color: rgba(127, 29, 29, 0.45) !important;
+}
+[data-color-mode="dark"] .bg-amber-100 {
+  background-color: rgba(120, 53, 15, 0.45) !important;
+}
+[data-color-mode="dark"] .bg-sky-100 {
+  background-color: rgba(12, 74, 110, 0.45) !important;
+}
+
+/* Hover backgrounds */
+[data-color-mode="dark"] .hover\:bg-\[\#D3E2D8\]:hover,
+[data-color-mode="dark"] .hover\:bg-\[\#E1EBE4\]:hover,
+[data-color-mode="dark"] .hover\:bg-\[\#EAF2EC\]:hover,
+[data-color-mode="dark"] .hover\:bg-\[\#C5D9CC\]:hover {
+  background-color: #24362A !important;
+}
+
+/* Borders */
+[data-color-mode="dark"] .border-\[\#D3E2D8\],
+[data-color-mode="dark"] .border-\[\#E1EBE4\] {
+  border-color: #1E2E24 !important;
+}
+[data-color-mode="dark"] .border-\[\#C5D9CC\],
+[data-color-mode="dark"] .border-\[\#B8CEC0\],
+[data-color-mode="dark"] .border-\[\#A7C4B0\] {
+  border-color: #2B3F31 !important;
+}
+[data-color-mode="dark"] .border-\[\#F4F8F5\] {
+  border-color: #070D09 !important;
+}
+
+/* Gradients */
+[data-color-mode="dark"] .from-\[\#E1EBE4\] {
+  --tw-gradient-from: #111C15 !important;
+}
+[data-color-mode="dark"] .via-\[\#ECF3EE\] {
+  --tw-gradient-via: #0D1610 !important;
+}
+[data-color-mode="dark"] .to-\[\#F4F8F5\] {
+  --tw-gradient-to: #070D09 !important;
+}
+[data-color-mode="dark"] .from-\[\#F4F8F5\] {
+  --tw-gradient-from: #070D09 !important;
+}
+[data-color-mode="dark"] .from-\[\#EAF2EC\] {
+  --tw-gradient-from: #111C15 !important;
+}
+[data-color-mode="dark"] .from-white\/95,
+[data-color-mode="dark"] .from-white\/90,
+[data-color-mode="dark"] .from-white\/85 {
+  --tw-gradient-from: rgba(7, 13, 9, 0.92) !important;
+}
+[data-color-mode="dark"] .via-white\/65,
+[data-color-mode="dark"] .via-white\/60,
+[data-color-mode="dark"] .via-white\/50,
+[data-color-mode="dark"] .via-white\/30,
+[data-color-mode="dark"] .via-white\/25 {
+  --tw-gradient-via: rgba(7, 13, 9, 0.4) !important;
+}
+[data-color-mode="dark"] .to-white\/25,
+[data-color-mode="dark"] .to-white\/20 {
+  --tw-gradient-to: rgba(7, 13, 9, 0.15) !important;
+}
+
+/* Text color in dark mode */
+[data-color-mode="dark"] .text-black {
+  color: #F4F8F5 !important;
+}
+[data-color-mode="dark"] .hover\:text-black:hover,
+[data-color-mode="dark"] .group:hover .group-hover\:text-black {
+  color: #FFFFFF !important;
+}
+
+/* Keep black text on bright yellow/mint/emerald/red CTA buttons for WCAG AAA contrast */
+[data-color-mode="dark"] .bg-\[\#FACC15\],
+[data-color-mode="dark"] .bg-\[\#FDE047\],
+[data-color-mode="dark"] .bg-\[\#FEF08A\],
+[data-color-mode="dark"] .bg-\[\#EAB308\],
+[data-color-mode="dark"] .bg-yellow-400,
+[data-color-mode="dark"] .bg-yellow-300,
+[data-color-mode="dark"] .from-\[\#FEF08A\],
+[data-color-mode="dark"] .from-\[\#FDE047\],
+[data-color-mode="dark"] .from-\[\#FACC15\],
+[data-color-mode="dark"] .bg-\[\#6EE7B7\],
+[data-color-mode="dark"] .bg-\[\#34D399\],
+[data-color-mode="dark"] .bg-emerald-400,
+[data-color-mode="dark"] .bg-emerald-300,
+[data-color-mode="dark"] .bg-emerald-500,
+[data-color-mode="dark"] .bg-red-300,
+[data-color-mode="dark"] .from-\[\#6EE7B7\],
+[data-color-mode="dark"] .from-\[\#A7F3D0\] {
+  color: #000000 !important;
+}
+[data-color-mode="dark"] .bg-\[\#FACC15\] .text-black,
+[data-color-mode="dark"] .bg-\[\#FDE047\] .text-black,
+[data-color-mode="dark"] .bg-\[\#FEF08A\] .text-black,
+[data-color-mode="dark"] .bg-\[\#EAB308\] .text-black,
+[data-color-mode="dark"] .from-\[\#FEF08A\] .text-black,
+[data-color-mode="dark"] .from-\[\#FDE047\] .text-black,
+[data-color-mode="dark"] .from-\[\#FACC15\] .text-black,
+[data-color-mode="dark"] .bg-\[\#6EE7B7\] .text-black,
+[data-color-mode="dark"] .bg-\[\#34D399\] .text-black,
+[data-color-mode="dark"] .bg-emerald-400 .text-black,
+[data-color-mode="dark"] .bg-emerald-300 .text-black,
+[data-color-mode="dark"] .bg-emerald-500 .text-black,
+[data-color-mode="dark"] .bg-red-300 .text-black,
+[data-color-mode="dark"] .from-\[\#6EE7B7\] .text-black,
+[data-color-mode="dark"] .from-\[\#A7F3D0\] .text-black {
+  color: #000000 !important;
+}
+
+/* Invert dark brand logo automatically on dark surfaces (except inside the light phone mockup) */
+[data-color-mode="dark"] img[src="/Sheep/logo.png"]:not(.mix-blend-multiply) {
+  filter: brightness(0) invert(1);
 }

@@ -6,8 +6,8 @@
   --brand-light: #d3e2d8; /* أخضر فاتح ناعم */
   --brand-surface: #f4f8f5; /* أبيض عشبي نقي */
   --brand-bg: #ffffff;
-  --brand-text-primary: #1e2c22;
-  --brand-text-secondary: #496050;
+  --brand-text-primary: #000000;
+  --brand-text-secondary: #000000;
   --brand-border: #e1ebe4;
 
   /* إعدادات الخطوط */
@@ -42,8 +42,8 @@
   --brand-light: #d1d1d1;
   --brand-surface: #f7f7f7;
   --brand-bg: #ffffff;
-  --brand-text-primary: #2b2b2b;
-  --brand-text-secondary: #616161;
+  --brand-text-primary: #000000;
+  --brand-text-secondary: #000000;
   --brand-border: #e5e5e5;
 }
 
@@ -55,8 +55,8 @@
   --brand-light: #e2d5be;
   --brand-surface: #fbf8f3;
   --brand-bg: #ffffff;
-  --brand-text-primary: #322514;
-  --brand-text-secondary: #6b5433;
+  --brand-text-primary: #000000;
+  --brand-text-secondary: #000000;
   --brand-border: #ebe2d3;
 }
 
@@ -68,7 +68,7 @@
   --brand-light: #d3e2d8;
   --brand-surface: #f4f8f5;
   --brand-bg: #ffffff;
-  --brand-text-primary: #1e2c22;
-  --brand-text-secondary: #496050;
+  --brand-text-primary: #000000;
+  --brand-text-secondary: #000000;
   --brand-border: #e1ebe4;
 }
