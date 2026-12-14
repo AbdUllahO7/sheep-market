@@ -172,18 +172,18 @@ function RegisterContent() {
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#070D09] text-white flex flex-col justify-between relative overflow-hidden font-sans selection:bg-white/20 selection:text-white"
+      className="min-h-screen bg-[#F4F8F5] text-black flex flex-col justify-between relative overflow-hidden font-sans selection:bg-[#D3E2D8] selection:text-black"
     >
       {/* خلفيات */}
-      <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-white/[0.04] rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#1E2C22]/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-[#F4F8F5] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#D3E2D8]/60 rounded-full blur-3xl pointer-events-none" />
 
       {/* الرأس */}
-      <header className="relative z-20 w-full py-6 px-6 sm:px-12 flex items-center justify-between border-b border-zinc-800/80 bg-[#070D09]/60 backdrop-blur-md">
+      <header className="relative z-20 w-full py-6 px-6 sm:px-12 flex items-center justify-between border-b border-[#D3E2D8] bg-[#F4F8F5]/90 backdrop-blur-md">
         <Link href="/" className="flex items-center gap-2">
           <div className="relative h-12 w-36 sm:w-44">
             <Image
-              src="/Sheep/logo-white.png"
+              src="/Sheep/logo.png"
               alt="سوق الغنم"
               fill
               priority
@@ -195,7 +195,7 @@ function RegisterContent() {
           <AuthLanguageSwitch />
           <Link
             href="/auth/login"
-            className="text-xs sm:text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-zinc-600 px-3.5 py-1.5 rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
+            className="text-xs sm:text-sm font-bold text-black bg-[#E1EBE4] hover:bg-[#C5D9CC] border border-[#A7C4B0] px-3.5 py-1.5 rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
           >
             <span>{t.auth.login}</span>
             <ArrowForward className="w-4 h-4" />
@@ -206,15 +206,15 @@ function RegisterContent() {
       {/* المحتوى الرئيسي */}
       <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
         <div
-          className="w-full max-w-2xl rounded-3xl bg-[#111C15]/95 backdrop-blur-2xl border border-zinc-700 p-6 sm:p-10 shadow-2xl transition-all duration-300"
+          className="w-full max-w-2xl rounded-3xl bg-white/95 backdrop-blur-2xl border border-[#B8CEC0] p-6 sm:p-10 shadow-2xl transition-all duration-300"
           style={{
-            boxShadow: '0 25px 60px rgba(0,0,0,0.9), 0 0 30px rgba(255,255,255,0.05)',
+            boxShadow: '0 25px 60px rgba(30,44,34,0.12), 0 0 30px rgba(30,44,34,0.08)',
           }}
         >
           {/* مؤشر مراحل التسجيل (Stepper) */}
           <div className="mb-8">
             <div className="flex items-center justify-between relative mb-2">
-              <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-zinc-800 -translate-y-1/2 z-0" />
+              <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-[#EAF2EC] -translate-y-1/2 z-0" />
               {[
                 { step: 1, label: t.auth.step1 },
                 { step: 2, label: t.auth.step3 },
@@ -226,15 +226,15 @@ function RegisterContent() {
                       currentStep === s.step
                         ? 'bg-white text-black ring-4 ring-white/30'
                         : currentStep > s.step
-                        ? 'bg-emerald-500 text-white ring-2 ring-emerald-500/30'
-                        : 'bg-zinc-800 text-zinc-300 border border-zinc-600'
+                        ? 'bg-[#FACC15] text-black ring-2 ring-emerald-500/30'
+                        : 'bg-[#EAF2EC] text-black border border-[#A7C4B0]'
                     }`}
                   >
                     {currentStep > s.step ? <CheckCircle2 className="w-5 h-5" /> : s.step}
                   </div>
                   <span
                     className={`text-[11px] sm:text-xs mt-1.5 font-bold ${
-                      currentStep === s.step ? 'text-white font-black' : 'text-zinc-400'
+                      currentStep === s.step ? 'text-black font-black' : 'text-black'
                     }`}
                   >
                     {s.label}
@@ -246,16 +246,16 @@ function RegisterContent() {
 
           {/* تنبيه الأخطاء */}
           {errorMessage && (
-            <div className="mb-6 p-3.5 rounded-2xl bg-red-950/60 border border-red-500/50 text-red-100 text-xs sm:text-sm font-medium flex items-start gap-2.5 animate-fade-in shadow-lg">
-              <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+            <div className="mb-6 p-3.5 rounded-2xl bg-red-100 border border-red-500/50 text-black text-xs sm:text-sm font-medium flex items-start gap-2.5 animate-fade-in shadow-lg">
+              <AlertCircle className="w-5 h-5 text-black shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}
 
           {/* تنبيه النجاح */}
           {successMessage && (
-            <div className="mb-6 p-3.5 rounded-2xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-100 text-xs sm:text-sm font-medium flex items-start gap-2.5 animate-fade-in shadow-lg">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+            <div className="mb-6 p-3.5 rounded-2xl bg-emerald-100/80 border border-emerald-500/50 text-black text-xs sm:text-sm font-medium flex items-start gap-2.5 animate-fade-in shadow-lg">
+              <CheckCircle2 className="w-5 h-5 text-black shrink-0 mt-0.5" />
               <span>{successMessage}</span>
             </div>
           )}
@@ -264,17 +264,17 @@ function RegisterContent() {
           {currentStep === 1 && (
             <div className="space-y-6 animate-fade-in">
               <div>
-                <h2 className="text-xl sm:text-2xl font-black text-white mb-1">
+                <h2 className="text-xl sm:text-2xl font-black text-black mb-1">
                   {t.auth.registerTitle}
                 </h2>
-                <p className="text-xs sm:text-sm text-zinc-300 font-medium">
+                <p className="text-xs sm:text-sm text-black font-medium">
                   {t.auth.registerSubtitle}
                 </p>
               </div>
 
               {/* نوع الحساب */}
               <div>
-                <label className="block text-xs sm:text-sm font-bold text-white mb-2.5">
+                <label className="block text-xs sm:text-sm font-bold text-black mb-2.5">
                   {t.auth.accountType}
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -291,21 +291,21 @@ function RegisterContent() {
                         onClick={() => setRole(opt.id)}
                         className={`p-4 rounded-2xl text-start transition-all border cursor-pointer ${
                           isSelected
-                            ? 'bg-[#19291E] border-white shadow-xl ring-2 ring-white/30'
-                            : 'bg-[#142219] border-zinc-700 hover:border-zinc-500 hover:bg-[#19291E]'
+                            ? 'bg-[#E1EBE4] border-[#496050] shadow-xl ring-2 ring-white/30'
+                            : 'bg-[#EAF2EC] border-[#B8CEC0] hover:border-[#7D9B86] hover:bg-[#D3E2D8]'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
                           <span
                             className={`text-xs px-2.5 py-0.5 rounded-md font-bold ${
-                              isSelected ? 'bg-white text-black' : 'bg-zinc-800 text-zinc-200 border border-zinc-700'
+                              isSelected ? 'bg-white text-black' : 'bg-[#EAF2EC] text-black border border-[#B8CEC0]'
                             }`}
                           >
                             {badgeText}
                           </span>
-                          <span className="text-sm font-black text-white">{titleText}</span>
+                          <span className="text-sm font-black text-black">{titleText}</span>
                         </div>
-                        <p className="text-xs text-zinc-300 leading-relaxed mt-1">
+                        <p className="text-xs text-black leading-relaxed mt-1">
                           {descText}
                         </p>
                       </button>
@@ -316,31 +316,31 @@ function RegisterContent() {
 
               {/* الاسم */}
               <div>
-                <label className="block text-xs sm:text-sm font-bold text-white mb-1.5">
+                <label className="block text-xs sm:text-sm font-bold text-black mb-1.5">
                   {t.auth.fullName}
                 </label>
-                <div className="relative flex items-center rounded-2xl bg-[#142219] border border-zinc-700 focus-within:border-white focus-within:ring-2 focus-within:ring-white/20 transition-all shadow-inner">
+                <div className="relative flex items-center rounded-2xl bg-[#EAF2EC] border border-[#B8CEC0] focus-within:border-[#496050] focus-within:ring-2 focus-within:ring-white/20 transition-all shadow-inner">
                   <input
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder={locale === 'ar' ? 'مثال: عبدالله محمد الهاجري' : 'e.g. Abdullah Mohammed'}
-                    className="w-full bg-transparent px-4 py-3.5 text-sm font-semibold text-white placeholder:text-zinc-400 focus:outline-none"
+                    className="w-full bg-transparent px-4 py-3.5 text-sm font-semibold text-black placeholder:text-black/55 focus:outline-none"
                   />
-                  <UserIcon className={`w-4 h-4 text-zinc-400 ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />
+                  <UserIcon className={`w-4 h-4 text-black ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />
                 </div>
               </div>
 
               {/* الهاتف */}
               <div>
-                <label className="block text-xs sm:text-sm font-bold text-white mb-1.5">
+                <label className="block text-xs sm:text-sm font-bold text-black mb-1.5">
                   {t.auth.phoneNumber}
                 </label>
-                <div className="relative flex items-center rounded-2xl bg-[#142219] border border-zinc-700 focus-within:border-white focus-within:ring-2 focus-within:ring-white/20 transition-all overflow-hidden shadow-inner">
+                <div className="relative flex items-center rounded-2xl bg-[#EAF2EC] border border-[#B8CEC0] focus-within:border-[#496050] focus-within:ring-2 focus-within:ring-white/20 transition-all overflow-hidden shadow-inner">
                   <div
                     className={`flex items-center gap-1.5 px-3.5 py-3.5 ${
                       isRtl ? 'border-l' : 'border-r'
-                    } border-zinc-700 bg-[#1E2E24] shrink-0`}
+                    } border-[#B8CEC0] bg-[#D3E2D8] shrink-0`}
                   >
                     <span className="text-base">{selectedCountry.flag}</span>
                     <select
@@ -349,10 +349,10 @@ function RegisterContent() {
                         const c = APP_CONFIG.supportedCountries.find((i) => i.code === e.target.value);
                         if (c) setSelectedCountry(c);
                       }}
-                      className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer pr-1"
+                      className="bg-transparent text-xs font-bold text-black focus:outline-none cursor-pointer pr-1"
                     >
                       {APP_CONFIG.supportedCountries.map((c) => (
-                        <option key={c.code} value={c.code} className="bg-[#19291E] text-white py-1">
+                        <option key={c.code} value={c.code} className="bg-[#E1EBE4] text-black py-1">
                           {c.dialCode} ({locale === 'ar' ? c.nameAr : c.nameEn})
                         </option>
                       ))}
@@ -364,26 +364,26 @@ function RegisterContent() {
                     value={phoneNumberOnly}
                     onChange={(e) => setPhoneNumberOnly(e.target.value.replace(/\D/g, ''))}
                     placeholder="50000000"
-                    className="w-full bg-transparent px-4 py-3.5 text-sm font-semibold text-white placeholder:text-zinc-400 focus:outline-none text-left"
+                    className="w-full bg-transparent px-4 py-3.5 text-sm font-semibold text-black placeholder:text-black/55 focus:outline-none text-left"
                   />
-                  <Phone className={`w-4 h-4 text-zinc-400 ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />
+                  <Phone className={`w-4 h-4 text-black ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />
                 </div>
               </div>
 
               {/* كلمة المرور */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold text-white mb-1.5">
+                  <label className="block text-xs sm:text-sm font-bold text-black mb-1.5">
                     {t.auth.password}
                   </label>
-                  <div className="relative flex items-center rounded-2xl bg-[#142219] border border-zinc-700 focus-within:border-white focus-within:ring-2 focus-within:ring-white/20 transition-all shadow-inner">
+                  <div className="relative flex items-center rounded-2xl bg-[#EAF2EC] border border-[#B8CEC0] focus-within:border-[#496050] focus-within:ring-2 focus-within:ring-white/20 transition-all shadow-inner">
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="p-3.5 text-zinc-400 hover:text-white transition-colors cursor-pointer shrink-0"
+                      className="p-3.5 text-black hover:text-black transition-colors cursor-pointer shrink-0"
                       aria-label="Toggle password"
                     >
-                      {showPassword ? <EyeOff className="w-4 h-4 text-zinc-300" /> : <Eye className="w-4 h-4 text-zinc-400 hover:text-white" />}
+                      {showPassword ? <EyeOff className="w-4 h-4 text-black" /> : <Eye className="w-4 h-4 text-black hover:text-black" />}
                     </button>
                     <input
                       type={showPassword ? 'text' : 'password'}
@@ -391,23 +391,23 @@ function RegisterContent() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-transparent px-3 py-3.5 text-sm font-semibold text-white placeholder:text-zinc-400 focus:outline-none text-left"
+                      className="w-full bg-transparent px-3 py-3.5 text-sm font-semibold text-black placeholder:text-black/55 focus:outline-none text-left"
                     />
-                    <Lock className={`w-4 h-4 text-zinc-400 ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />
+                    <Lock className={`w-4 h-4 text-black ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold text-white mb-1.5">
+                  <label className="block text-xs sm:text-sm font-bold text-black mb-1.5">
                     {t.auth.confirmPassword}
                   </label>
-                  <div className="relative flex items-center rounded-2xl bg-[#142219] border border-zinc-700 focus-within:border-white focus-within:ring-2 focus-within:ring-white/20 transition-all shadow-inner">
+                  <div className="relative flex items-center rounded-2xl bg-[#EAF2EC] border border-[#B8CEC0] focus-within:border-[#496050] focus-within:ring-2 focus-within:ring-white/20 transition-all shadow-inner">
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="p-3.5 text-zinc-400 hover:text-white transition-colors cursor-pointer shrink-0"
+                      className="p-3.5 text-black hover:text-black transition-colors cursor-pointer shrink-0"
                       aria-label="Toggle confirm password"
                     >
-                      {showConfirmPassword ? <EyeOff className="w-4 h-4 text-zinc-300" /> : <Eye className="w-4 h-4 text-zinc-400 hover:text-white" />}
+                      {showConfirmPassword ? <EyeOff className="w-4 h-4 text-black" /> : <Eye className="w-4 h-4 text-black hover:text-black" />}
                     </button>
                     <input
                       type={showConfirmPassword ? 'text' : 'password'}
@@ -415,9 +415,9 @@ function RegisterContent() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-transparent px-3 py-3.5 text-sm font-semibold text-white placeholder:text-zinc-400 focus:outline-none text-left"
+                      className="w-full bg-transparent px-3 py-3.5 text-sm font-semibold text-black placeholder:text-black/55 focus:outline-none text-left"
                     />
-                    <Lock className={`w-4 h-4 text-zinc-400 ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />
+                    <Lock className={`w-4 h-4 text-black ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />
                   </div>
                 </div>
               </div>
@@ -426,11 +426,11 @@ function RegisterContent() {
                 type="button"
                 onClick={handleRegisterSubmit}
                 disabled={isSubmitting}
-                className="w-full py-4 px-4 rounded-2xl text-sm font-black text-white bg-gradient-to-r from-[#1E2E24] via-[#3D3D3D] to-[#1E2E24] border border-zinc-500 hover:border-white shadow-2xl hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] transition-all flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50"
+                className="w-full py-4 px-4 rounded-2xl text-sm font-black text-black bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] border border-[#7D9B86] hover:border-[#496050] shadow-2xl hover:shadow-[0_0_25px_rgba(30,44,34,0.08)] transition-all flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>
-                    <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin"></div>
+                    <div className="w-4 h-4 rounded-full border-2 border-[#B8CEC0] border-t-white animate-spin"></div>
                     <span className="font-bold">{locale === 'ar' ? 'جاري إنشاء الحساب...' : 'Creating account...'}</span>
                   </>
                 ) : (
@@ -446,18 +446,18 @@ function RegisterContent() {
           {/* الخطوة 2 (كود OTP الواتساب) */}
           {currentStep === 2 && (
             <div className="space-y-6 text-center animate-fade-in">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400 shadow-lg">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto text-black shadow-lg">
                 <MessageSquare className="w-7 h-7" />
               </div>
 
               <div>
-                <h2 className="text-xl sm:text-2xl font-black text-white mb-1">
+                <h2 className="text-xl sm:text-2xl font-black text-black mb-1">
                   {t.auth.whatsappOtpTitle}
                 </h2>
-                <p className="text-xs sm:text-sm text-zinc-300 font-medium">
+                <p className="text-xs sm:text-sm text-black font-medium">
                   {t.auth.whatsappOtpDesc}
                 </p>
-                <div className="font-black text-white text-base mt-2" dir="ltr">
+                <div className="font-black text-black text-base mt-2" dir="ltr">
                   {verifiedPhone}
                 </div>
               </div>
@@ -471,7 +471,7 @@ function RegisterContent() {
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
                     placeholder="• • • • • •"
-                    className="w-full text-center tracking-[10px] text-2xl font-black py-4 px-4 rounded-2xl bg-[#142219] border border-zinc-700 text-white focus:outline-none focus:border-white shadow-inner transition-all"
+                    className="w-full text-center tracking-[10px] text-2xl font-black py-4 px-4 rounded-2xl bg-[#EAF2EC] border border-[#B8CEC0] text-black focus:outline-none focus:border-[#496050] shadow-inner transition-all"
                     autoFocus
                   />
                 </div>
@@ -479,11 +479,11 @@ function RegisterContent() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 px-4 rounded-2xl text-sm font-black text-white bg-gradient-to-r from-[#1E2E24] via-[#3D3D3D] to-[#1E2E24] border border-zinc-500 hover:border-white shadow-2xl hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-4 px-4 rounded-2xl text-sm font-black text-black bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] border border-[#7D9B86] hover:border-[#496050] shadow-2xl hover:shadow-[0_0_25px_rgba(30,44,34,0.08)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>
-                      <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin"></div>
+                      <div className="w-4 h-4 rounded-full border-2 border-[#B8CEC0] border-t-white animate-spin"></div>
                       <span className="font-bold">{locale === 'ar' ? 'جاري تأكيد الرمز...' : 'Verifying...'}</span>
                     </>
                   ) : (
@@ -494,19 +494,19 @@ function RegisterContent() {
                   )}
                 </button>
 
-                <div className="pt-2 text-xs font-semibold text-zinc-300">
+                <div className="pt-2 text-xs font-semibold text-black">
                   {canResend ? (
                     <button
                       type="button"
                       onClick={handleResendOtp}
                       disabled={isSubmitting}
-                      className="font-bold text-white underline underline-offset-4 hover:text-zinc-200 transition-colors"
+                      className="font-bold text-black underline underline-offset-4 hover:text-black transition-colors"
                     >
                       {t.auth.resendOtpNow}
                     </button>
                   ) : (
                     <div className="flex items-center justify-center gap-1.5">
-                      <Clock className="w-4 h-4 text-zinc-400" />
+                      <Clock className="w-4 h-4 text-black" />
                       <span>{t.auth.resendOtpIn} {timer}s</span>
                     </div>
                   )}
@@ -518,15 +518,15 @@ function RegisterContent() {
           {/* الخطوة 3 (تم التسجيل) */}
           {currentStep === 3 && (
             <div className="space-y-6 text-center animate-fade-in py-4">
-              <div className="w-16 h-16 rounded-3xl bg-white/10 border border-white/20 flex items-center justify-center mx-auto text-white shadow-2xl">
-                <ShieldCheck className="w-9 h-9 text-emerald-400" />
+              <div className="w-16 h-16 rounded-3xl bg-[#E1EBE4] border border-[#C5D9CC] flex items-center justify-center mx-auto text-black shadow-2xl">
+                <ShieldCheck className="w-9 h-9 text-black" />
               </div>
 
               <div>
-                <h2 className="text-2xl font-black text-white mb-2">
+                <h2 className="text-2xl font-black text-black mb-2">
                   {locale === 'ar' ? 'تم إنشاء الحساب وتأكيد رقمك بنجاح!' : 'Account Created & Verified!'}
                 </h2>
-                <p className="text-xs sm:text-sm text-zinc-300 font-medium max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm text-black font-medium max-w-md mx-auto leading-relaxed">
                   {locale === 'ar'
                     ? 'يمكنك الآن الدخول إلى المنصة وتصفح المزادات والخدمات مباشرة.'
                     : 'You can now enter the platform and browse auctions and services right away.'}
@@ -537,7 +537,7 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => router.push('/')}
-                  className="w-full max-w-sm py-4 px-4 rounded-2xl text-sm font-black text-white bg-gradient-to-r from-[#1E2E24] via-[#3D3D3D] to-[#1E2E24] border border-zinc-500 hover:border-white shadow-2xl hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] transition-all flex items-center justify-center gap-2 mx-auto cursor-pointer"
+                  className="w-full max-w-sm py-4 px-4 rounded-2xl text-sm font-black text-black bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] border border-[#7D9B86] hover:border-[#496050] shadow-2xl hover:shadow-[0_0_25px_rgba(30,44,34,0.08)] transition-all flex items-center justify-center gap-2 mx-auto cursor-pointer"
                 >
                   <span>{locale === 'ar' ? 'الدخول إلى الموقع' : 'Enter Platform'}</span>
                   <ArrowForward className="w-4 h-4" />
@@ -548,7 +548,7 @@ function RegisterContent() {
         </div>
       </main>
 
-      <footer className="relative z-10 w-full py-4 text-center text-xs text-zinc-400 border-t border-zinc-900 bg-[#070D09]/80">
+      <footer className="relative z-10 w-full py-4 text-center text-xs text-black border-t border-[#D3E2D8] bg-white/90">
         {t.footer.rights}
       </footer>
     </div>
@@ -559,8 +559,8 @@ export default function RegisterPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#070D09] flex items-center justify-center text-white">
-          <div className="w-8 h-8 rounded-full border-2 border-zinc-700 border-t-white animate-spin"></div>
+        <div className="min-h-screen bg-[#F4F8F5] flex items-center justify-center text-black">
+          <div className="w-8 h-8 rounded-full border-2 border-[#B8CEC0] border-t-white animate-spin"></div>
         </div>
       }
     >

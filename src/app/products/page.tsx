@@ -11,14 +11,14 @@ export default function ProductsPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#070D09] text-white flex flex-col overflow-x-hidden selection:bg-[#496050] selection:text-white"
+      className="min-h-screen bg-[#F4F8F5] text-black flex flex-col overflow-x-hidden selection:bg-[#D3E2D8] selection:text-black"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       {/* 1. الشريط العلوي */}
       <TopBar />
 
       {/* 2. شريط التنقل المثبت */}
-      <div className="sticky top-0 z-40 w-full backdrop-blur-xl bg-black/75 transition-all duration-300 border-b border-zinc-900">
+      <div className="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/90 transition-all duration-300 border-b border-[#D3E2D8]">
         <Navbar />
       </div>
 

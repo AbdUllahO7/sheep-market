@@ -732,17 +732,17 @@ function PendingApprovalInner() {
   const renderIdentityCards = (sectionTitle?: string) => (
     <div className="space-y-3">
       <div className="space-y-1 text-start">
-        <label className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-          <Camera className="w-4 h-4 text-emerald-400" />
+        <label className="text-xs sm:text-sm font-bold text-black flex items-center gap-1.5">
+          <Camera className="w-4 h-4 text-black" />
           <span>
             {sectionTitle ||
               (locale === 'ar'
                 ? 'إثبات الهوية الشخصية (الهوية أمام، الهوية خلف، سيلفي مع الهوية):'
                 : 'Personal Identity Verification (Front ID, Back ID, Selfie with ID):')}
           </span>
-          <span className="text-red-400 font-bold">*</span>
+          <span className="text-black font-bold">*</span>
         </label>
-        <p className="text-[11px] text-zinc-400">
+        <p className="text-[11px] text-black">
           {locale === 'ar'
             ? 'الصيغ المسموحة: jpg · jpeg · png · webp · pdf — حتى 10MB للملف.'
             : 'Allowed formats: jpg, jpeg, png, webp, pdf — up to 10MB per file.'}
@@ -763,23 +763,23 @@ function PendingApprovalInner() {
             onClick={() => frontInputRef.current?.click()}
             className={`h-36 rounded-2xl border-2 border-dashed ${
               previews.front
-                ? 'border-emerald-500 bg-emerald-950/20'
-                : 'border-zinc-700 hover:border-white bg-[#142219]'
-            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-zinc-800/60 text-center`}
+                ? 'border-emerald-500 bg-emerald-50'
+                : 'border-[#B8CEC0] hover:border-[#496050] bg-[#EAF2EC]'
+            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-[#EAF2EC] text-center`}
           >
             {previews.front ? (
               <div className="flex flex-col items-center gap-1">
-                <CheckCircle2 className="w-6 h-6 text-emerald-400" />
-                <span className="text-[11px] text-emerald-300 font-bold">{t.auth.changeImage}</span>
-                <span className="text-[10px] text-zinc-400">الهوية أمام ✓</span>
+                <CheckCircle2 className="w-6 h-6 text-black" />
+                <span className="text-[11px] text-black font-bold">{t.auth.changeImage}</span>
+                <span className="text-[10px] text-black">الهوية أمام ✓</span>
               </div>
             ) : (
               <>
-                <FileText className="w-6 h-6 text-zinc-400 mb-1.5" />
-                <span className="text-xs font-bold text-white">
+                <FileText className="w-6 h-6 text-black mb-1.5" />
+                <span className="text-xs font-bold text-black">
                   {locale === 'ar' ? 'الهوية أمام' : 'Front Identity'}
                 </span>
-                <span className="text-[10px] text-zinc-400 mt-1">FrontIdentityImage</span>
+                <span className="text-[10px] text-black mt-1">FrontIdentityImage</span>
               </>
             )}
           </div>
@@ -798,23 +798,23 @@ function PendingApprovalInner() {
             onClick={() => backInputRef.current?.click()}
             className={`h-36 rounded-2xl border-2 border-dashed ${
               previews.back
-                ? 'border-emerald-500 bg-emerald-950/20'
-                : 'border-zinc-700 hover:border-white bg-[#142219]'
-            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-zinc-800/60 text-center`}
+                ? 'border-emerald-500 bg-emerald-50'
+                : 'border-[#B8CEC0] hover:border-[#496050] bg-[#EAF2EC]'
+            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-[#EAF2EC] text-center`}
           >
             {previews.back ? (
               <div className="flex flex-col items-center gap-1">
-                <CheckCircle2 className="w-6 h-6 text-emerald-400" />
-                <span className="text-[11px] text-emerald-300 font-bold">{t.auth.changeImage}</span>
-                <span className="text-[10px] text-zinc-400">الهوية خلف ✓</span>
+                <CheckCircle2 className="w-6 h-6 text-black" />
+                <span className="text-[11px] text-black font-bold">{t.auth.changeImage}</span>
+                <span className="text-[10px] text-black">الهوية خلف ✓</span>
               </div>
             ) : (
               <>
-                <FileText className="w-6 h-6 text-zinc-400 mb-1.5" />
-                <span className="text-xs font-bold text-white">
+                <FileText className="w-6 h-6 text-black mb-1.5" />
+                <span className="text-xs font-bold text-black">
                   {locale === 'ar' ? 'الهوية خلف' : 'Back Identity'}
                 </span>
-                <span className="text-[10px] text-zinc-400 mt-1">BackIdentityImage</span>
+                <span className="text-[10px] text-black mt-1">BackIdentityImage</span>
               </>
             )}
           </div>
@@ -833,23 +833,23 @@ function PendingApprovalInner() {
             onClick={() => selfieInputRef.current?.click()}
             className={`h-36 rounded-2xl border-2 border-dashed ${
               previews.selfie
-                ? 'border-emerald-500 bg-emerald-950/20'
-                : 'border-zinc-700 hover:border-white bg-[#142219]'
-            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-zinc-800/60 text-center`}
+                ? 'border-emerald-500 bg-emerald-50'
+                : 'border-[#B8CEC0] hover:border-[#496050] bg-[#EAF2EC]'
+            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-[#EAF2EC] text-center`}
           >
             {previews.selfie ? (
               <div className="flex flex-col items-center gap-1">
-                <CheckCircle2 className="w-6 h-6 text-emerald-400" />
-                <span className="text-[11px] text-emerald-300 font-bold">{t.auth.changeImage}</span>
-                <span className="text-[10px] text-zinc-400">سيلفي مع الهوية ✓</span>
+                <CheckCircle2 className="w-6 h-6 text-black" />
+                <span className="text-[11px] text-black font-bold">{t.auth.changeImage}</span>
+                <span className="text-[10px] text-black">سيلفي مع الهوية ✓</span>
               </div>
             ) : (
               <>
-                <Camera className="w-6 h-6 text-zinc-400 mb-1.5" />
-                <span className="text-xs font-bold text-white">
+                <Camera className="w-6 h-6 text-black mb-1.5" />
+                <span className="text-xs font-bold text-black">
                   {locale === 'ar' ? 'سيلفي مع الهوية' : 'Selfie with ID'}
                 </span>
-                <span className="text-[10px] text-zinc-400 mt-1">SelfieWithIdentityImage</span>
+                <span className="text-[10px] text-black mt-1">SelfieWithIdentityImage</span>
               </>
             )}
           </div>
@@ -862,14 +862,14 @@ function PendingApprovalInner() {
     <div className="space-y-4">
       {/* اسم الشركة / المنشأة أو الإسطبل */}
       <div className="space-y-1.5 text-start">
-        <label className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-          <Building2 className="w-4 h-4 text-emerald-400" />
+        <label className="text-xs sm:text-sm font-bold text-black flex items-center gap-1.5">
+          <Building2 className="w-4 h-4 text-black" />
           <span>
             {locale === 'ar'
               ? 'اسم الشركة / المنشأة التجارية أو الإسطبل (المطابق للرخصة):'
               : 'Company / Commercial Entity / Stable Name (as in license):'}
           </span>
-          <span className="text-red-400 font-bold">*</span>
+          <span className="text-black font-bold">*</span>
         </label>
         <input
           type="text"
@@ -880,22 +880,22 @@ function PendingApprovalInner() {
               ? 'أدخل اسم الشركة أو الإسطبل كما هو مدون في السجل التجاري...'
               : 'Enter company or stable name as stated in commercial license...'
           }
-          className="w-full bg-[#142219] border border-zinc-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none transition-all"
+          className="w-full bg-[#EAF2EC] border border-[#B8CEC0] focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-4 py-3 text-sm text-black placeholder-zinc-500 outline-none transition-all"
           required
         />
       </div>
 
       <div className="space-y-1 text-start">
-        <label className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-          <FileText className="w-4 h-4 text-emerald-400" />
+        <label className="text-xs sm:text-sm font-bold text-black flex items-center gap-1.5">
+          <FileText className="w-4 h-4 text-black" />
           <span>
             {locale === 'ar'
               ? 'المستندات التجارية (الرخصة التجارية، عقد التأسيس، وثيقة المستفيدين):'
               : 'Commercial Documents (Commercial License, Articles of Association, Beneficial Owners):'}
           </span>
-          <span className="text-red-400 font-bold">*</span>
+          <span className="text-black font-bold">*</span>
         </label>
-        <p className="text-[11px] text-zinc-400">
+        <p className="text-[11px] text-black">
           {locale === 'ar'
             ? 'الصيغ المسموحة: jpg · jpeg · png · webp · pdf — حتى 10MB للملف.'
             : 'Allowed formats: jpg, jpeg, png, webp, pdf — up to 10MB per file.'}
@@ -916,23 +916,23 @@ function PendingApprovalInner() {
             onClick={() => licenseInputRef.current?.click()}
             className={`h-36 rounded-2xl border-2 border-dashed ${
               previews.license
-                ? 'border-emerald-500 bg-emerald-950/20'
-                : 'border-zinc-700 hover:border-white bg-[#142219]'
-            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-zinc-800/60 text-center`}
+                ? 'border-emerald-500 bg-emerald-50'
+                : 'border-[#B8CEC0] hover:border-[#496050] bg-[#EAF2EC]'
+            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-[#EAF2EC] text-center`}
           >
             {previews.license ? (
               <div className="flex flex-col items-center gap-1">
-                <CheckCircle2 className="w-6 h-6 text-emerald-400" />
-                <span className="text-[11px] text-emerald-300 font-bold">{t.auth.changeImage}</span>
-                <span className="text-[10px] text-zinc-400">الرخصة التجارية ✓</span>
+                <CheckCircle2 className="w-6 h-6 text-black" />
+                <span className="text-[11px] text-black font-bold">{t.auth.changeImage}</span>
+                <span className="text-[10px] text-black">الرخصة التجارية ✓</span>
               </div>
             ) : (
               <>
-                <FileText className="w-6 h-6 text-zinc-400 mb-1.5" />
-                <span className="text-xs font-bold text-white">
+                <FileText className="w-6 h-6 text-black mb-1.5" />
+                <span className="text-xs font-bold text-black">
                   {locale === 'ar' ? 'الرخصة التجارية' : 'Commercial License'}
                 </span>
-                <span className="text-[10px] text-zinc-400 mt-1">CommercialLicense</span>
+                <span className="text-[10px] text-black mt-1">CommercialLicense</span>
               </>
             )}
           </div>
@@ -951,23 +951,23 @@ function PendingApprovalInner() {
             onClick={() => articlesInputRef.current?.click()}
             className={`h-36 rounded-2xl border-2 border-dashed ${
               previews.articles
-                ? 'border-emerald-500 bg-emerald-950/20'
-                : 'border-zinc-700 hover:border-white bg-[#142219]'
-            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-zinc-800/60 text-center`}
+                ? 'border-emerald-500 bg-emerald-50'
+                : 'border-[#B8CEC0] hover:border-[#496050] bg-[#EAF2EC]'
+            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-[#EAF2EC] text-center`}
           >
             {previews.articles ? (
               <div className="flex flex-col items-center gap-1">
-                <CheckCircle2 className="w-6 h-6 text-emerald-400" />
-                <span className="text-[11px] text-emerald-300 font-bold">{t.auth.changeImage}</span>
-                <span className="text-[10px] text-zinc-400">عقد التأسيس ✓</span>
+                <CheckCircle2 className="w-6 h-6 text-black" />
+                <span className="text-[11px] text-black font-bold">{t.auth.changeImage}</span>
+                <span className="text-[10px] text-black">عقد التأسيس ✓</span>
               </div>
             ) : (
               <>
-                <FileText className="w-6 h-6 text-zinc-400 mb-1.5" />
-                <span className="text-xs font-bold text-white">
+                <FileText className="w-6 h-6 text-black mb-1.5" />
+                <span className="text-xs font-bold text-black">
                   {locale === 'ar' ? 'عقد التأسيس' : 'Articles of Association'}
                 </span>
-                <span className="text-[10px] text-zinc-400 mt-1">ArticlesOfAssociation</span>
+                <span className="text-[10px] text-black mt-1">ArticlesOfAssociation</span>
               </>
             )}
           </div>
@@ -986,23 +986,23 @@ function PendingApprovalInner() {
             onClick={() => ownersInputRef.current?.click()}
             className={`h-36 rounded-2xl border-2 border-dashed ${
               previews.owners
-                ? 'border-emerald-500 bg-emerald-950/20'
-                : 'border-zinc-700 hover:border-white bg-[#142219]'
-            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-zinc-800/60 text-center`}
+                ? 'border-emerald-500 bg-emerald-50'
+                : 'border-[#B8CEC0] hover:border-[#496050] bg-[#EAF2EC]'
+            } flex flex-col items-center justify-center p-3 cursor-pointer transition-all hover:bg-[#EAF2EC] text-center`}
           >
             {previews.owners ? (
               <div className="flex flex-col items-center gap-1">
-                <CheckCircle2 className="w-6 h-6 text-emerald-400" />
-                <span className="text-[11px] text-emerald-300 font-bold">{t.auth.changeImage}</span>
-                <span className="text-[10px] text-zinc-400">المستفيدون ✓</span>
+                <CheckCircle2 className="w-6 h-6 text-black" />
+                <span className="text-[11px] text-black font-bold">{t.auth.changeImage}</span>
+                <span className="text-[10px] text-black">المستفيدون ✓</span>
               </div>
             ) : (
               <>
-                <FileText className="w-6 h-6 text-zinc-400 mb-1.5" />
-                <span className="text-xs font-bold text-white">
+                <FileText className="w-6 h-6 text-black mb-1.5" />
+                <span className="text-xs font-bold text-black">
                   {locale === 'ar' ? 'المستفيدون' : 'Beneficial Owners'}
                 </span>
-                <span className="text-[10px] text-zinc-400 mt-1">BeneficialOwnersDocument</span>
+                <span className="text-[10px] text-black mt-1">BeneficialOwnersDocument</span>
               </>
             )}
           </div>
@@ -1016,15 +1016,15 @@ function PendingApprovalInner() {
       return (
         <div className="space-y-6">
           <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-start space-y-1">
-            <div className="flex items-center gap-2 text-emerald-300 text-xs font-bold">
-              <Building2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="flex items-center gap-2 text-black text-xs font-bold">
+              <Building2 className="w-4 h-4 text-black shrink-0" />
               <span>
                 {locale === 'ar'
                   ? 'متطلبات توثيق حساب تاجر معتمد (صاحب متجر / صاحب إسطبل):'
                   : 'Approved Merchant Verification (Store Owner / Stable Owner):'}
               </span>
             </div>
-            <p className="text-[11px] text-zinc-300 leading-relaxed">
+            <p className="text-[11px] text-black leading-relaxed">
               {locale === 'ar'
                 ? 'يرجى إدخال اسم المنشأة والمستندات التجارية الثلاثة الرسمية، بالإضافة إلى صور إثبات الهوية الشخصية للمالك أو المفوض.'
                 : 'Please provide company/stable name, 3 commercial documents, and 3 personal ID verification photos.'}
@@ -1065,9 +1065,9 @@ function PendingApprovalInner() {
       owners: locale === 'ar' ? 'المستفيدون' : 'Beneficial Owners',
     };
     return (
-      <div className="p-4 rounded-2xl bg-white/[0.03] border border-zinc-800 space-y-2.5 text-right">
-        <div className="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-          <Eye className="w-4 h-4 text-emerald-400" />
+      <div className="p-4 rounded-2xl bg-[#F4F8F5] border border-[#D3E2D8] space-y-2.5 text-start">
+        <div className="text-xs font-bold text-black flex items-center gap-1.5">
+          <Eye className="w-4 h-4 text-black" />
           <span>{locale === 'ar' ? 'المستندات المرفوعة حالياً (محمية بالتوكن):' : 'Uploaded Documents (Protected Blob):'}</span>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -1077,7 +1077,7 @@ function PendingApprovalInner() {
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-zinc-700 text-xs font-semibold text-emerald-300 flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-[#EAF2EC] hover:bg-[#D3E2D8] border border-[#B8CEC0] text-xs font-semibold text-black flex items-center gap-1.5 transition-colors"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>{labels[key] || key}</span>
@@ -1091,18 +1091,18 @@ function PendingApprovalInner() {
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#070D09] text-white flex flex-col justify-between relative overflow-hidden font-sans selection:bg-[#496050] selection:text-white"
+      className="min-h-screen bg-[#F4F8F5] text-black flex flex-col justify-between relative overflow-hidden font-sans selection:bg-[#D3E2D8] selection:text-black"
     >
       {/* خلفيات ضوئية */}
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-white/[0.03] rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-[#1E2C22]/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-[#F4F8F5] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-[#D3E2D8]/60 rounded-full blur-3xl pointer-events-none" />
 
       {/* الهيدر */}
-      <header className="relative z-20 w-full py-5 px-6 sm:px-12 flex items-center justify-between border-b border-zinc-800/80 bg-[#070D09]/80 backdrop-blur-md">
+      <header className="relative z-20 w-full py-5 px-6 sm:px-12 flex items-center justify-between border-b border-[#D3E2D8] bg-white/90 backdrop-blur-md">
         <Link href="/" className="flex items-center gap-2">
           <div className="relative h-11 w-32 sm:w-40">
             <Image
-              src="/Sheep/logo-white.png"
+              src="/Sheep/logo.png"
               alt="سوق الغنم"
               fill
               priority
@@ -1113,7 +1113,7 @@ function PendingApprovalInner() {
         <div className="flex items-center gap-2.5 sm:gap-3">
           <Link
             href="/"
-            className="text-xs font-semibold text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-zinc-700"
+            className="text-xs font-semibold text-black hover:text-black transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EAF2EC] hover:bg-[#D3E2D8] border border-[#B8CEC0]"
           >
             <Home className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{locale === 'ar' ? 'الرئيسية' : 'Home'}</span>
@@ -1122,9 +1122,9 @@ function PendingApprovalInner() {
           <button
             type="button"
             onClick={logout}
-            className="text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-zinc-700 cursor-pointer"
+            className="text-xs sm:text-sm font-semibold text-black hover:text-black transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EAF2EC] hover:bg-[#D3E2D8] border border-[#B8CEC0] cursor-pointer"
           >
-            <LogOut className="w-4 h-4 text-zinc-400" />
+            <LogOut className="w-4 h-4 text-black" />
             <span>{t.auth.logout}</span>
           </button>
         </div>
@@ -1132,7 +1132,7 @@ function PendingApprovalInner() {
 
       {/* شريط التنقل بين الصفحات */}
       <div className="relative z-20 max-w-3xl w-full mx-auto px-4 pt-6">
-        <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#111C15] border border-zinc-800 shadow-lg">
+        <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-white border border-[#D3E2D8] shadow-lg">
           <Link
             href="/auth/pending-approval"
             className="py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-black shadow-md transition-all flex items-center justify-center gap-1.5 text-center"
@@ -1143,17 +1143,17 @@ function PendingApprovalInner() {
 
           <Link
             href="/auth/subscription-payment"
-            className="py-2.5 px-3 rounded-xl text-xs font-bold text-zinc-400 hover:text-white hover:bg-white/5 transition-all flex items-center justify-center gap-1.5 text-center"
+            className="py-2.5 px-3 rounded-xl text-xs font-bold text-black hover:text-black hover:bg-[#E1EBE4] transition-all flex items-center justify-center gap-1.5 text-center"
           >
-            <CreditCard className="w-4 h-4 shrink-0 text-zinc-400" />
+            <CreditCard className="w-4 h-4 shrink-0 text-black" />
             <span className="truncate">{locale === 'ar' ? 'إكمال الدفع والاشتراك' : 'Complete Payment'}</span>
           </Link>
 
           <Link
             href="/auth/update-documents"
-            className="py-2.5 px-3 rounded-xl text-xs font-bold text-zinc-400 hover:text-white hover:bg-white/5 transition-all flex items-center justify-center gap-1.5 text-center"
+            className="py-2.5 px-3 rounded-xl text-xs font-bold text-black hover:text-black hover:bg-[#E1EBE4] transition-all flex items-center justify-center gap-1.5 text-center"
           >
-            <FileEdit className="w-4 h-4 shrink-0 text-zinc-400" />
+            <FileEdit className="w-4 h-4 shrink-0 text-black" />
             <span className="truncate">{locale === 'ar' ? 'تعديل المستندات' : 'Update Documents'}</span>
           </Link>
         </div>
@@ -1162,13 +1162,13 @@ function PendingApprovalInner() {
       {/* المحتوى الرئيسي حسب الحالات السبع في الوثيقة */}
       <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
         <div
-          className="w-full max-w-3xl rounded-3xl bg-[#111C15]/95 backdrop-blur-2xl border border-zinc-700 p-6 sm:p-10 shadow-2xl transition-all space-y-6"
+          className="w-full max-w-3xl rounded-3xl bg-white/95 backdrop-blur-2xl border border-[#B8CEC0] p-6 sm:p-10 shadow-2xl transition-all space-y-6"
           style={{
-            boxShadow: '0 25px 60px rgba(0,0,0,0.9), 0 0 30px rgba(255,255,255,0.05)',
+            boxShadow: '0 25px 60px rgba(30,44,34,0.12), 0 0 30px rgba(30,44,34,0.08)',
           }}
         >
           {/* شريط مؤشر الخطوات الست الثابتة */}
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[10px] font-bold text-center border-b border-zinc-800 pb-4">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[10px] font-bold text-center border-b border-[#D3E2D8] pb-4">
             {[
               { step: 1, label: locale === 'ar' ? '1. فحص الحالة' : '1. Check Status', done: screen !== 'loading' },
               {
@@ -1201,8 +1201,8 @@ function PendingApprovalInner() {
                 key={item.step}
                 className={`py-1.5 px-2 rounded-lg border ${
                   item.done
-                    ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
-                    : 'bg-white/5 border-zinc-800 text-zinc-400'
+                    ? 'bg-emerald-500/15 border-emerald-500/30 text-black'
+                    : 'bg-[#EAF2EC] border-[#D3E2D8] text-black'
                 }`}
               >
                 {item.label}
@@ -1212,15 +1212,15 @@ function PendingApprovalInner() {
 
           {/* رسائل السيرفر المباشرة */}
           {serverError && (
-            <div className="p-4 rounded-2xl bg-red-950/70 border border-red-500/50 text-red-100 text-xs sm:text-sm flex items-start gap-2.5 shadow-lg">
-              <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+            <div className="p-4 rounded-2xl bg-red-100 border border-red-500/50 text-black text-xs sm:text-sm flex items-start gap-2.5 shadow-lg">
+              <AlertTriangle className="w-5 h-5 text-black shrink-0 mt-0.5" />
               <span className="leading-relaxed">{serverError}</span>
             </div>
           )}
 
           {serverSuccess && (
-            <div className="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm flex items-center gap-2.5">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+            <div className="p-4 rounded-2xl bg-emerald-100/80 border border-emerald-500/40 text-black text-xs sm:text-sm flex items-center gap-2.5">
+              <CheckCircle2 className="w-5 h-5 text-black shrink-0" />
               <span>{serverSuccess}</span>
             </div>
           )}
@@ -1230,8 +1230,8 @@ function PendingApprovalInner() {
              ============================================================== */}
           {screen === 'loading' && (
             <div className="py-16 flex flex-col items-center justify-center space-y-3">
-              <div className="w-9 h-9 rounded-full border-2 border-zinc-600 border-t-white animate-spin" />
-              <p className="text-xs text-zinc-400">
+              <div className="w-9 h-9 rounded-full border-2 border-[#A7C4B0] border-t-white animate-spin" />
+              <p className="text-xs text-black">
                 {locale === 'ar'
                   ? 'جاري فحص حالة الاشتراك والتوثيق من الخادم...'
                   : 'Checking subscription and verification status...'}
@@ -1245,14 +1245,14 @@ function PendingApprovalInner() {
           {screen === 'no_subscription' && (
             <form onSubmit={handleStep2And3SubmitVerification} className="space-y-6 animate-fade-in">
               <div className="text-center">
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 mb-2">
-                  <Sparkles className="w-4 h-4 text-emerald-400" />
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 border border-emerald-500/40 text-black mb-2">
+                  <Sparkles className="w-4 h-4 text-black" />
                   <span>{locale === 'ar' ? 'خطوة 2 و 3: اختيار الباقة ورفع المستندات' : 'Step 2 & 3: Plan & Documents'}</span>
                 </div>
-                <h1 className="text-xl sm:text-2xl font-black text-white">
+                <h1 className="text-xl sm:text-2xl font-black text-black">
                   {locale === 'ar' ? 'اختر باقة حسابك وأرفق مستندات التوثيق' : 'Select Your Plan & Upload Documents'}
                 </h1>
-                <p className="text-xs text-zinc-400 mt-1">
+                <p className="text-xs text-black mt-1">
                   {locale === 'ar'
                     ? 'لا يوجد دفع قبل رفع المستندات — يتم إنشاء سجل الاشتراك فور رفع المستندات ثم الانتقال لبوابة الدفع.'
                     : 'Documents are uploaded first to create your subscription record, followed immediately by payment.'}
@@ -1262,8 +1262,8 @@ function PendingApprovalInner() {
               {/* الخطوة 2: اختيار الباقة من GET /api/Subscription/GetMyPlan فقط */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-emerald-400" />
+                  <label className="text-xs sm:text-sm font-bold text-black flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4 text-black" />
                     <span>
                       {locale === 'ar'
                         ? 'الباقات المتاحة لنوع حسابك (GetMyPlan):'
@@ -1273,8 +1273,8 @@ function PendingApprovalInner() {
                 </div>
 
                 {plans.length === 0 ? (
-                  <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-center space-y-2">
-                    <p className="text-xs text-zinc-400">
+                  <div className="p-4 rounded-2xl bg-[#F4F8F5] border border-[#D3E2D8] text-center space-y-2">
+                    <p className="text-xs text-black">
                       {locale === 'ar'
                         ? 'جاري جلب الباقات المتاحة لنوع حسابك من الخادم...'
                         : 'Loading plans for your account role...'}
@@ -1282,7 +1282,7 @@ function PendingApprovalInner() {
                     <button
                       type="button"
                       onClick={evaluateFlowState}
-                      className="px-4 py-1.5 rounded-xl bg-white/10 text-xs font-bold text-white hover:bg-white/20 cursor-pointer"
+                      className="px-4 py-1.5 rounded-xl bg-[#E1EBE4] text-xs font-bold text-black hover:bg-[#C5D9CC] cursor-pointer"
                     >
                       {locale === 'ar' ? 'إعادة جلب الباقات' : 'Reload Plans'}
                     </button>
@@ -1298,35 +1298,35 @@ function PendingApprovalInner() {
                           onClick={() => setSelectedPlanId(plan.id)}
                           className={`relative p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                             isSelected
-                              ? 'border-white bg-white/[0.08] shadow-[0_0_20px_rgba(255,255,255,0.12)]'
-                              : 'border-zinc-800 bg-[#142219]/70 hover:border-zinc-700'
+                              ? 'border-[#496050] bg-[#E1EBE4] shadow-[0_0_20px_rgba(30,44,34,0.08)]'
+                              : 'border-[#D3E2D8] bg-[#EAF2EC] hover:border-[#B8CEC0]'
                           }`}
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="flex-1 min-w-0">
-                              <h3 className="text-sm font-bold text-white truncate">{plan.title || plan.name}</h3>
+                              <h3 className="text-sm font-bold text-black truncate">{plan.title || plan.name}</h3>
                               {plan.description && (
-                                <p className="text-[11px] text-zinc-400 mt-1 line-clamp-2">{plan.description}</p>
+                                <p className="text-[11px] text-black mt-1 line-clamp-2">{plan.description}</p>
                               )}
-                              <span className="inline-block mt-2 text-[10px] text-zinc-300 bg-white/5 px-2 py-0.5 rounded-md border border-white/5">
+                              <span className="inline-block mt-2 text-[10px] text-black bg-[#EAF2EC] px-2 py-0.5 rounded-md border border-[#E1EBE4]">
                                 {durationText}
                               </span>
                             </div>
                             <div
                               className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                                isSelected ? 'border-white bg-white text-black' : 'border-zinc-600'
+                                isSelected ? 'border-[#496050] bg-white text-black' : 'border-[#A7C4B0]'
                               }`}
                             >
                               {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                             </div>
                           </div>
 
-                          <div className="mt-3 pt-2 border-t border-zinc-800 flex items-baseline justify-between">
+                          <div className="mt-3 pt-2 border-t border-[#D3E2D8] flex items-baseline justify-between">
                             <div className="flex items-baseline gap-1">
-                              <span className="text-xl font-black text-white font-mono">{plan.price}</span>
-                              <span className="text-xs text-zinc-400">{plan.currency || 'د.ك'}</span>
+                              <span className="text-xl font-black text-black font-mono">{plan.price}</span>
+                              <span className="text-xs text-black">{plan.currency || 'د.ك'}</span>
                             </div>
-                            <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20 font-semibold">
+                            <span className="text-[10px] text-black bg-[#FACC15]/10 px-2 py-0.5 rounded-md border border-emerald-500/20 font-semibold">
                               {locale === 'ar' ? 'باقة معتمدة' : 'Official Plan'}
                             </span>
                           </div>
@@ -1338,11 +1338,11 @@ function PendingApprovalInner() {
               </div>
 
               {/* الخطوة 3: رفع المستندات حسب نوع الحساب */}
-              <div className="pt-2 border-t border-zinc-800">{renderRoleFileInputs()}</div>
+              <div className="pt-2 border-t border-[#D3E2D8]">{renderRoleFileInputs()}</div>
 
               {/* كوبون الخصم الاختياري للخطوة 4 */}
-              <div className="pt-2 border-t border-zinc-800">
-                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+              <div className="pt-2 border-t border-[#D3E2D8]">
+                <label className="block text-xs font-semibold text-black mb-1.5">
                   {locale === 'ar' ? 'كوبون الخصم (اختياري):' : 'Discount Coupon (Optional):'}
                 </label>
                 <div className="flex gap-2">
@@ -1352,21 +1352,21 @@ function PendingApprovalInner() {
                       value={couponCode}
                       onChange={(e) => setCouponCode(e.target.value)}
                       placeholder={locale === 'ar' ? 'أدخل كود الخصم إن وجد' : 'Enter coupon code'}
-                      className="w-full py-2.5 px-3.5 bg-[#142219] border border-zinc-700 rounded-xl text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-white"
+                      className="w-full py-2.5 px-3.5 bg-[#EAF2EC] border border-[#B8CEC0] rounded-xl text-xs text-black placeholder:text-black/55 focus:outline-none focus:border-[#496050]"
                     />
-                    <Tag className={`w-3.5 h-3.5 text-zinc-400 absolute top-1/2 -translate-y-1/2 ${isRtl ? 'left-3' : 'right-3'}`} />
+                    <Tag className={`w-3.5 h-3.5 text-black absolute top-1/2 -translate-y-1/2 ${isRtl ? 'left-3' : 'right-3'}`} />
                   </div>
                   <button
                     type="button"
                     onClick={handleApplyCoupon}
                     disabled={isValidatingCoupon || !couponCode.trim()}
-                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-zinc-700 text-xs font-bold text-white disabled:opacity-40 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-[#E1EBE4] hover:bg-[#C5D9CC] border border-[#B8CEC0] text-xs font-bold text-black disabled:opacity-40 cursor-pointer"
                   >
                     {isValidatingCoupon ? (locale === 'ar' ? 'جاري الفحص...' : 'Checking...') : (locale === 'ar' ? 'تطبيق' : 'Apply')}
                   </button>
                 </div>
                 {couponSuccess && (
-                  <p className="text-[11px] text-emerald-400 mt-1.5 flex items-center gap-1">
+                  <p className="text-[11px] text-black mt-1.5 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>{couponSuccess}</span>
                   </p>
@@ -1374,15 +1374,15 @@ function PendingApprovalInner() {
               </div>
 
               {isProcessing && uploadProgress > 0 && uploadProgress < 100 && (
-                <div className="w-full space-y-2.5 p-4 rounded-2xl bg-[#142219] border border-emerald-500/30 animate-fade-in shadow-xl">
-                  <div className="flex items-center justify-between text-xs font-bold text-white">
+                <div className="w-full space-y-2.5 p-4 rounded-2xl bg-[#EAF2EC] border border-emerald-500/30 animate-fade-in shadow-xl">
+                  <div className="flex items-center justify-between text-xs font-bold text-black">
                     <span className="flex items-center gap-2">
-                      <UploadCloud className="w-4 h-4 text-emerald-400 animate-bounce" />
+                      <UploadCloud className="w-4 h-4 text-black animate-bounce" />
                       <span>{locale === 'ar' ? 'جاري رفع المستندات إلى الخادم...' : 'Uploading documents to server...'}</span>
                     </span>
-                    <span className="font-mono text-emerald-400 font-extrabold text-sm">{uploadProgress}%</span>
+                    <span className="font-mono text-black font-extrabold text-sm">{uploadProgress}%</span>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-zinc-800 overflow-hidden relative border border-white/5">
+                  <div className="w-full h-2 rounded-full bg-[#EAF2EC] overflow-hidden relative border border-[#E1EBE4]">
                     <div
                       className="h-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-400 transition-all duration-200 ease-out"
                       style={{ width: `${uploadProgress}%` }}
@@ -1396,7 +1396,7 @@ function PendingApprovalInner() {
                   href={paymentRedirectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-4 rounded-2xl text-center text-sm font-black text-black bg-emerald-400 hover:bg-emerald-300 flex items-center justify-center gap-2 shadow-xl"
+                  className="w-full py-3.5 px-4 rounded-2xl text-center text-sm font-black text-black bg-[#FACC15] hover:bg-[#FDE047] flex items-center justify-center gap-2 shadow-xl"
                 >
                   <span>{locale === 'ar' ? 'اضغط هنا لفتح بوابة الدفع في نافذة جديدة' : 'Click here to open payment gateway in new window'}</span>
                   <ArrowIcon className="w-4 h-4" />
@@ -1434,45 +1434,45 @@ function PendingApprovalInner() {
           {screen === 'pending_unpaid' && currentSub && (
             <div className="space-y-6 animate-fade-in">
               <div className="text-center space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 border border-emerald-500/40 text-black">
                   <CreditCard className="w-4 h-4" />
                   <span>{locale === 'ar' ? 'اشتراك Pending — بانتظار إكمال الدفع (الخطوة 4)' : 'Subscription Pending — Awaiting Payment'}</span>
                 </div>
-                <h1 className="text-2xl font-black text-white">
+                <h1 className="text-2xl font-black text-black">
                   {locale === 'ar' ? 'تم استلام وثائقك! يرجى إكمال عملية الدفع' : 'Documents Received! Complete Your Payment'}
                 </h1>
-                <p className="text-xs sm:text-sm text-zinc-400 max-w-lg mx-auto">
+                <p className="text-xs sm:text-sm text-black max-w-lg mx-auto">
                   {locale === 'ar'
                     ? 'تم حفظ مستنداتك وإنشاء رقم اشتراكك بنجاح. اضغط على زر "إكمال الدفع" بالأسفل لإتمام السداد بنفس رقم الاشتراك.'
                     : 'Your documents and subscription record are saved. Click Complete Payment below.'}
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-gradient-to-br from-[#19291E] to-[#111C15] border border-emerald-500/30 space-y-4">
-                <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-                  <span className="text-xs text-zinc-400 font-bold">
+              <div className="p-5 rounded-2xl bg-gradient-to-br from-[#E1EBE4] to-[#F4F8F5] border border-emerald-500/30 space-y-4">
+                <div className="flex items-center justify-between border-b border-[#D3E2D8] pb-3">
+                  <span className="text-xs text-black font-bold">
                     {locale === 'ar' ? 'رقم الاشتراك (SubscriptionId):' : 'Subscription ID:'}
                   </span>
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-mono text-sm font-black border border-emerald-500/30">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-500/15 text-black font-mono text-sm font-black border border-emerald-500/30">
                     <Hash className="w-3.5 h-3.5" />
                     {currentSub.subscriptionId}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center sm:text-start">
-                  <div className="p-3 rounded-xl bg-black/40 border border-zinc-800">
-                    <div className="text-[11px] text-zinc-400">{locale === 'ar' ? 'الباقة' : 'Plan'}</div>
-                    <div className="text-sm font-black text-white mt-0.5">{currentSub.planName || 'باقة الاشتراك'}</div>
+                  <div className="p-3 rounded-xl bg-white/90 border border-[#D3E2D8]">
+                    <div className="text-[11px] text-black">{locale === 'ar' ? 'الباقة' : 'Plan'}</div>
+                    <div className="text-sm font-black text-black mt-0.5">{currentSub.planName || 'باقة الاشتراك'}</div>
                   </div>
-                  <div className="p-3 rounded-xl bg-black/40 border border-zinc-800">
-                    <div className="text-[11px] text-zinc-400">{locale === 'ar' ? 'المبلغ المطلوب' : 'Amount'}</div>
-                    <div className="text-lg font-black text-emerald-300 font-mono mt-0.5">
+                  <div className="p-3 rounded-xl bg-white/90 border border-[#D3E2D8]">
+                    <div className="text-[11px] text-black">{locale === 'ar' ? 'المبلغ المطلوب' : 'Amount'}</div>
+                    <div className="text-lg font-black text-black font-mono mt-0.5">
                       {Number(currentSub.amount ?? 0).toFixed(2)} {locale === 'ar' ? 'د.ك' : 'KWD'}
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-black/40 border border-zinc-800">
-                    <div className="text-[11px] text-zinc-400">{locale === 'ar' ? 'الصلاحية' : 'Validity'}</div>
-                    <div className="text-xs font-bold text-emerald-300 mt-1 flex items-center justify-center sm:justify-start gap-1">
+                  <div className="p-3 rounded-xl bg-white/90 border border-[#D3E2D8]">
+                    <div className="text-[11px] text-black">{locale === 'ar' ? 'الصلاحية' : 'Validity'}</div>
+                    <div className="text-xs font-bold text-black mt-1 flex items-center justify-center sm:justify-start gap-1">
                       {currentSub.isLifetime ? (
                         <>
                           <InfinityIcon className="w-4 h-4" />
@@ -1489,8 +1489,8 @@ function PendingApprovalInner() {
               {renderUploadedBlobsPreview()}
 
               {/* كوبون الخصم */}
-              <div className="p-4 rounded-2xl bg-[#142219] border border-zinc-800 space-y-2">
-                <label className="block text-xs font-bold text-zinc-300">
+              <div className="p-4 rounded-2xl bg-[#EAF2EC] border border-[#D3E2D8] space-y-2">
+                <label className="block text-xs font-bold text-black">
                   {locale === 'ar' ? 'كوبون الخصم (اختياري):' : 'Discount Coupon (Optional):'}
                 </label>
                 <div className="flex gap-2">
@@ -1499,18 +1499,18 @@ function PendingApprovalInner() {
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value)}
                     placeholder={locale === 'ar' ? 'أدخل كود الخصم إن وجد' : 'Enter coupon code'}
-                    className="flex-1 py-2.5 px-3.5 bg-[#0D1610] border border-zinc-700 rounded-xl text-xs text-white"
+                    className="flex-1 py-2.5 px-3.5 bg-white border border-[#B8CEC0] rounded-xl text-xs text-black"
                   />
                   <button
                     type="button"
                     onClick={handleApplyCoupon}
                     disabled={isValidatingCoupon || !couponCode.trim()}
-                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-zinc-700 text-xs font-bold text-white cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-[#E1EBE4] hover:bg-[#C5D9CC] border border-[#B8CEC0] text-xs font-bold text-black cursor-pointer"
                   >
                     {locale === 'ar' ? 'تطبيق' : 'Apply'}
                   </button>
                 </div>
-                {couponSuccess && <p className="text-xs text-emerald-400">{couponSuccess}</p>}
+                {couponSuccess && <p className="text-xs text-black">{couponSuccess}</p>}
               </div>
 
               {paymentRedirectUrl && (
@@ -1518,7 +1518,7 @@ function PendingApprovalInner() {
                   href={paymentRedirectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-4 rounded-2xl text-center text-sm font-black text-black bg-emerald-400 hover:bg-emerald-300 flex items-center justify-center gap-2 shadow-xl"
+                  className="w-full py-3.5 px-4 rounded-2xl text-center text-sm font-black text-black bg-[#FACC15] hover:bg-[#FDE047] flex items-center justify-center gap-2 shadow-xl"
                 >
                   <span>{locale === 'ar' ? 'اضغط هنا لفتح بوابة الدفع في نافذة جديدة' : 'Click here to open payment gateway in new window'}</span>
                   <ArrowIcon className="w-4 h-4" />
@@ -1557,23 +1557,23 @@ function PendingApprovalInner() {
           {screen === 'paid_under_review' && (
             <div className="space-y-6 animate-fade-in text-center py-4">
               <div className="relative w-20 h-20 mx-auto">
-                <div className="w-20 h-20 rounded-3xl bg-gradient-to-b from-white/10 to-transparent border border-zinc-700 flex items-center justify-center text-white shadow-2xl">
-                  <Clock className="w-10 h-10 text-emerald-300 animate-pulse" />
-                  <div className="absolute -bottom-1.5 -end-1.5 w-7 h-7 rounded-full bg-emerald-500 text-black flex items-center justify-center border-2 border-[#111C15]">
+                <div className="w-20 h-20 rounded-3xl bg-gradient-to-b from-white/10 to-transparent border border-[#B8CEC0] flex items-center justify-center text-black shadow-2xl">
+                  <Clock className="w-10 h-10 text-black animate-pulse" />
+                  <div className="absolute -bottom-1.5 -end-1.5 w-7 h-7 rounded-full bg-[#FACC15] text-black flex items-center justify-center border-2 border-[#111C15]">
                     <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
                   </div>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 border border-emerald-500/30 text-black">
                   <ShieldCheck className="w-4 h-4" />
                   <span>{locale === 'ar' ? 'دُفع وقيد المراجعة (الخطوة 6)' : 'Paid & Under Review (Step 6)'}</span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-black text-white">
+                <h1 className="text-2xl sm:text-3xl font-black text-black">
                   {locale === 'ar' ? 'طلبك قيد المراجعة' : 'Your Request is Under Review'}
                 </h1>
-                <p className="text-xs sm:text-sm text-zinc-300 max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm text-black max-w-md mx-auto leading-relaxed">
                   {locale === 'ar'
                     ? 'تم استلام مستندات التوثيق وتأكيد عملية الدفع بنجاح. يقوم فريق الإدارة حالياً بمراجعة ملفاتك لاعتماد الحساب وتفعيله.'
                     : 'Your verification documents and payment have been received. Our administration team is currently reviewing your request.'}
@@ -1587,7 +1587,7 @@ function PendingApprovalInner() {
                   type="button"
                   onClick={evaluateFlowState}
                   disabled={isChecking}
-                  className="w-full py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold text-white bg-white/10 hover:bg-white/15 border border-zinc-700 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold text-black bg-[#E1EBE4] hover:bg-[#D3E2D8] border border-[#B8CEC0] transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <RotateCw className={`w-4 h-4 ${isChecking ? 'animate-spin' : ''}`} />
                   <span>{locale === 'ar' ? 'تحديث وفحص قرار الإدارة' : 'Check Admin Decision'}</span>
@@ -1602,22 +1602,22 @@ function PendingApprovalInner() {
           {screen === 'need_modification' && (
             <form onSubmit={handleUpdateFilesOnModification} className="space-y-6 animate-fade-in">
               <div className="text-center space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 border border-emerald-500/40 text-black">
                   <FileEdit className="w-4 h-4" />
                   <span>{locale === 'ar' ? 'يحتاج تعديل — إعادة رفع الملفات بدون دفع جديد' : 'Modification Needed — No New Payment'}</span>
                 </div>
-                <h1 className="text-xl sm:text-2xl font-black text-white">
+                <h1 className="text-xl sm:text-2xl font-black text-black">
                   {locale === 'ar' ? 'إعادة رفع المستندات المطلوبة للتعديل' : 'Re-upload Requested Documents'}
                 </h1>
               </div>
 
               {/* ملاحظة الإدارة */}
-              <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 space-y-1.5">
-                <div className="flex items-center gap-2 text-emerald-300 text-xs font-bold">
+              <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-500/40 space-y-1.5">
+                <div className="flex items-center gap-2 text-black text-xs font-bold">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
                   <span>{locale === 'ar' ? 'ملاحظة الإدارة المطلوبة للتعديل:' : 'Admin Modification Note:'}</span>
                 </div>
-                <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed pr-6">{adminNotes}</p>
+                <p className="text-xs sm:text-sm text-black leading-relaxed pr-6">{adminNotes}</p>
               </div>
 
               {renderUploadedBlobsPreview()}
@@ -1625,15 +1625,15 @@ function PendingApprovalInner() {
               {renderRoleFileInputs()}
 
               {isProcessing && uploadProgress > 0 && uploadProgress < 100 && (
-                <div className="w-full space-y-2.5 p-4 rounded-2xl bg-[#142219] border border-emerald-500/30 animate-fade-in shadow-xl">
-                  <div className="flex items-center justify-between text-xs font-bold text-white">
+                <div className="w-full space-y-2.5 p-4 rounded-2xl bg-[#EAF2EC] border border-emerald-500/30 animate-fade-in shadow-xl">
+                  <div className="flex items-center justify-between text-xs font-bold text-black">
                     <span className="flex items-center gap-2">
-                      <UploadCloud className="w-4 h-4 text-emerald-400 animate-bounce" />
+                      <UploadCloud className="w-4 h-4 text-black animate-bounce" />
                       <span>{locale === 'ar' ? 'جاري رفع المستندات إلى الخادم...' : 'Uploading documents to server...'}</span>
                     </span>
-                    <span className="font-mono text-emerald-400 font-extrabold text-sm">{uploadProgress}%</span>
+                    <span className="font-mono text-black font-extrabold text-sm">{uploadProgress}%</span>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-zinc-800 overflow-hidden relative border border-white/5">
+                  <div className="w-full h-2 rounded-full bg-[#EAF2EC] overflow-hidden relative border border-[#E1EBE4]">
                     <div
                       className="h-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-400 transition-all duration-200 ease-out"
                       style={{ width: `${uploadProgress}%` }}
@@ -1647,7 +1647,7 @@ function PendingApprovalInner() {
                   href={paymentRedirectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-4 rounded-2xl text-center text-sm font-black text-black bg-emerald-400 hover:bg-emerald-300 flex items-center justify-center gap-2 shadow-xl"
+                  className="w-full py-3.5 px-4 rounded-2xl text-center text-sm font-black text-black bg-[#FACC15] hover:bg-[#FDE047] flex items-center justify-center gap-2 shadow-xl"
                 >
                   <span>{locale === 'ar' ? 'اضغط هنا لفتح بوابة الدفع في نافذة جديدة' : 'Click here to open payment gateway in new window'}</span>
                   <ArrowIcon className="w-4 h-4" />
@@ -1679,19 +1679,19 @@ function PendingApprovalInner() {
              ============================================================== */}
           {screen === 'rejected' && (
             <div className="space-y-6 animate-fade-in text-center py-4">
-              <div className="w-20 h-20 rounded-3xl bg-red-500/10 border border-red-500/30 flex items-center justify-center mx-auto text-red-400">
+              <div className="w-20 h-20 rounded-3xl bg-red-500/10 border border-red-500/30 flex items-center justify-center mx-auto text-black">
                 <XCircle className="w-10 h-10" />
               </div>
 
               <div className="space-y-2">
-                <h1 className="text-2xl font-black text-white">
+                <h1 className="text-2xl font-black text-black">
                   {locale === 'ar' ? 'تم رفض طلب التوثيق' : 'Verification Request Rejected'}
                 </h1>
-                <div className="p-4 rounded-2xl bg-red-950/40 border border-red-500/40 max-w-lg mx-auto text-start space-y-1">
-                  <div className="text-xs font-bold text-red-300">
+                <div className="p-4 rounded-2xl bg-red-100 border border-red-500/40 max-w-lg mx-auto text-start space-y-1">
+                  <div className="text-xs font-bold text-black">
                     {locale === 'ar' ? 'سبب الرفض من الإدارة:' : 'Rejection Reason:'}
                   </div>
-                  <p className="text-xs sm:text-sm text-red-100 leading-relaxed">{adminNotes}</p>
+                  <p className="text-xs sm:text-sm text-black leading-relaxed">{adminNotes}</p>
                 </div>
               </div>
 
@@ -1700,7 +1700,7 @@ function PendingApprovalInner() {
                   href="https://wa.me/+96590000000"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-4 px-5 rounded-2xl text-sm font-black text-black bg-emerald-400 hover:bg-emerald-300 transition-all flex items-center justify-center gap-2 shadow-xl"
+                  className="w-full py-4 px-5 rounded-2xl text-sm font-black text-black bg-[#FACC15] hover:bg-[#FDE047] transition-all flex items-center justify-center gap-2 shadow-xl"
                 >
                   <MessageCircle className="w-5 h-5" />
                   <span>{locale === 'ar' ? 'تواصل مع الإدارة عبر واتساب' : 'Contact Administration'}</span>
@@ -1714,15 +1714,15 @@ function PendingApprovalInner() {
              ============================================================== */}
           {screen === 'approved_active' && (
             <div className="space-y-6 animate-fade-in text-center py-6">
-              <div className="w-20 h-20 rounded-3xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400 shadow-2xl">
+              <div className="w-20 h-20 rounded-3xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center mx-auto text-black shadow-2xl">
                 <ShieldCheck className="w-11 h-11" />
               </div>
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 border border-emerald-500/30 text-black">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>{locale === 'ar' ? 'حساب موثق واشتراك فعال' : 'Verified Account & Active Subscription'}</span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-black text-white">
+                <h1 className="text-2xl sm:text-3xl font-black text-black">
                   {locale === 'ar' ? 'تم اعتماد حسابك وتفعيل اشتراكك بنجاح!' : 'Account Approved & Subscription Active!'}
                 </h1>
               </div>
@@ -1741,14 +1741,14 @@ function PendingApprovalInner() {
              ============================================================== */}
           {screen === 'expired_or_grace' && (
             <div className="space-y-6 animate-fade-in text-center py-4">
-              <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400">
+              <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center mx-auto text-black">
                 <AlertTriangle className="w-8 h-8" />
               </div>
               <div className="space-y-2">
-                <h1 className="text-2xl font-black text-white">
+                <h1 className="text-2xl font-black text-black">
                   {locale === 'ar' ? 'انتهت صلاحية الاشتراك — يرجى التجديد' : 'Subscription Expired — Renewal Required'}
                 </h1>
-                <p className="text-xs sm:text-sm text-zinc-400 max-w-md mx-auto">
+                <p className="text-xs sm:text-sm text-black max-w-md mx-auto">
                   {locale === 'ar'
                     ? 'حسابك موثق، ولكن انتهت مدة اشتراكك الحالي. يمكنك تجديد الاشتراك فوراً للاستمرار في استخدام المنصة.'
                     : 'Your account is verified, but your subscription has expired. Renew now to continue.'}
@@ -1770,21 +1770,21 @@ function PendingApprovalInner() {
           )}
 
           {/* تذييل البطاقة: تواصل مع الدعم + حذف الحساب */}
-          <div className="pt-4 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-4 border-t border-[#D3E2D8] flex flex-wrap items-center justify-between gap-3">
             <a
               href="https://wa.me/+96590000000"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors"
+              className="text-xs font-bold text-black hover:text-black flex items-center gap-1.5 transition-colors"
             >
-              <MessageCircle className="w-4 h-4 text-emerald-400" />
+              <MessageCircle className="w-4 h-4 text-black" />
               <span>{t.auth.contactSupport}</span>
             </a>
 
             <button
               type="button"
               onClick={() => setIsDeleteModalOpen(true)}
-              className="text-xs font-semibold text-zinc-500 hover:text-red-400 flex items-center gap-1 transition-colors cursor-pointer"
+              className="text-xs font-semibold text-black hover:text-black flex items-center gap-1 transition-colors cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>{locale === 'ar' ? 'حذف الحساب نهائياً' : 'Delete Account'}</span>
@@ -1796,7 +1796,7 @@ function PendingApprovalInner() {
       </main>
 
       {/* الفوتر */}
-      <footer className="relative z-10 w-full py-4 text-center text-xs text-zinc-400 border-t border-zinc-900 bg-[#070D09]/80">
+      <footer className="relative z-10 w-full py-4 text-center text-xs text-black border-t border-[#D3E2D8] bg-white/90">
         {t.footer.rights}
       </footer>
     </div>
@@ -1807,8 +1807,8 @@ export default function PendingApprovalPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#070D09] flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full border-2 border-zinc-600 border-t-white animate-spin" />
+        <div className="min-h-screen bg-[#F4F8F5] flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full border-2 border-[#A7C4B0] border-t-white animate-spin" />
         </div>
       }
     >
