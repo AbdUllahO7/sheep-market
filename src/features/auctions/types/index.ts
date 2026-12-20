@@ -60,6 +60,7 @@ export interface AuctionItem {
   sellerId?: string;
   sellerName?: string;
   sellerPhoneNumber?: string;
+  countryId?: number;
   userId?: string;
   userName?: string;
   featurePlanId?: number;
@@ -91,6 +92,7 @@ export interface PlaceBidPayload {
 export type AuctionFeaturePlan = FeaturePlan;
 
 export interface AuctionFilterParams extends QueryParams {
+  countryId?: number;
   PageNumber?: number;
   PageSize?: number;
   Search?: string;
