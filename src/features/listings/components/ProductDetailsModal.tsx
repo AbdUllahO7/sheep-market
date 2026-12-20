@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import type { ProductItem } from '../types';
 import { formatProductImageUrl, listingsService } from '../services/listingsService';
+import { PriceDisplay } from '@/core/components/PriceDisplay';
+import Link from '@/compat/Link';
 import { useAuth } from '@/features/auth/context/AuthContext';
 import { useToast } from '@/core/context/ToastContext';
 import { useLanguage } from '@/i18n';
@@ -42,7 +44,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
 }) => {
   const { toast } = useToast();
   const { isRtl, locale } = useLanguage();
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
 
   const [product, setProduct] = useState<ProductItem | null>(initialProduct);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -125,6 +127,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
     (isRtl ? 'بائع معتمد' : 'Verified Seller');
 
   const sellerPhone = product.phone_Number || product.userPhone || '';
+  const sellerWhatsapp = product.business_Whatsapp || sellerPhone;
 
   // السلالة والتصنيف
   const categoryTitle =
@@ -301,9 +304,12 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
 
             <div className="p-3 sm:px-5 sm:py-2.5 rounded-2xl bg-[#34D399]/10 border border-[#34D399]/30 text-start sm:text-left shrink-0">
               <span className="text-xs text-black block">{isRtl ? 'السعر المطلوب' : 'Price'}</span>
-              <span className="text-xl sm:text-2xl font-black text-black">
-                {Number(product.fixed_Price || 0).toLocaleString()} <span className="text-xs font-normal text-black">{isRtl ? 'ر.س' : 'SAR'}</span>
-              </span>
+              <PriceDisplay
+                amount={Number(product.fixed_Price || 0)}
+                className="text-xl sm:text-2xl font-black text-black"
+                currencyClassName="text-xs font-normal text-black"
+                approxClassName="text-[11px] font-medium text-zinc-600 block mt-0.5"
+              />
             </div>
           </div>
 
@@ -376,9 +382,51 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
               </div>
             </div>
 
+            {sellerPhone || sellerWhatsapp ? (
+              <div className="flex flex-wrap items-center gap-2">
+                {sellerPhone && (
+                  <a
+                    href={`tel:${sellerPhone}`}
+                    className="px-3.5 py-2 rounded-xl bg-[#EAF2EC] hover:bg-[#D3E2D8] text-black text-xs font-bold flex items-center gap-1.5 transition-colors"
+                    dir="ltr"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>{sellerPhone}</span>
+                  </a>
+                )}
+                {sellerWhatsapp && (
+                  <a
+                    href={`https://wa.me/${sellerWhatsapp.replace(/[^0-9]/g, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/40 text-emerald-800 text-xs font-bold flex items-center gap-1.5 transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>{isRtl ? 'واتساب' : 'WhatsApp'}</span>
+                  </a>
+                )}
+              </div>
+            ) : !isAuthenticated ? (
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-zinc-600">
+                  {isRtl ? 'سجّل دخولك لعرض رقم التواصل' : 'Log in to view contact number'}
+                </span>
+                <Link
+                  href="/auth/login"
+                  className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shrink-0"
+                >
+                  {isRtl ? 'تسجيل الدخول' : 'Login'}
+                </Link>
+              </div>
+            ) : !isOwner ? (
+              <div className="text-xs text-amber-800 bg-amber-500/15 border border-amber-500/30 px-3 py-1.5 rounded-xl">
+                {isRtl ? 'التواصل بالرقم متاح لمستخدمي نفس الدولة' : 'Phone contact is only available for users in the same country'}
+              </div>
+            ) : (
               <div className="text-xs text-black">
                 {isRtl ? 'التواصل عبر منصة سوق الغنم' : 'Contact via Sheep Market'}
               </div>
+            )}
           </div>
 
           {/* تأكيد الحذف */}

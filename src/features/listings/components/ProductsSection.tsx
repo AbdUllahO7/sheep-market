@@ -13,6 +13,7 @@ import {
   ArrowUpDown,
   Lock,
   Package,
+  Globe,
 } from 'lucide-react';
 import { listingsService } from '../services/listingsService';
 import type { ProductItem, ProductCategory, ProductBreed } from '../types';
@@ -23,6 +24,7 @@ import { ProductDetailsModal } from './ProductDetailsModal';
 import { MyPackagesModal } from './MyPackagesModal';
 import { RandomAdBanner } from '@/features/ads';
 import { useAuth } from '@/features/auth/context/AuthContext';
+import { useCountry, getCountryFlagEmoji } from '@/core/context/CountryContext';
 import { useLanguage } from '@/i18n';
 import { useRouter, useSearchParams } from '@/compat/navigation';
 
@@ -37,6 +39,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
 }) => {
   const { isRtl, locale } = useLanguage();
   const { isAuthenticated, user, hasActiveSubscription, openSubscriptionModal } = useAuth();
+  const { countries, activeCountryId, browsingCountryId, setBrowsingCountryId, getCountryById } = useCountry();
   const searchParams = useSearchParams();
   const router = useRouter();
   const categoryIdParam = searchParams.get('categoryId');
@@ -118,6 +121,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
         Search: debouncedSearch || undefined,
         Category_Id: selectedCategoryId !== null ? selectedCategoryId : undefined,
         OwnerType: selectedOwnerType !== null ? selectedOwnerType : undefined,
+        countryId: showOnlyMine ? undefined : browsingCountryId,
       };
 
       let res;
@@ -137,7 +141,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
     } finally {
       setIsLoading(false);
     }
-  }, [debouncedSearch, selectedCategoryId, selectedOwnerType, showOnlyMine, isAuthenticated]);
+  }, [debouncedSearch, selectedCategoryId, selectedOwnerType, showOnlyMine, isAuthenticated, browsingCountryId]);
 
   useEffect(() => {
     loadProducts();
@@ -217,8 +221,49 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
       )}
 
       {/* 2. شريط البحث والفلترة */}
+      {!showOnlyMine && browsingCountryId !== activeCountryId && (
+        <div className="mb-4 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Globe className="w-4 h-4 text-amber-600 shrink-0" />
+            <span>
+              {isRtl
+                ? `أنت تتصفح إعلانات ${getCountryById(browsingCountryId)?.nameAr || ''}`
+                : `You are browsing listings in ${getCountryById(browsingCountryId)?.nameEn || ''}`}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setBrowsingCountryId(activeCountryId)}
+            className="text-xs font-bold text-amber-700 hover:underline cursor-pointer shrink-0"
+          >
+            {isRtl ? 'العودة لدولتي' : 'Back to my country'}
+          </button>
+        </div>
+      )}
+
       <div className="bg-white border border-[#D3E2D8] rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
+          {/* فلتر الدولة */}
+          {!showOnlyMine && (
+            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/95 border border-[#D3E2D8] shrink-0">
+              <span className="text-base leading-none">
+                {getCountryFlagEmoji(getCountryById(browsingCountryId)?.isoCode)}
+              </span>
+              <select
+                value={browsingCountryId}
+                onChange={(e) => setBrowsingCountryId(Number(e.target.value))}
+                className="bg-transparent text-xs sm:text-sm font-semibold text-black focus:outline-none cursor-pointer"
+                aria-label={isRtl ? 'اختر الدولة' : 'Select country'}
+              >
+                {countries.map((c) => (
+                  <option key={c.id} value={c.id} className="bg-white text-black">
+                    {isRtl ? c.nameAr : c.nameEn}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
           {/* حقل البحث */}
           <div className="relative flex-1">
             <Search className={`absolute top-1/2 -translate-y-1/2 ${isRtl ? 'right-3.5' : 'left-3.5'} w-4 h-4 text-black`} />
