@@ -37,6 +37,11 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
 }) => {
   const { isRtl, locale } = useLanguage();
   const { isAuthenticated, user, hasActiveSubscription, openSubscriptionModal } = useAuth();
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const categoryIdParam = searchParams.get('categoryId');
+  const parsedCategoryId =
+    categoryIdParam && !Number.isNaN(Number(categoryIdParam)) ? Number(categoryIdParam) : null;
   // المتجر والإسطبل فقط يملكون باقات الأقسام (باقاتي)
   const canUsePackages = Boolean(
     isAuthenticated && (user?.role === 'StoreOwner' || user?.role === 'StableOwner')
@@ -52,7 +57,23 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
 
   // Categories & Breeds
   const [categories, setCategories] = useState<ProductCategory[]>([]);
-  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(parsedCategoryId);
+
+  useEffect(() => {
+    setSelectedCategoryId(parsedCategoryId);
+  }, [parsedCategoryId]);
+
+  const handleCategorySelect = (categoryId: number | null) => {
+    setSelectedCategoryId(categoryId);
+    const nextParams = new URLSearchParams(searchParams.toString());
+    if (categoryId !== null) {
+      nextParams.set('categoryId', String(categoryId));
+    } else {
+      nextParams.delete('categoryId');
+    }
+    const query = nextParams.toString();
+    router.replace(query ? `/products?${query}` : '/products');
+  };
   const [selectedOwnerType, setSelectedOwnerType] = useState<number | null>(null); // null=الكل, 1=أفراد, 2=متاجر وإسطبلات
   const [showOnlyMine, setShowOnlyMine] = useState(false);
 
@@ -271,7 +292,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
           <div className="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar pt-1">
             <button
               type="button"
-              onClick={() => setSelectedCategoryId(null)}
+              onClick={() => handleCategorySelect(null)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
                 selectedCategoryId === null
                   ? 'bg-[#EAF2EC] text-black border border-[#34D399]/40'
@@ -284,7 +305,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               <button
                 key={c.id}
                 type="button"
-                onClick={() => setSelectedCategoryId(c.id)}
+                onClick={() => handleCategorySelect(c.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
                   selectedCategoryId === c.id
                     ? 'bg-[#EAF2EC] text-black border border-[#34D399]/40'
