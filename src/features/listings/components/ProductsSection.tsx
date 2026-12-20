@@ -24,6 +24,7 @@ import { MyPackagesModal } from './MyPackagesModal';
 import { RandomAdBanner } from '@/features/ads';
 import { useAuth } from '@/features/auth/context/AuthContext';
 import { useLanguage } from '@/i18n';
+import { useRouter, useSearchParams } from '@/compat/navigation';
 
 interface ProductsSectionProps {
   showTitle?: boolean;
