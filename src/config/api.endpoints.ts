@@ -8,6 +8,7 @@ export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: 'Auth/Login',
     REGISTER: 'Auth/Register',
+    GET_COUNTRIES: 'Auth/GetCountries',
     SEND_OTP: 'Auth/ResendOtp',
     VERIFY_OTP: 'Auth/VerifyOtp',
     RESEND_OTP: 'Auth/ResendOtp',
