@@ -7,6 +7,7 @@ import { TopBar } from '@/features/home/components/TopBar';
 import { Navbar } from '@/features/home/components/Navbar';
 import { HeroSection } from '@/features/home/components/HeroSection';
 import { AudienceBar } from '@/features/home/components/AudienceBar';
+import { HomeCategoriesSection } from '@/features/home/components/HomeCategoriesSection';
 import { AboutSection } from '@/features/home/components/AboutSection';
 import { ServicesSection } from '@/features/home/components/ServicesSection';
 import { WhyUsSection } from '@/features/home/components/WhyUsSection';
@@ -57,8 +58,13 @@ function HomeContent() {
         <HeroSection />
 
         {/* 3. شريط الفئات العائم (منصة مخصصة لكل الفئات) */}
-        <div className="pb-16 bg-[#F4F8F5]">
+        <div className="pb-10 bg-[#F4F8F5]">
           <AudienceBar />
+        </div>
+
+        {/* 3.5 قسم التصنيفات السريعة (المنتجات / المزادات) */}
+        <div className="bg-[#F4F8F5]">
+          <HomeCategoriesSection />
         </div>
       </div>
 
