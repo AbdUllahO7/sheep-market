@@ -175,6 +175,7 @@ function mapBackendAuction(item: any): AuctionItem {
     sellerId,
     sellerName,
     sellerPhoneNumber,
+    countryId: item.countryId !== undefined ? Number(item.countryId) : item.country_Id !== undefined ? Number(item.country_Id) : undefined,
     userId: item.userId || sellerId,
     userName: sellerName,
     featurePlanId: item.featurePlanId || item.feature_Plan_Id,
@@ -242,6 +243,10 @@ export const auctionsService = {
     const userVal = params?.UserId ?? p?.userId;
     if (userVal) {
       queryParams.UserId = userVal;
+    }
+
+    if (params?.countryId !== undefined && params?.countryId !== null) {
+      queryParams.countryId = params.countryId;
     }
 
     const response = await apiClient.get<any>(API_ENDPOINTS.AUCTIONS.BASE, {

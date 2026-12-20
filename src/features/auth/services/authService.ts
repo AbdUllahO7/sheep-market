@@ -135,19 +135,23 @@ export const authService = {
       if (token) {
         const vStatus = Number(res.data.verificationStatus ?? res.data.status ?? 2) as UserVerificationStatus;
         const role = (res.data.role as UserRole) || 'Customer';
-        const userData: User = res.data.user || {
-          id: res.data.userId,
-          fullName: res.data.fullName || 'مستخدم سوق الغنم',
-          phoneNumber: res.data.phone || payload.phone_Number,
-          role,
-          isVerified: vStatus === 2 || res.data.status === 2 || !!res.data.isVerified,
-          hasActiveSubscription: Boolean(res.data.hasActiveSubscription || (res.data as any).user?.hasActiveSubscription),
-          subscriptionExpired: Boolean(res.data.subscriptionExpired || (res.data as any).user?.subscriptionExpired),
-          verificationStatus: vStatus,
-          verificationState: vStatus,
-          rejectionReason: (res.data.rejectReason || res.data.rejectionReason) || undefined,
-          avatarUrl: res.data.profileImage || undefined,
-        };
+        const resolvedCountryId = res.data.countryId ?? res.data.user?.countryId;
+        const userData: User = res.data.user
+          ? { ...res.data.user, countryId: resolvedCountryId ?? res.data.user.countryId }
+          : {
+              id: res.data.userId,
+              fullName: res.data.fullName || 'مستخدم سوق الغنم',
+              phoneNumber: res.data.phone || payload.phone_Number,
+              countryId: resolvedCountryId ? Number(resolvedCountryId) : undefined,
+              role,
+              isVerified: vStatus === 2 || res.data.status === 2 || !!res.data.isVerified,
+              hasActiveSubscription: Boolean(res.data.hasActiveSubscription || (res.data as any).user?.hasActiveSubscription),
+              subscriptionExpired: Boolean(res.data.subscriptionExpired || (res.data as any).user?.subscriptionExpired),
+              verificationStatus: vStatus,
+              verificationState: vStatus,
+              rejectionReason: (res.data.rejectReason || res.data.rejectionReason) || undefined,
+              avatarUrl: res.data.profileImage || undefined,
+            };
 
         await this.syncSession(token, res.data.refreshToken, userData);
       }
@@ -162,6 +166,7 @@ export const authService = {
       phoneNumber: payload.phoneNumber,
       password: payload.password,
       roleName: payload.roleName,
+      countryId: payload.countryId,
     });
   },
 
@@ -175,7 +180,19 @@ export const authService = {
     if (res.success && res.data) {
       const token = res.data.token || res.data.accessToken;
       if (token) {
-        await this.syncSession(token, res.data.refreshToken, res.data.user);
+        const resolvedCountryId = res.data.countryId ?? res.data.user?.countryId;
+        const userObj: User | undefined = res.data.user
+          ? { ...res.data.user, countryId: resolvedCountryId ?? res.data.user.countryId }
+          : resolvedCountryId
+          ? {
+              id: res.data.userId,
+              fullName: res.data.fullName || 'مستخدم سوق الخيل',
+              phoneNumber: res.data.phone || payload.phone,
+              countryId: Number(resolvedCountryId),
+              role: (res.data.role as UserRole) || 'Customer',
+            }
+          : undefined;
+        await this.syncSession(token, res.data.refreshToken, userObj);
       }
     }
     return res;

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useRouter, useSearchParams } from "@/compat/navigation";
-import { Search, Plus, Gavel, RefreshCw, X, Sparkles } from "lucide-react";
+import { Search, Plus, Gavel, RefreshCw, X, Sparkles, Globe } from "lucide-react";
 import { TopBar } from "@/features/home/components/TopBar";
 import { Navbar } from "@/features/home/components/Navbar";
 import { Footer } from "@/features/home/components/Footer";
@@ -15,6 +15,7 @@ import { auctionsService } from "@/features/auctions/services/auctionsService";
 import { listingsService } from "@/features/listings/services/listingsService";
 import type { ProductCategory } from "@/features/listings/types";
 import { useAuth } from "@/features/auth/context/AuthContext";
+import { useCountry, getCountryFlagEmoji } from "@/core/context/CountryContext";
 import { useToast } from "@/core/context/ToastContext";
 import { useLanguage } from "@/i18n";
 import type { AuctionItem } from "@/features/auctions/types";
@@ -50,6 +51,7 @@ function matchesCategoryFrontend(auction: AuctionItem, categoryName: string): bo
  */
 export default function AuctionsPage() {
   const { user, isAuthenticated, hasActiveSubscription, openSubscriptionModal } = useAuth();
+  const { countries, activeCountryId, browsingCountryId, setBrowsingCountryId, getCountryById } = useCountry();
   const { t, isRtl, locale } = useLanguage();
   const { toast } = useToast();
   const router = useRouter();
@@ -156,6 +158,7 @@ export default function AuctionsPage() {
       PageSize: 40,
       Search: debouncedSearch.trim() || undefined,
       Status: statusFilter,
+      countryId: browsingCountryId,
     })
       .then((res) => {
         if (res.success && res.data) {
@@ -171,7 +174,7 @@ export default function AuctionsPage() {
 
   useEffect(() => {
     fetchAuctions();
-  }, [debouncedSearch, statusFilter]);
+  }, [debouncedSearch, statusFilter, browsingCountryId]);
 
   const handleBidSuccess = (newBid: number) => {
     if (!activeBidAuction) return;
@@ -294,8 +297,47 @@ export default function AuctionsPage() {
           <RandomAdBanner />
         </div>
 
+        {/* بانر تصفح دولة ثانية */}
+        {browsingCountryId !== activeCountryId && (
+          <div className="mb-6 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <Globe className="w-4 h-4 text-amber-600 shrink-0" />
+              <span>
+                {isRtl
+                  ? `أنت تتصفح مزادات ${getCountryById(browsingCountryId)?.nameAr || ""}`
+                  : `You are browsing auctions in ${getCountryById(browsingCountryId)?.nameEn || ""}`}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setBrowsingCountryId(activeCountryId)}
+              className="text-xs font-bold text-amber-700 hover:underline cursor-pointer shrink-0"
+            >
+              {isRtl ? "العودة لدولتي" : "Back to my country"}
+            </button>
+          </div>
+        )}
+
         {/* أزرار التصفية والتبويبات الأفقية القابلة للسحب */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8 border-b border-[#D3E2D8] pb-4">
+          <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-[#D3E2D8] shrink-0">
+            <span className="text-base leading-none">
+              {getCountryFlagEmoji(getCountryById(browsingCountryId)?.isoCode)}
+            </span>
+            <select
+              value={browsingCountryId}
+              onChange={(e) => setBrowsingCountryId(Number(e.target.value))}
+              className="bg-transparent text-xs sm:text-sm font-semibold text-black focus:outline-none cursor-pointer"
+              aria-label={isRtl ? "اختر الدولة" : "Select country"}
+            >
+              {countries.map((c) => (
+                <option key={c.id} value={c.id} className="bg-white text-black">
+                  {isRtl ? c.nameAr : c.nameEn}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <div className="w-full sm:w-auto overflow-x-auto no-scrollbar py-1">
             <div className="flex items-center gap-2 min-w-max">
               {/* تبويب: كافة المزادات مع عداد */}

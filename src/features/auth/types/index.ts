@@ -153,6 +153,7 @@ export interface User extends Partial<BaseEntity> {
   id?: string;
   fullName: string;
   phoneNumber: string;
+  countryId?: number;
   country?: string;
   city?: string;
   role: UserRole;
@@ -177,6 +178,7 @@ export interface AuthResponseData {
   fullName?: string;
   phone?: string;
   profileImage?: string | null;
+  countryId?: number;
   role?: string;
   status?: number | string;
   hasBusinessProfile?: boolean;
@@ -231,6 +233,7 @@ export interface RegisterPayload {
   phoneNumber: string;
   password: string;
   roleName: UserRole;
+  countryId: number;
   files?: RegisterFiles;
 }
 

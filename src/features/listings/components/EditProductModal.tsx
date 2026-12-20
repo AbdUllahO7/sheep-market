@@ -127,7 +127,7 @@ export const EditProductModal: React.FC<EditProductModalProps> = ({
           <div>
             <label className="block text-xs font-semibold text-black mb-1.5 flex items-center gap-1.5">
               <DollarSign className="w-3.5 h-3.5 text-black" />
-              <span>{isRtl ? 'السعر الجديد (ر.س) *' : 'New Price (SAR) *'}</span>
+              <span>{isRtl ? 'السعر الجديد (د.ك) *' : 'New Price (KWD) *'}</span>
             </label>
             <input
               type="number"

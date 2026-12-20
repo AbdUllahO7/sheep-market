@@ -165,6 +165,7 @@ export const listingsService = {
       if (params.IsActive !== undefined && params.IsActive !== null) queryParams.IsActive = params.IsActive;
       if (params.SortBy) queryParams.SortBy = params.SortBy;
       if (params.SortDirection) queryParams.SortDirection = params.SortDirection;
+      if (params.countryId !== undefined && params.countryId !== null) queryParams.countryId = params.countryId;
     }
 
     const res = await apiClient.get<any>(API_ENDPOINTS.PRODUCTS.GET_PRODUCTS, {
@@ -219,6 +220,7 @@ export const listingsService = {
       if (params.IsActive !== undefined && params.IsActive !== null) queryParams.IsActive = params.IsActive;
       if (params.SortBy) queryParams.SortBy = params.SortBy;
       if (params.SortDirection) queryParams.SortDirection = params.SortDirection;
+      if (params.countryId !== undefined && params.countryId !== null) queryParams.countryId = params.countryId;
     }
 
     const res = await apiClient.get<any>(API_ENDPOINTS.PRODUCTS.GET_MY_PRODUCTS, {

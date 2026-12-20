@@ -9,12 +9,14 @@ import { BidModal } from "./BidModal";
 import { CreateAuctionModal } from "./CreateAuctionModal";
 import { auctionsService } from "../services/auctionsService";
 import { useAuth } from "@/features/auth/context/AuthContext";
+import { useCountry } from "@/core/context/CountryContext";
 import { useToast } from "@/core/context/ToastContext";
 import { useLanguage } from "@/i18n";
 import type { AuctionItem } from "../types";
 
 export const AuctionsSection = () => {
   const { isAuthenticated, user, hasActiveSubscription, openSubscriptionModal } = useAuth();
+  const { browsingCountryId } = useCountry();
   const { t, isRtl, locale } = useLanguage();
   const { toast } = useToast();
   const router = useRouter();
@@ -47,10 +49,12 @@ export const AuctionsSection = () => {
 
   const fetchAuctions = () => {
     setIsLoading(true);
-    auctionsService.getAuctions({ pageNumber: 1, pageSize: 6, isActive: true })
+    auctionsService.getAuctions({ pageNumber: 1, pageSize: 6, isActive: true, countryId: browsingCountryId })
       .then((res) => {
         if (res.success && res.data && res.data.length > 0) {
           setAuctions(res.data);
+        } else {
+          setAuctions([]);
         }
       })
       .catch((err) => {
@@ -63,7 +67,7 @@ export const AuctionsSection = () => {
 
   useEffect(() => {
     fetchAuctions();
-  }, []);
+  }, [browsingCountryId]);
 
   const handleBidSuccess = (newBid: number) => {
     if (!activeBidAuction) return;

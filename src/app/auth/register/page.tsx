@@ -17,18 +17,19 @@ import {
   EyeOff,
 } from 'lucide-react';
 import { useAuth } from '@/features/auth/context/AuthContext';
+import { useCountry, getCountryFlagEmoji, type CountryData } from '@/core/context/CountryContext';
 import { useLanguage } from '@/i18n';
 import { AuthLanguageSwitch } from '@/features/auth/components/AuthLanguageSwitch';
 import {
   USER_ROLES_CONFIG,
   type UserRole,
 } from '@/features/auth/types';
-import { APP_CONFIG, type GccCountry } from '@/config/app.config';
 
 function RegisterContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { register, verifyOtp, resendOtp } = useAuth();
+  const { countries, guestCountryId } = useCountry();
   const { t, isRtl, locale } = useLanguage();
 
   const ArrowForward = isRtl ? ArrowLeft : ArrowRight;
@@ -40,7 +41,9 @@ function RegisterContent() {
   // حقول الخطوة 1
   const [role, setRole] = useState<UserRole>('Customer');
   const [fullName, setFullName] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState<GccCountry>(APP_CONFIG.supportedCountries[0]);
+  const [selectedCountryId, setSelectedCountryId] = useState<number>(guestCountryId || 1);
+  const selectedCountry: CountryData =
+    countries.find((c) => Number(c.id) === Number(selectedCountryId)) || countries[0];
   const [phoneNumberOnly, setPhoneNumberOnly] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -83,14 +86,40 @@ function RegisterContent() {
     return () => clearInterval(interval);
   }, [currentStep, timer]);
 
+  const normalizeDigits = (val: string) =>
+    val.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/\D/g, '');
+
+  const getCleanLocalPhone = () => {
+    let clean = normalizeDigits(phoneNumberOnly);
+    const dialDigits = selectedCountry.phoneCode.replace(/\D/g, '');
+    if (clean.startsWith('00' + dialDigits)) {
+      clean = clean.slice(2 + dialDigits.length);
+    } else if (clean.startsWith(dialDigits) && clean.length > selectedCountry.phoneLength) {
+      clean = clean.slice(dialDigits.length);
+    }
+    if (clean.startsWith('0') && clean.length === selectedCountry.phoneLength + 1) {
+      clean = clean.substring(1);
+    }
+    return clean;
+  };
+
   const validateStep1 = () => {
     setErrorMessage('');
     if (!fullName.trim() || fullName.trim().length < 3) {
       setErrorMessage(locale === 'ar' ? 'يرجى إدخال الاسم الكامل بشكل صحيح' : 'Please enter your full name');
       return false;
     }
-    if (!phoneNumberOnly.trim() || phoneNumberOnly.trim().length < 7) {
-      setErrorMessage(locale === 'ar' ? 'يرجى إدخال رقم هاتف صحيح' : 'Please enter a valid phone number');
+    if (!selectedCountry || !selectedCountry.id) {
+      setErrorMessage(locale === 'ar' ? 'يرجى اختيار الدولة' : 'Please select a country');
+      return false;
+    }
+    const cleanPhone = getCleanLocalPhone();
+    if (!cleanPhone || cleanPhone.length !== selectedCountry.phoneLength) {
+      setErrorMessage(
+        locale === 'ar'
+          ? `رقم الهاتف غير صالح لدولة ${selectedCountry.nameAr} (يجب أن يكون ${selectedCountry.phoneLength} أرقام)`
+          : `Invalid phone number for ${selectedCountry.nameEn} (must be ${selectedCountry.phoneLength} digits)`
+      );
       return false;
     }
     if (!password || password.length < 6) {
@@ -107,9 +136,8 @@ function RegisterContent() {
   const handleRegisterSubmit = async () => {
     if (!validateStep1()) return;
 
-    let cleanPhone = phoneNumberOnly.trim();
-    if (cleanPhone.startsWith('0')) cleanPhone = cleanPhone.substring(1);
-    const fullPhone = `${selectedCountry.dialCode}${cleanPhone}`;
+    const cleanPhone = getCleanLocalPhone();
+    const fullPhone = `${selectedCountry.phoneCode}${cleanPhone}`;
     setVerifiedPhone(fullPhone);
 
     setIsSubmitting(true);
@@ -118,6 +146,7 @@ function RegisterContent() {
       phoneNumber: fullPhone,
       password,
       roleName: role,
+      countryId: selectedCountry.id,
     });
     setIsSubmitting(false);
 
@@ -331,29 +360,31 @@ function RegisterContent() {
                 </div>
               </div>
 
-              {/* الهاتف */}
+              {/* الدولة ورقم الهاتف */}
               <div>
-                <label className="block text-xs sm:text-sm font-bold text-black mb-1.5">
-                  {t.auth.phoneNumber}
-                </label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-xs sm:text-sm font-bold text-black">
+                    {locale === 'ar' ? 'الدولة ورقم الهاتف' : 'Country & Phone Number'}
+                  </label>
+                  <span className="text-[11px] text-amber-700 font-semibold">
+                    {locale === 'ar' ? 'لا يمكن تغيير الدولة بعد التسجيل' : 'Country cannot be changed after registration'}
+                  </span>
+                </div>
                 <div className="relative flex items-center rounded-2xl bg-[#EAF2EC] border border-[#B8CEC0] focus-within:border-[#496050] focus-within:ring-2 focus-within:ring-white/20 transition-all overflow-hidden shadow-inner">
                   <div
                     className={`flex items-center gap-1.5 px-3.5 py-3.5 ${
                       isRtl ? 'border-l' : 'border-r'
                     } border-[#B8CEC0] bg-[#D3E2D8] shrink-0`}
                   >
-                    <span className="text-base">{selectedCountry.flag}</span>
+                    <span className="text-base">{getCountryFlagEmoji(selectedCountry.isoCode)}</span>
                     <select
-                      value={selectedCountry.code}
-                      onChange={(e) => {
-                        const c = APP_CONFIG.supportedCountries.find((i) => i.code === e.target.value);
-                        if (c) setSelectedCountry(c);
-                      }}
+                      value={selectedCountry.id}
+                      onChange={(e) => setSelectedCountryId(Number(e.target.value))}
                       className="bg-transparent text-xs font-bold text-black focus:outline-none cursor-pointer pr-1"
                     >
-                      {APP_CONFIG.supportedCountries.map((c) => (
-                        <option key={c.code} value={c.code} className="bg-[#E1EBE4] text-black py-1">
-                          {c.dialCode} ({locale === 'ar' ? c.nameAr : c.nameEn})
+                      {countries.map((c) => (
+                        <option key={c.id} value={c.id} className="bg-[#E1EBE4] text-black py-1">
+                          {c.phoneCode} ({locale === 'ar' ? c.nameAr : c.nameEn})
                         </option>
                       ))}
                     </select>
@@ -362,8 +393,8 @@ function RegisterContent() {
                     type="tel"
                     dir="ltr"
                     value={phoneNumberOnly}
-                    onChange={(e) => setPhoneNumberOnly(e.target.value.replace(/\D/g, ''))}
-                    placeholder="50000000"
+                    onChange={(e) => setPhoneNumberOnly(normalizeDigits(e.target.value))}
+                    placeholder={'5'.padEnd(selectedCountry.phoneLength || 8, '0')}
                     className="w-full bg-transparent px-4 py-3.5 text-sm font-semibold text-black placeholder:text-black/55 focus:outline-none text-left"
                   />
                   <Phone className={`w-4 h-4 text-black ${isRtl ? 'ml-3.5' : 'mr-3.5'} shrink-0`} />

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Image from "@/compat/Image";
+import Link from "@/compat/Link";
 import {
   X,
   Gavel,
@@ -24,6 +25,7 @@ import { auctionsService } from "../services/auctionsService";
 import { useAuctionRealtime, parseAuctionEndDate } from "../hooks/useAuctionRealtime";
 import { SellerAuctionDecisionBox } from "./SellerAuctionDecisionBox";
 import { useAuth } from "@/features/auth/context/AuthContext";
+import { useCountry } from "@/core/context/CountryContext";
 import { useToast } from "@/core/context/ToastContext";
 import { useLanguage } from "@/i18n";
 import { useModalAccessibility } from "@/core/hooks";
@@ -45,8 +47,9 @@ export const BidModal: React.FC<BidModalProps> = ({
   onAuctionAccepted,
 }) => {
   const { toast } = useToast();
-  const { t, isRtl } = useLanguage();
+  const { t, isRtl, locale } = useLanguage();
   const { isAuthenticated, user } = useAuth();
+  const { getCountryById } = useCountry();
   const [auction, setAuction] = useState<AuctionItem | null>(initialAuction);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [amount, setAmount] = useState<number>(0);
@@ -169,7 +172,7 @@ export const BidModal: React.FC<BidModalProps> = ({
           } else if (res.code === 'SUBSCRIPTION_EXPIRED') {
             errorText = t.bidModal.subscriptionExpired;
           } else {
-            errorText = t.bidModal.unauthorizedBid;
+            errorText = res.message || t.bidModal.unauthorizedBid;
           }
         } else if (res.statusCode === 407) {
           errorText = t.bidModal.insufficientWallet;
@@ -431,6 +434,29 @@ export const BidModal: React.FC<BidModalProps> = ({
                     </div>
                     <ArrowUpRight className={`w-3.5 h-3.5 text-black group-hover:text-black ${isRtl ? "" : "rotate-90"}`} />
                   </a>
+                ) : !isAuthenticated ? (
+                  <Link
+                    href="/auth/login"
+                    className="bg-white hover:bg-[#F4F8F5] border border-[#D3E2D8] hover:border-amber-500/40 rounded-xl p-3 flex items-center gap-3 transition-colors"
+                  >
+                    <div className="w-9 h-9 rounded-lg bg-[#EAF2EC] flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4 text-amber-600" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-[11px] text-amber-700 font-bold">
+                        {isRtl ? 'سجّل دخولك لعرض رقم التواصل' : 'Log in to view phone'}
+                      </span>
+                    </div>
+                  </Link>
+                ) : !isOwner ? (
+                  <div className="bg-white border border-[#D3E2D8] rounded-xl p-3 flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-[#EAF2EC] flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4 text-zinc-500" />
+                    </div>
+                    <span className="text-[11px] text-zinc-700">
+                      {isRtl ? 'التواصل بالرقم متاح لمستخدمي نفس الدولة' : 'Phone contact is only for same-country users'}
+                    </span>
+                  </div>
                 ) : (
                   <div className="bg-white border border-[#D3E2D8] rounded-xl p-3 flex items-center gap-3">
                     <div className="w-9 h-9 rounded-lg bg-[#EAF2EC] flex items-center justify-center shrink-0">
@@ -509,6 +535,15 @@ export const BidModal: React.FC<BidModalProps> = ({
                     </p>
                   </div>
                 )
+              ) : isAuthenticated && auction.countryId && user?.countryId && Number(auction.countryId) !== Number(user.countryId) ? (
+                <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 text-center text-xs sm:text-sm text-amber-800 space-y-2">
+                  <AlertCircle className="w-7 h-7 text-amber-600 mx-auto" />
+                  <p className="font-bold">
+                    {isRtl
+                      ? `هذا المزاد متاح لمستخدمي ${getCountryById(auction.countryId)?.nameAr || 'نفس الدولة'} فقط`
+                      : `This auction is available for ${getCountryById(auction.countryId)?.nameEn || 'same-country'} users only`}
+                  </p>
+                </div>
               ) : (
                 /* نموذج تقديم السومة للمشتري */
                 <form onSubmit={handleSubmit} className="bg-white border border-[#D3E2D8] rounded-2xl p-5 flex flex-col gap-4">

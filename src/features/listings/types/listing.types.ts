@@ -43,6 +43,9 @@ export interface ProductItem {
   user_Name?: string;
   userPhone?: string;
   phone_Number?: string;
+  business_Whatsapp?: string;
+  countryId?: number;
+  country_Id?: number;
   owner_Id?: string;
   owner_Name?: string;
   business_Name?: string;
@@ -56,6 +59,7 @@ export interface ProductItem {
 }
 
 export interface ProductFilterParams extends QueryParams {
+  countryId?: number;
   Category_Id?: number;
   Breed_Id?: number;
   MinWight?: number;

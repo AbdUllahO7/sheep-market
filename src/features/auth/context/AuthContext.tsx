@@ -237,10 +237,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 const decoded = JSON.parse(payloadStr);
                 const role = (decoded['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] || decoded.role || 'StoreOwner') as UserRole;
                 const phone = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'] || decoded.name || '';
+                const jwtCountryId = decoded.countryId ?? decoded.country_id ?? decoded.CountryId;
                 activeUser = {
                   id: decoded.sub || decoded.userId,
                   fullName: 'مستخدم سوق الغنم',
                   phoneNumber: phone,
+                  countryId: jwtCountryId ? Number(jwtCountryId) : undefined,
                   role,
                   isVerified: true,
                   verificationStatus: UserVerificationStatus.Active,
@@ -388,19 +390,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           ? Boolean(res.data.isVerified)
           : vState === UserVerificationStatus.Active || res.data?.status === 2;
 
-      const responseUser: User = res.data?.user || {
-        id: res.data?.userId,
-        fullName: res.data?.fullName || 'مستخدم سوق الغنم',
-        phoneNumber: res.data?.phone || phone_Number,
-        role,
-        isVerified: isAccountVerified,
-        hasActiveSubscription: Boolean(res.data?.hasActiveSubscription),
-        subscriptionExpired: Boolean(res.data?.subscriptionExpired),
-        verificationStatus: vState,
-        verificationState: vState,
-        rejectionReason: reason || undefined,
-        avatarUrl: res.data?.profileImage || undefined,
-      };
+      const resolvedCountryId = res.data?.countryId ?? res.data?.user?.countryId;
+      const responseUser: User = res.data?.user
+        ? { ...res.data.user, countryId: resolvedCountryId ?? res.data.user.countryId }
+        : {
+            id: res.data?.userId,
+            fullName: res.data?.fullName || 'مستخدم سوق الغنم',
+            phoneNumber: res.data?.phone || phone_Number,
+            countryId: resolvedCountryId ? Number(resolvedCountryId) : undefined,
+            role,
+            isVerified: isAccountVerified,
+            hasActiveSubscription: Boolean(res.data?.hasActiveSubscription),
+            subscriptionExpired: Boolean(res.data?.subscriptionExpired),
+            verificationStatus: vState,
+            verificationState: vState,
+            rejectionReason: reason || undefined,
+            avatarUrl: res.data?.profileImage || undefined,
+          };
 
       setUser(responseUser);
       if (typeof window !== 'undefined') {
@@ -513,6 +519,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setVerificationStatus('pending_approval');
       if (res.data?.token || res.data?.accessToken) {
         setToken(res.data.token || res.data.accessToken || null);
+        const stored = authService.getStoredUser();
+        if (stored) setUser(stored);
       }
       return { success: true };
     } catch (e) {

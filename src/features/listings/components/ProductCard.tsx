@@ -3,6 +3,7 @@ import Image from "@/compat/Image";
 import { MapPin, Scale, Calendar, Eye, Edit3, Trash2, ShieldCheck, Store } from 'lucide-react';
 import type { ProductItem } from '../types';
 import { formatProductImageUrl } from '../services/listingsService';
+import { PriceDisplay } from '@/core/components/PriceDisplay';
 import { useLanguage } from '@/i18n';
 
 interface ProductCardProps {
@@ -154,9 +155,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div className="mt-auto pt-3 border-t border-[#D3E2D8] flex items-center justify-between">
           <div>
             <span className="text-[11px] text-black block">{isRtl ? 'السعر المطلوب' : 'Price'}</span>
-            <span className="text-base sm:text-lg font-bold text-black">
-              {Number(product.fixed_Price || 0).toLocaleString()} <span className="text-xs font-normal text-black">{isRtl ? 'ر.س' : 'SAR'}</span>
-            </span>
+            <PriceDisplay
+              amount={Number(product.fixed_Price || 0)}
+              className="text-base sm:text-lg font-bold text-black"
+              currencyClassName="text-xs font-normal text-black"
+              approxClassName="text-[11px] font-medium text-zinc-600 block mt-0.5"
+            />
           </div>
 
           <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>

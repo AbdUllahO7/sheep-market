@@ -100,6 +100,26 @@ class ApiClient {
             localStorage.setItem('refresh_token', newRefreshToken);
           }
 
+          // تحديث countryId للمستخدم من الاستجابة أو من التوكن المجدد
+          try {
+            let resolvedCountryId = data?.data?.countryId ?? data?.countryId;
+            if (!resolvedCountryId) {
+              const parts = newToken.split('.');
+              if (parts.length === 3) {
+                const decoded = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+                resolvedCountryId = decoded.countryId ?? decoded.country_id ?? decoded.CountryId;
+              }
+            }
+            if (resolvedCountryId) {
+              const rawUser = localStorage.getItem('auth_user');
+              if (rawUser) {
+                const parsedUser = JSON.parse(rawUser);
+                parsedUser.countryId = Number(resolvedCountryId);
+                localStorage.setItem('auth_user', JSON.stringify(parsedUser));
+              }
+            }
+          } catch {}
+
           return true;
         }
         return false;
@@ -170,12 +190,17 @@ class ApiClient {
     const { params, token, headers: customHeaders, ...fetchOptions } = options;
     const url = this.buildUrl(endpoint, params);
     const authToken = token || this.getAuthToken();
+    const guestCountryId =
+      typeof window !== 'undefined' && !authToken
+        ? localStorage.getItem('guest_country_id') || '1'
+        : null;
 
     const headers: Record<string, string> = {
       'Accept': 'application/json',
       ...(fetchOptions.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
       'Accept-Language': 'ar',
       'lang': 'ar',
+      ...(guestCountryId ? { 'X-Country-Id': guestCountryId } : {}),
       ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
       ...(customHeaders as Record<string, string>),
     };
@@ -324,12 +349,13 @@ class ApiClient {
   public async upload<T>(
     endpoint: string,
     formData: FormData,
-    options?: { params?: QueryParams; token?: string; onProgress?: (percent: number) => void } | string
+    options?: { params?: QueryParams; token?: string; onProgress?: (percent: number) => void; _retried?: boolean } | string
   ): Promise<ApiResponse<T>> {
     const opts = typeof options === 'string' ? { token: options } : options;
     const url = this.buildUrl(endpoint, opts?.params);
     const authToken = opts?.token || this.getAuthToken();
     const onProgress = opts?.onProgress;
+    const hasRetried = Boolean(opts?._retried);
 
     // في بيئة المتصفح: استخدام XMLHttpRequest للحصول على نسبة مئوية حقيقية ودقيقة لرفع الملفات (0% - 100%)
     if (typeof window !== 'undefined' && typeof XMLHttpRequest !== 'undefined') {
@@ -341,6 +367,8 @@ class ApiClient {
         xhr.setRequestHeader('lang', 'ar');
         if (authToken) {
           xhr.setRequestHeader('Authorization', `Bearer ${authToken}`);
+        } else if (typeof window !== 'undefined') {
+          xhr.setRequestHeader('X-Country-Id', localStorage.getItem('guest_country_id') || '1');
         }
 
         if (xhr.upload && onProgress) {
@@ -352,7 +380,7 @@ class ApiClient {
           };
         }
 
-        xhr.onload = () => {
+        xhr.onload = async () => {
           let data: any = null;
           try {
             data = JSON.parse(xhr.responseText);
@@ -364,6 +392,14 @@ class ApiClient {
           const is403 = xhr.status === 403 || data?.statusCode === 403;
 
           if (is401) {
+            if (!hasRetried) {
+              const refreshed = await this.tryRefreshToken();
+              if (refreshed) {
+                const retryRes = await this.upload<T>(endpoint, formData, { ...(opts || {}), token: undefined, _retried: true });
+                resolve(retryRes);
+                return;
+              }
+            }
             this.handleSessionExpiration(data?.message || 'انتهت الجلسة، يرجى تسجيل الدخول مجدداً');
           } else if (is403) {
             this.handle403Forbidden(data);
@@ -449,6 +485,9 @@ class ApiClient {
           'Accept': 'application/json',
           'Accept-Language': 'ar',
           'lang': 'ar',
+          ...(!authToken && typeof window !== 'undefined'
+            ? { 'X-Country-Id': localStorage.getItem('guest_country_id') || '1' }
+            : {}),
           ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
         },
         body: formData,
