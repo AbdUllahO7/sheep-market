@@ -19,6 +19,30 @@ import { useToast } from "@/core/context/ToastContext";
 import { useLanguage } from "@/i18n";
 import type { AuctionItem } from "@/features/auctions/types";
 
+function normalizeArabicText(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/[\u064B-\u065F]/g, "")
+    .trim();
+}
+
+function matchesCategoryFrontend(auction: AuctionItem, categoryName: string): boolean {
+  const haystack = normalizeArabicText(`${auction.title || ""} ${auction.description || ""}`);
+  const normalizedCat = normalizeArabicText(categoryName);
+  if (!normalizedCat) return true;
+  if (haystack.includes(normalizedCat)) return true;
+
+  const tokens = normalizedCat
+    .split(/\s+/)
+    .map((w) => (w.startsWith("ال") && w.length > 3 ? w.slice(2) : w))
+    .filter((w) => w.length >= 2);
+
+  return tokens.some((token) => haystack.includes(token));
+}
+
 /**
  * 3.4 تصفّح المزادات
  * - فلترة المشتري: Search مع تأخير 500ms, Status (null=الكل, 2=نشط, 3=منتهي)
