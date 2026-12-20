@@ -4,6 +4,7 @@ import { Gavel, MapPin, ArrowUpRight, ShieldCheck, Clock, Share2, Flame } from "
 import type { AuctionItem } from "../types";
 import { useAuctionCountdown } from "../hooks/useAuctionCountdown";
 import { HighlightText } from "@/core/components/HighlightText";
+import { useCountry } from "@/core/context/CountryContext";
 import { useToast } from "@/core/context/ToastContext";
 import { useLanguage } from "@/i18n";
 
@@ -21,7 +22,8 @@ export const AuctionCard: React.FC<AuctionCardProps> = ({
   onViewDetails,
 }) => {
   const { toast } = useToast();
-  const { t, isRtl } = useLanguage();
+  const { t, isRtl, locale } = useLanguage();
+  const { formatApproxCurrency } = useCountry();
   const [imgSrc, setImgSrc] = useState(auction.coverImage || "/Sheep/hero.png");
   const [isCopied, setIsCopied] = useState(false);
 
@@ -177,6 +179,11 @@ export const AuctionCard: React.FC<AuctionCardProps> = ({
               <span>{currentPrice.toLocaleString()}</span>
               <span className="text-xs font-normal text-black">{auction.currency}</span>
             </div>
+            {formatApproxCurrency(currentPrice, locale) && (
+              <span className="text-[11px] font-medium text-zinc-600 block mt-0.5">
+                {formatApproxCurrency(currentPrice, locale)}
+              </span>
+            )}
           </div>
 
           <div className="border-[#E1EBE4] rtl:border-r ltr:border-l rtl:pr-3 ltr:pl-3 rtl:text-left ltr:text-right">
