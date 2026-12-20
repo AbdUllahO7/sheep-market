@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useRouter } from "@/compat/navigation";
+import { useRouter, useSearchParams } from "@/compat/navigation";
 import { Search, Plus, Gavel, RefreshCw, X, Sparkles } from "lucide-react";
 import { TopBar } from "@/features/home/components/TopBar";
 import { Navbar } from "@/features/home/components/Navbar";
@@ -12,6 +12,8 @@ import { CreateAuctionModal } from "@/features/auctions/components/CreateAuction
 import { RandomAdBanner } from "@/features/ads";
 import { BackToTop } from "@/core/components/BackToTop";
 import { auctionsService } from "@/features/auctions/services/auctionsService";
+import { listingsService } from "@/features/listings/services/listingsService";
+import type { ProductCategory } from "@/features/listings/types";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { useToast } from "@/core/context/ToastContext";
 import { useLanguage } from "@/i18n";
