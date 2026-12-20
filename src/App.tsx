@@ -5,6 +5,7 @@ import { LanguageProvider } from "@/i18n";
 import { AuthProvider } from "@/features/auth/context/AuthContext";
 import { ToastProvider } from "@/core/context/ToastContext";
 import { BackToTop } from "@/core/components/BackToTop";
+import { ScrollToTop } from "@/core/components/ScrollToTop";
 
 import HomePage from "@/app/page";
 import ProductsPage from "@/app/products/page";
@@ -19,6 +20,7 @@ import UpdateDocumentsPage from "@/app/auth/update-documents/page";
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <ThemeProvider>
         <LanguageProvider>
           <AuthProvider>

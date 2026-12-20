@@ -2,6 +2,7 @@ export * from './TopBar';
 export * from './Navbar';
 export * from './HeroSection';
 export * from './AudienceBar';
+export * from './HomeCategoriesSection';
 export * from './AboutSection';
 export * from './ServicesSection';
 export * from './SectionDivider';

@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
-import { useRouter } from "@/compat/navigation";
+import React, { useState, useEffect, useRef, useMemo } from "react";
+import { useRouter, useSearchParams } from "@/compat/navigation";
 import { Search, Plus, Gavel, RefreshCw, X, Sparkles } from "lucide-react";
 import { TopBar } from "@/features/home/components/TopBar";
 import { Navbar } from "@/features/home/components/Navbar";
@@ -12,14 +12,40 @@ import { CreateAuctionModal } from "@/features/auctions/components/CreateAuction
 import { RandomAdBanner } from "@/features/ads";
 import { BackToTop } from "@/core/components/BackToTop";
 import { auctionsService } from "@/features/auctions/services/auctionsService";
+import { listingsService } from "@/features/listings/services/listingsService";
+import type { ProductCategory } from "@/features/listings/types";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { useToast } from "@/core/context/ToastContext";
 import { useLanguage } from "@/i18n";
 import type { AuctionItem } from "@/features/auctions/types";
 
+function normalizeArabicText(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/[\u064B-\u065F]/g, "")
+    .trim();
+}
+
+function matchesCategoryFrontend(auction: AuctionItem, categoryName: string): boolean {
+  const haystack = normalizeArabicText(`${auction.title || ""} ${auction.description || ""}`);
+  const normalizedCat = normalizeArabicText(categoryName);
+  if (!normalizedCat) return true;
+  if (haystack.includes(normalizedCat)) return true;
+
+  const tokens = normalizedCat
+    .split(/\s+/)
+    .map((w) => (w.startsWith("ال") && w.length > 3 ? w.slice(2) : w))
+    .filter((w) => w.length >= 2);
+
+  return tokens.some((token) => haystack.includes(token));
+}
+
 /**
  * 3.4 تصفّح المزادات
- * - فلترة المشتري: Search مع تأخير 500ms, Status (null=الكل, 2=نشط, 3=منتهي)
+ * - فلترة المشتري: Search مع تأخير 500ms, Status (null=الكل, 2=نشط, 3=منتهي) + فلترة التصنيف من الواجهة
  * - زر إنشاء مزاد يظهر لأصحاب المتاجر والإسطبلات فقط (StoreOwner / StableOwner)
  */
 export default function AuctionsPage() {
@@ -27,8 +53,15 @@ export default function AuctionsPage() {
   const { t, isRtl, locale } = useLanguage();
   const { toast } = useToast();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const categoryIdParam = searchParams.get("categoryId");
+  const parsedCategoryId =
+    categoryIdParam && !Number.isNaN(Number(categoryIdParam)) ? Number(categoryIdParam) : null;
+
   const [auctions, setAuctions] = useState<AuctionItem[]>([]);
   const [allAuctions, setAllAuctions] = useState<AuctionItem[]>([]);
+  const [categories, setCategories] = useState<ProductCategory[]>([]);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(parsedCategoryId);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -59,6 +92,33 @@ export default function AuctionsPage() {
       return;
     }
     setIsCreateModalOpen(true);
+  };
+
+  useEffect(() => {
+    setSelectedCategoryId(parsedCategoryId);
+  }, [parsedCategoryId]);
+
+  useEffect(() => {
+    listingsService
+      .getCategories()
+      .then((res) => {
+        if (res.success && Array.isArray(res.data)) {
+          setCategories(res.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleCategorySelect = (categoryId: number | null) => {
+    setSelectedCategoryId(categoryId);
+    const nextParams = new URLSearchParams(searchParams.toString());
+    if (categoryId !== null) {
+      nextParams.set("categoryId", String(categoryId));
+    } else {
+      nextParams.delete("categoryId");
+    }
+    const query = nextParams.toString();
+    router.replace(query ? `/auctions?${query}` : "/auctions");
   };
 
   // Debounce البحث لمدة 500ms حسب التوثيق
@@ -133,12 +193,24 @@ export default function AuctionsPage() {
     setSearchQuery("");
     setDebouncedSearch("");
     setStatusFilter(null);
+    handleCategorySelect(null);
     if (allAuctions.length > 0) {
       setAuctions(allAuctions);
     }
   };
 
-  const hasActiveFilters = debouncedSearch.trim().length > 0 || statusFilter !== null;
+  const selectedCategory = useMemo(
+    () => categories.find((c) => Number(c.id) === Number(selectedCategoryId)) || null,
+    [categories, selectedCategoryId]
+  );
+
+  const displayedAuctions = useMemo(() => {
+    if (selectedCategoryId === null || !selectedCategory) return auctions;
+    return auctions.filter((auc) => matchesCategoryFrontend(auc, selectedCategory.name));
+  }, [auctions, selectedCategoryId, selectedCategory]);
+
+  const hasActiveFilters =
+    debouncedSearch.trim().length > 0 || statusFilter !== null || selectedCategoryId !== null;
 
   // إحصائيات التبويبات الديناميكية
   const totalAllCount = allAuctions.length;
@@ -310,7 +382,7 @@ export default function AuctionsPage() {
           <div className="flex items-center gap-3 text-xs sm:text-sm text-black rtl:mr-auto ltr:ml-auto sm:mr-0 sm:ml-0">
             {!isLoading && (
               <span className="bg-white px-3 py-1.5 rounded-lg border border-[#D3E2D8] text-black font-mono">
-                {auctions.length > 0 ? `${t.auctionsPage.resultsPrefix} ${auctions.length} ${t.auctionsPage.auctionUnit}` : t.auctionsPage.noResults}
+                {displayedAuctions.length > 0 ? `${t.auctionsPage.resultsPrefix} ${displayedAuctions.length} ${t.auctionsPage.auctionUnit}` : t.auctionsPage.noResults}
               </span>
             )}
 
@@ -325,14 +397,45 @@ export default function AuctionsPage() {
           </div>
         </div>
 
+        {/* تصنيفات المزادات (فلترة في الواجهة) */}
+        {categories.length > 0 && (
+          <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-6 custom-scrollbar">
+            <button
+              type="button"
+              onClick={() => handleCategorySelect(null)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                selectedCategoryId === null
+                  ? "bg-[#EAF2EC] text-black border border-[#34D399]/60 font-bold"
+                  : "text-black hover:bg-white"
+              }`}
+            >
+              {isRtl ? "كل التصنيفات" : "All Categories"}
+            </button>
+            {categories.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => handleCategorySelect(c.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                  selectedCategoryId === c.id
+                    ? "bg-[#EAF2EC] text-black border border-[#34D399]/60 font-bold"
+                    : "text-black hover:bg-white"
+                }`}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* شبكة كروت المزادات أو الهيكل العظمي (Skeleton Loading) */}
-        {isLoading && auctions.length === 0 ? (
+        {isLoading && displayedAuctions.length === 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[1, 2, 3, 4, 5, 6].map((key) => (
               <AuctionCardSkeleton key={key} />
             ))}
           </div>
-        ) : auctions.length === 0 ? (
+        ) : displayedAuctions.length === 0 ? (
           <div className="py-24 flex flex-col items-center justify-center gap-4 text-center">
             <div className="w-16 h-16 rounded-full bg-[#EAF2EC] border border-[#C5D9CC] flex items-center justify-center shadow-lg">
               <Gavel className="w-8 h-8 text-black" />
@@ -355,7 +458,7 @@ export default function AuctionsPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {auctions.map((auction) => (
+            {displayedAuctions.map((auction) => (
               <AuctionCard
                 key={auction.id}
                 auction={auction}
