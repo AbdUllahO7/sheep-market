@@ -4,16 +4,19 @@ import Link from "@/compat/Link";
 import { useRouter } from "@/compat/navigation";
 import { Lock, Phone, Eye, EyeOff, ArrowLeft, ArrowRight, AlertCircle, ShieldCheck } from 'lucide-react';
 import { useAuth } from '@/features/auth/context/AuthContext';
+import { useCountry, getCountryFlagEmoji, type CountryData } from '@/core/context/CountryContext';
 import { useLanguage } from '@/i18n';
 import { AuthLanguageSwitch } from '@/features/auth/components/AuthLanguageSwitch';
-import { APP_CONFIG, type GccCountry } from '@/config/app.config';
 
 export default function LoginPage() {
   const router = useRouter();
   const { login, isLoading: authLoading } = useAuth();
+  const { countries, guestCountryId } = useCountry();
   const { t, isRtl, locale } = useLanguage();
 
-  const [selectedCountry, setSelectedCountry] = useState<GccCountry>(APP_CONFIG.supportedCountries[0]);
+  const [selectedCountryId, setSelectedCountryId] = useState<number>(guestCountryId || 1);
+  const selectedCountry: CountryData =
+    countries.find((c) => Number(c.id) === Number(selectedCountryId)) || countries[0];
   const [phoneNumberOnly, setPhoneNumberOnly] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -34,11 +37,11 @@ export default function LoginPage() {
       return;
     }
 
-    let cleanPhone = phoneNumberOnly.trim();
-    if (cleanPhone.startsWith('0')) {
+    let cleanPhone = phoneNumberOnly.trim().replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/\D/g, '');
+    if (cleanPhone.startsWith('0') && cleanPhone.length > selectedCountry.phoneLength) {
       cleanPhone = cleanPhone.substring(1);
     }
-    const fullPhoneNumber = `${selectedCountry.dialCode}${cleanPhone}`;
+    const fullPhoneNumber = `${selectedCountry.phoneCode}${cleanPhone}`;
 
     setIsSubmitting(true);
     const res = await login(fullPhoneNumber, password);
@@ -144,18 +147,15 @@ export default function LoginPage() {
                     isRtl ? 'border-l' : 'border-r'
                   } border-[#B8CEC0] bg-[#D3E2D8] shrink-0`}
                 >
-                  <span className="text-base">{selectedCountry.flag}</span>
+                  <span className="text-base">{getCountryFlagEmoji(selectedCountry.isoCode)}</span>
                   <select
-                    value={selectedCountry.code}
-                    onChange={(e) => {
-                      const c = APP_CONFIG.supportedCountries.find((item) => item.code === e.target.value);
-                      if (c) setSelectedCountry(c);
-                    }}
+                    value={selectedCountry.id}
+                    onChange={(e) => setSelectedCountryId(Number(e.target.value))}
                     className="bg-transparent text-xs font-bold text-black focus:outline-none cursor-pointer pr-1"
                   >
-                    {APP_CONFIG.supportedCountries.map((c) => (
-                      <option key={c.code} value={c.code} className="bg-[#E1EBE4] text-black py-1 font-sans">
-                        {c.dialCode} ({locale === 'ar' ? c.nameAr : c.nameEn})
+                    {countries.map((c) => (
+                      <option key={c.id} value={c.id} className="bg-[#E1EBE4] text-black py-1 font-sans">
+                        {c.phoneCode} ({locale === 'ar' ? c.nameAr : c.nameEn})
                       </option>
                     ))}
                   </select>
