@@ -2,10 +2,11 @@ import React, { useState, useEffect } from "react";
 import Image from "@/compat/Image";
 import Link from "@/compat/Link";
 import { usePathname } from "@/compat/navigation";
-import { Menu, X, User as UserIcon, LogOut, Sparkles, ShieldCheck, Gavel, Wallet, Trash2 } from "lucide-react";
+import { Menu, X, User as UserIcon, LogOut, Sparkles, ShieldCheck, Gavel, Wallet, Trash2, Globe } from "lucide-react";
 import { useLanguage } from "@/i18n";
 import { useTheme } from "@/core/hooks/useTheme";
 import { useAuth } from "@/features/auth/context/AuthContext";
+import { useCountry, getCountryFlagEmoji } from "@/core/context/CountryContext";
 import { WalletModal } from "@/features/wallet/components/WalletModal";
 import { DeleteAccountModal } from "@/features/auth/components/DeleteAccountModal";
 
@@ -28,6 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
   const { t, isRtl, locale } = useLanguage();
   const { isDark } = useTheme();
   const { user, isAuthenticated, hasActiveSubscription, logout } = useAuth();
+  const { activeCountry, openCountryModal } = useCountry();
 
   const navLinks = [
     { id: "home", label: t.navbar.home, href: "/#home" },
@@ -158,6 +160,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSubscription }) => {
 
         {/* الجانب الأيسر: زر الباقة وحساب المستخدم والمحفظة */}
         <div className="hidden md:flex items-center gap-2 xl:gap-2.5 flex-shrink-0">
+          {/* شارة الدولة (تفتح نافذة الاختيار للزائر، وتعرض دولة الحساب للمسجل) */}
+          <button
+            type="button"
+            onClick={() => {
+              if (!isAuthenticated) openCountryModal();
+            }}
+            className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border border-[#333333] bg-[#141414] text-[#D1D1D1] flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 ${
+              !isAuthenticated ? "hover:border-amber-400/60 hover:text-white cursor-pointer" : "cursor-default opacity-90"
+            }`}
+            title={
+              isAuthenticated
+                ? (isRtl ? "دولة الحساب" : "Account Country")
+                : (isRtl ? "تغيير دولة التصفح" : "Change Browsing Country")
+            }
+          >
+            <span className="text-sm leading-none">{getCountryFlagEmoji(activeCountry.isoCode)}</span>
+            <span className="hidden xl:inline">{isRtl ? activeCountry.nameAr : activeCountry.nameEn}</span>
+            {!isAuthenticated && <Globe className="w-3 h-3 text-amber-400" />}
+          </button>
+
           {isAuthenticated && user ? (
             <div className="flex items-center gap-2 xl:gap-2.5 flex-shrink-0">
               {/* زر المحفظة السريعة */}
