@@ -23,8 +23,8 @@ const CategoryIconCircle: React.FC<{ icon?: string; name: string; size: 'sm' | '
 }) => {
   const [failed, setFailed] = useState(false);
   const src = formatCategoryIconUrl(icon);
-  const dim = size === 'lg' ? 'w-20 h-20 sm:w-24 sm:h-24' : 'w-9 h-9';
-  const imgDim = size === 'lg' ? 'w-12 h-12 sm:w-14 sm:h-14' : 'w-5 h-5';
+  const dim = size === 'lg' ? 'w-16 h-16 sm:w-20 sm:h-20' : 'w-9 h-9';
+  const imgDim = size === 'lg' ? 'w-9 h-9 sm:w-11 sm:h-11' : 'w-5 h-5';
 
   useEffect(() => setFailed(false), [src]);
 
@@ -121,9 +121,9 @@ export const CategoryPicker: React.FC<CategoryPickerProps> = ({
       {isOpen && (
         <div
           role="listbox"
-          className="absolute z-30 mt-2 inset-x-0 rounded-2xl bg-white border border-[#D3E2D8] shadow-2xl shadow-black/60 p-4 sm:p-5 max-h-[420px] overflow-y-auto custom-scrollbar animate-in fade-in zoom-in-95 duration-150"
+          className="absolute z-30 mt-2 inset-x-0 rounded-2xl bg-white border border-[#D3E2D8] shadow-2xl shadow-black/60 flex flex-col max-h-[min(460px,65vh)] overflow-hidden animate-in fade-in zoom-in-95 duration-150"
         >
-          <div className="flex items-center justify-between mb-3">
+          <div className="shrink-0 flex items-center justify-between px-4 py-3 border-b border-[#D3E2D8] bg-white">
             <span className="text-sm font-bold text-black">{isRtl ? 'اختر القسم' : 'Select Category'}</span>
             <button
               type="button"
@@ -135,55 +135,57 @@ export const CategoryPicker: React.FC<CategoryPickerProps> = ({
             </button>
           </div>
 
-          {categories.length === 0 ? (
-            <p className="text-center text-xs text-black py-6">{isRtl ? 'لا توجد أقسام متاحة' : 'No categories available'}</p>
-          ) : (
-            <div className="grid grid-cols-3 gap-x-3 gap-y-5">
-              {categories.map((c) => {
-                const isSelected = Number(c.id) === Number(value);
-                const pkg = showPackageStatus ? getPkg(c.id) : null;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    role="option"
-                    aria-selected={isSelected}
-                    onClick={() => {
-                      onChange(Number(c.id));
-                      setIsOpen(false);
-                    }}
-                    className="group flex flex-col items-center gap-2 cursor-pointer focus:outline-none"
-                  >
-                    <span className="relative transition-transform group-hover:scale-105">
-                      <CategoryIconCircle
-                        icon={c.icon || c.image}
-                        name={c.name}
-                        size="lg"
-                        selected={isSelected}
-                        accentColor={accentColor}
-                      />
+          <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-4 sm:p-5">
+            {categories.length === 0 ? (
+              <p className="text-center text-xs text-black py-6">{isRtl ? 'لا توجد أقسام متاحة' : 'No categories available'}</p>
+            ) : (
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-x-3 gap-y-4">
+                {categories.map((c) => {
+                  const isSelected = Number(c.id) === Number(value);
+                  const pkg = showPackageStatus ? getPkg(c.id) : null;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      onClick={() => {
+                        onChange(Number(c.id));
+                        setIsOpen(false);
+                      }}
+                      className="group flex flex-col items-center gap-2 cursor-pointer focus:outline-none"
+                    >
+                      <span className="relative transition-transform group-hover:scale-105">
+                        <CategoryIconCircle
+                          icon={c.icon || c.image}
+                          name={c.name}
+                          size="lg"
+                          selected={isSelected}
+                          accentColor={accentColor}
+                        />
+                        {pkg && (
+                          <span
+                            className="absolute -top-0.5 -end-0.5 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center"
+                            title={isRtl ? `باقة فعالة: متبقي ${pkg.remainingProducts}` : `Active: ${pkg.remainingProducts} left`}
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5 text-black" />
+                          </span>
+                        )}
+                      </span>
+                      <span className={`text-xs sm:text-sm font-bold text-center leading-tight text-black ${isSelected ? 'underline underline-offset-4' : ''}`}>
+                        {c.name}
+                      </span>
                       {pkg && (
-                        <span
-                          className="absolute -top-0.5 -end-0.5 w-6 h-6 rounded-full bg-emerald-500 border-2 border-[#121212] flex items-center justify-center"
-                          title={isRtl ? `باقة فعالة: متبقي ${pkg.remainingProducts}` : `Active: ${pkg.remainingProducts} left`}
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-black" />
+                        <span className="text-[10px] font-semibold text-black -mt-1">
+                          {isRtl ? `متبقي ${pkg.remainingProducts}` : `${pkg.remainingProducts} left`}
                         </span>
                       )}
-                    </span>
-                    <span className={`text-xs sm:text-sm font-bold text-center leading-tight text-black ${isSelected ? 'underline underline-offset-4' : ''}`}>
-                      {c.name}
-                    </span>
-                    {pkg && (
-                      <span className="text-[10px] font-semibold text-black -mt-1">
-                        {isRtl ? `متبقي ${pkg.remainingProducts}` : `${pkg.remainingProducts} left`}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>
