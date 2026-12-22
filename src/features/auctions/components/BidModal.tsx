@@ -111,6 +111,8 @@ export const BidModal: React.FC<BidModalProps> = ({
     )
   );
 
+  const isStoreOwner = Boolean(isAuthenticated && user?.role === 'StoreOwner');
+
   const displayPrice = currentPrice || auction.currentPrice || auction.currentBid || auction.startingPrice;
   const minAcceptableBid = displayPrice + (auction.minIncrement || 50);
 
@@ -130,6 +132,15 @@ export const BidModal: React.FC<BidModalProps> = ({
 
     if (isOwner) {
       setErrorMessage(t.bidModal.ownerCannotBid);
+      return;
+    }
+
+    if (isStoreOwner) {
+      setErrorMessage(
+        isRtl
+          ? 'لا يُسمح لحساب صاحب المتجر بالمزايدة على المزادات'
+          : 'Store owner accounts are not allowed to bid in auctions'
+      );
       return;
     }
 
@@ -535,6 +546,15 @@ export const BidModal: React.FC<BidModalProps> = ({
                     </p>
                   </div>
                 )
+              ) : isStoreOwner ? (
+                <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 text-center text-xs sm:text-sm text-amber-800 space-y-2">
+                  <AlertCircle className="w-7 h-7 text-amber-600 mx-auto" />
+                  <p className="font-bold">
+                    {isRtl
+                      ? 'لا يُسمح لحساب صاحب المتجر بالمزايدة على المزادات'
+                      : 'Store owner accounts are not allowed to bid in auctions'}
+                  </p>
+                </div>
               ) : isAuthenticated && auction.countryId && user?.countryId && Number(auction.countryId) !== Number(user.countryId) ? (
                 <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 text-center text-xs sm:text-sm text-amber-800 space-y-2">
                   <AlertCircle className="w-7 h-7 text-amber-600 mx-auto" />
