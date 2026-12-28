@@ -35,7 +35,7 @@ interface AuthContextType {
   hasActiveSubscription: boolean;
   login: (phone_Number: string, password: string) => Promise<LoginResult>;
   register: (payload: RegisterPayload) => Promise<{ success: boolean; message?: string }>;
-  verifyOtp: (phone: string, code: string) => Promise<{ success: boolean; message?: string }>;
+  verifyOtp: (phone: string, code: string) => Promise<{ success: boolean; message?: string; hasToken?: boolean }>;
   resendOtp: (phoneNumber: string) => Promise<{ success: boolean; message?: string }>;
   checkVerificationStatus: () => Promise<void>;
   refreshSubscription: () => Promise<void>;
@@ -361,6 +361,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const res = await authService.login({ phone_Number, password });
       if (!res.success) {
         setIsLoading(false);
+        const isPhoneNotVerified =
+          res.statusCode === 403 &&
+          res.code !== 'ACCOUNT_NOT_VERIFIED' &&
+          res.code !== 'SUBSCRIPTION_EXPIRED';
+
+        if (isPhoneNotVerified) {
+          if (typeof window !== 'undefined') {
+            sessionStorage.setItem('pending_verify_phone', phone_Number);
+          }
+          setVerificationStatus('pending_otp');
+          try {
+            await authService.resendOtp({ phoneNumber: phone_Number });
+          } catch {
+            // لا نمنع التحويل لصفحة التحقق إذا فشل الإرسال التلقائي؛ زر إعادة الإرسال متاح
+          }
+          return {
+            success: false,
+            status: 'pending_otp',
+            message: res.message || 'يرجى تأكيد رقم الهاتف أولاً',
+          };
+        }
+
         const errorMsg =
           res.statusCode === 429
             ? 'تم قفل الحساب مؤقتاً لمدة 15 دقيقة بسبب تجاوز عدد المحاولات الخاطئة (5 محاولات). يرجى الانتظار.'
@@ -516,13 +538,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         };
       }
 
-      setVerificationStatus('pending_approval');
-      if (res.data?.token || res.data?.accessToken) {
-        setToken(res.data.token || res.data.accessToken || null);
+      const newToken = res.data?.token || res.data?.accessToken || null;
+      if (newToken) {
+        setToken(newToken);
         const stored = authService.getStoredUser();
         if (stored) setUser(stored);
+        setVerificationStatus('approved');
+      } else {
+        setVerificationStatus('pending_approval');
       }
-      return { success: true };
+      return { success: true, hasToken: Boolean(newToken) };
     } catch (e) {
       setIsLoading(false);
       return {

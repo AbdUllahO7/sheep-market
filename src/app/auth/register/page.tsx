@@ -28,7 +28,7 @@ import {
 function RegisterContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { register, verifyOtp, resendOtp } = useAuth();
+  const { register, verifyOtp, resendOtp, login } = useAuth();
   const { countries, guestCountryId } = useCountry();
   const { t, isRtl, locale } = useLanguage();
 
@@ -52,8 +52,8 @@ function RegisterContent() {
 
   // حقول الخطوة 2 (كود OTP الواتساب)
   const [otpCode, setOtpCode] = useState('');
-  const [timer, setTimer] = useState(60);
-  const [canResend, setCanResend] = useState(false);
+  const [timer, setTimer] = useState(initialStep === 2 ? 0 : 60);
+  const [canResend, setCanResend] = useState(initialStep === 2);
   const [verifiedPhone, setVerifiedPhone] = useState('');
 
   // حالات التحميل والرسائل
@@ -155,6 +155,9 @@ function RegisterContent() {
       return;
     }
 
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('pending_verify_password', password);
+    }
     setTimer(60);
     setCanResend(false);
     setCurrentStep(2);
@@ -171,13 +174,27 @@ function RegisterContent() {
 
     setIsSubmitting(true);
     const res = await verifyOtp(verifiedPhone, otpCode.trim());
-    setIsSubmitting(false);
 
     if (!res.success) {
+      setIsSubmitting(false);
       setErrorMessage(res.message || (locale === 'ar' ? 'كود التحقق غير صحيح أو انتهت صلاحيته' : 'Invalid or expired verification code'));
       return;
     }
 
+    if (!res.hasToken) {
+      const pendingPassword =
+        password || (typeof window !== 'undefined' ? sessionStorage.getItem('pending_verify_password') || '' : '');
+      if (pendingPassword) {
+        await login(verifiedPhone, pendingPassword);
+      }
+    }
+
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('pending_verify_phone');
+      sessionStorage.removeItem('pending_verify_password');
+    }
+
+    setIsSubmitting(false);
     setCurrentStep(3);
   };
 

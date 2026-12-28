@@ -47,16 +47,17 @@ export default function LoginPage() {
     const res = await login(fullPhoneNumber, password);
     setIsSubmitting(false);
 
+    if (res.status === 'pending_otp') {
+      sessionStorage.setItem('pending_verify_phone', fullPhoneNumber);
+      sessionStorage.setItem('pending_verify_password', password);
+      router.push('/auth/register?step=2');
+      return;
+    }
+
     if (!res.success) {
       setErrorMessage(
         res.message || (locale === 'ar' ? 'بيانات الدخول غير صحيحة، يرجى المحاولة مرة أخرى' : 'Invalid credentials, please try again')
       );
-      return;
-    }
-
-    if (res.status === 'pending_otp') {
-      sessionStorage.setItem('pending_verify_phone', fullPhoneNumber);
-      router.push('/auth/register?step=2');
       return;
     }
 
