@@ -181,17 +181,16 @@ export const authService = {
       const token = res.data.token || res.data.accessToken;
       if (token) {
         const resolvedCountryId = res.data.countryId ?? res.data.user?.countryId;
-        const userObj: User | undefined = res.data.user
+        const userObj: User = res.data.user
           ? { ...res.data.user, countryId: resolvedCountryId ?? res.data.user.countryId }
-          : resolvedCountryId
-          ? {
+          : {
               id: res.data.userId,
-              fullName: res.data.fullName || 'مستخدم سوق الخيل',
+              fullName: res.data.fullName || 'مستخدم سوق الغنم',
               phoneNumber: res.data.phone || payload.phone,
-              countryId: Number(resolvedCountryId),
+              countryId: resolvedCountryId ? Number(resolvedCountryId) : undefined,
               role: (res.data.role as UserRole) || 'Customer',
-            }
-          : undefined;
+              isVerified: true,
+            };
         await this.syncSession(token, res.data.refreshToken, userObj);
       }
     }
